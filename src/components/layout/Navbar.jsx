@@ -76,7 +76,7 @@ export default function Navbar() {
         <div className="max-768:hidden">
           <a
             href="#contact"
-            className="inline-flex items-center rounded-[3px] px-6 py-2.5 font-main text-[0.9rem] font-bold text-black bg-gold-gradient trans hover:-translate-y-0.5 hover:shadow-[0_8px_25px_var(--color-gold-50)]"
+            className="inline-flex items-center rounded-[3px] bg-gold-gradient px-6 py-2.5 font-main text-[0.9rem] font-bold text-black trans hover:-translate-y-0.5 hover:shadow-[0_8px_25px_var(--color-gold-50)]"
           >
             ابدأ مشروعك
           </a>
