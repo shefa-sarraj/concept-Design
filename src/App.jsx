@@ -1,4 +1,5 @@
 import Navbar from './components/layout/Navbar';
+import Hero from './components/sections/Hero';
 import { useSmoothAnchorScroll } from './hooks/useSmoothAnchorScroll';
 
 export default function App() {
@@ -7,9 +8,8 @@ export default function App() {
   return (
     <>
       <Navbar />
-      {/* Sections are added here one by one during the migration. */}
-      {/* Temporary stand-ins until the hero is migrated. */}
-      <section id="home" style={{ height: '100vh' }} />
+      <Hero />
+      {/* Temporary stand-in for the sections that are not migrated yet. */}
       <div style={{ height: '200vh' }} />
     </>
   );
