@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+
+/* Breakpoints of the original site (all max-width, inclusive). */
+@custom-variant max-1100 (@media (max-width: 1100px));
+@custom-variant max-900 (@media (max-width: 900px));
+@custom-variant max-768 (@media (max-width: 768px));
+@custom-variant max-480 (@media (max-width: 480px));
+
+/* Design tokens: the same names and values as the original :root variables. */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-black: #0a0a0a;
+  --color-charcoal: #1a1a1a;
+  --color-dark: #111111;
+  --color-dark-2: #1e1e1e;
+  --color-dark-3: #252525;
+  --color-gold: #c9a96e;
+  --color-gold-light: #e2c48a;
+  --color-gold-50: rgba(201, 169, 110, 0.5);
+  --color-gold-20: rgba(201, 169, 110, 0.2);
+  --color-gold-10: rgba(201, 169, 110, 0.1);
+  --color-beige: #f5efe6;
+  --color-beige-2: #ede4d8;
+  --color-cream: #faf7f2;
+  --color-grey: #8a8a8a;
+  --color-grey-light: #b0b0b0;
+  --color-white: #ffffff;
+  --color-white-80: rgba(255, 255, 255, 0.8);
+  --color-white-60: rgba(255, 255, 255, 0.6);
+  --color-white-20: rgba(255, 255, 255, 0.2);
+  --color-white-10: rgba(255, 255, 255, 0.1);
+
+  --font-main: 'Cairo', 'Tajawal', sans-serif;
+  --font-secondary: 'Tajawal', 'Cairo', sans-serif;
+}
+
+/* Transitions of the original site: transition: var(--trans) etc. */
+@utility trans-fast {
+  transition: all 0.2s ease;
+}
+@utility trans {
+  transition: all 0.3s ease;
+}
+@utility trans-slow {
+  transition: all 0.6s ease;
+}
+@utility trans-slower {
+  transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Gold gradient used by buttons and accent text. */
+@utility bg-gold-gradient {
+  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+}
+
+/* Base rules of the original stylesheet, on top of Tailwind's reset. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    -webkit-tap-highlight-color: initial;
+  }
+
+  body {
+    font-family: var(--font-main);
+    background-color: var(--color-black);
+    color: var(--color-white);
+    direction: rtl;
+    text-align: right;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Tailwind resets headings; the original relied on browser defaults. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: bold;
+  }
+  h1 {
+    font-size: 2em;
+  }
+  h2 {
+    font-size: 1.5em;
+  }
+  h3 {
+    font-size: 1.17em;
+  }
+  h4 {
+    font-size: 1em;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-charcoal);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-gold);
+    border-radius: 3px;
+  }
+}
