@@ -82,6 +82,17 @@
   --animate-fade-in-up: fadeInUp 0.8s ease forwards;
   --animate-card-float-1: cardFloat1 5s ease-in-out infinite;
   --animate-card-float-2: cardFloat2 6s ease-in-out infinite;
+  /* Font Awesome's fa-spin */
+  --animate-fa-spin: faSpin 2s linear infinite;
+
+  @keyframes faSpin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
 
   @keyframes cardFloat1 {
     0%,
@@ -177,6 +188,26 @@
       opacity: 1;
       transform: translateY(0);
     }
+  }
+}
+
+/* Shakes an empty required field of the contact form (set inline). */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
   }
 }
 
