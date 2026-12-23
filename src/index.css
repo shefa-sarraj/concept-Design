@@ -80,6 +80,27 @@
   --animate-fade-in-right: fadeInRight 0.8s ease forwards;
   --animate-fade-in-down: fadeInDown 0.8s ease forwards;
   --animate-fade-in-up: fadeInUp 0.8s ease forwards;
+  --animate-card-float-1: cardFloat1 5s ease-in-out infinite;
+  --animate-card-float-2: cardFloat2 6s ease-in-out infinite;
+
+  @keyframes cardFloat1 {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes cardFloat2 {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(10px);
+    }
+  }
 
   @keyframes heroZoom {
     from {
