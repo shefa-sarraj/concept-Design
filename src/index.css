@@ -82,6 +82,18 @@
   --animate-fade-in-up: fadeInUp 0.8s ease forwards;
   --animate-card-float-1: cardFloat1 5s ease-in-out infinite;
   --animate-card-float-2: cardFloat2 6s ease-in-out infinite;
+  --animate-heartbeat: heartbeat 1.5s ease infinite;
+
+  @keyframes heartbeat {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.2);
+    }
+  }
+
   /* Font Awesome's fa-spin */
   --animate-fa-spin: faSpin 2s linear infinite;
 

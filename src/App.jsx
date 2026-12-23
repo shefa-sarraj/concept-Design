@@ -1,8 +1,10 @@
+import Footer from './components/layout/Footer';
 import Navbar from './components/layout/Navbar';
+import ScrollTopButton from './components/layout/ScrollTopButton';
 import About from './components/sections/About';
-import Portfolio from './components/sections/Portfolio';
 import Contact from './components/sections/Contact';
 import Hero from './components/sections/Hero';
+import Portfolio from './components/sections/Portfolio';
 import Services from './components/sections/Services';
 import Stats from './components/sections/Stats';
 import WhyUs from './components/sections/WhyUs';
@@ -21,8 +23,8 @@ export default function App() {
       <WhyUs />
       <Stats />
       <Contact />
-      {/* Temporary stand-in for the sections that are not migrated yet. */}
-      <div style={{ height: '200vh' }} />
+      <Footer />
+      <ScrollTopButton />
     </>
   );
 }
