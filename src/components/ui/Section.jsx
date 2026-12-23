@@ -1,4 +1,5 @@
 import { cn } from '../../lib/cn';
+import Reveal from './Reveal';
 
 /** Centred page-width wrapper (max 1280px, 24px side padding). */
 export function Container({ className, children }) {
@@ -53,5 +54,22 @@ export function SectionSubtitle({ light, className, children }) {
     >
       {children}
     </p>
+  );
+}
+
+/** Centred label, title and subtitle at the top of a section; fades up into view. */
+export function SectionHeader({ label, title, subtitle, light }) {
+  return (
+    <Reveal className="mb-[60px] text-center">
+      <SectionLabel light={light} centered>
+        {label}
+      </SectionLabel>
+      <SectionTitle>{title}</SectionTitle>
+      {subtitle && (
+        <SectionSubtitle light={light} className="mx-auto">
+          {subtitle}
+        </SectionSubtitle>
+      )}
+    </Reveal>
   );
 }

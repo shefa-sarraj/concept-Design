@@ -1,7 +1,8 @@
 import { cn } from '../../lib/cn';
 
+// In the original, an icon inside a button is 0.5px wider than the glyph (the px-[0.25px] below).
 const base =
-  'trans inline-flex cursor-pointer items-center gap-2.5 rounded-[3px] px-[35px] font-main text-[1rem] tracking-[0.5px] hover:-translate-y-0.5 max-480:px-6 max-480:py-[13px] max-480:text-[0.9rem]';
+  '[&_svg]:px-[0.25px] trans inline-flex cursor-pointer items-center gap-2.5 rounded-[3px] px-[35px] font-main text-[1rem] tracking-[0.5px] hover:-translate-y-0.5 max-480:px-6 max-480:py-[13px] max-480:text-[0.9rem]';
 
 const variants = {
   // A reversed gradient fades in on hover; the label sits above it.

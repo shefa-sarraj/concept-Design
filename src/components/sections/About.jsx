@@ -84,7 +84,10 @@ export default function About() {
               ))}
             </div>
 
-            <Button href="#contact">تعرف علينا أكثر</Button>
+            {/* Fix: in the original the label had no <span>, so the hover layer covered it. */}
+            <Button href="#contact">
+              <span>تعرف علينا أكثر</span>
+            </Button>
           </Reveal>
         </div>
       </Container>
