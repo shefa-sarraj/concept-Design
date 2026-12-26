@@ -1,0 +1,292 @@
+/* Hero: the board's styles, scoped under .rd-hero */
+.rd-hero {
+  margin: 0px;
+}
+.rd-hero a {
+  color: inherit;
+  text-decoration: none;
+}
+@keyframes rd-hero-heroIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.rd-hero .hero-in {
+  animation: 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0s 1 normal both running rd-hero-heroIn;
+}
+.rd-hero .replay:focus-visible {
+  outline: rgb(169, 128, 63) solid 3px;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-hero .hero-in {
+    animation: auto ease 0s 1 normal none running none;
+  }
+}
+.rd-hero .stat {
+  position: relative;
+  cursor: default;
+  padding: 4px 6px;
+}
+.rd-hero .stat-num {
+  display: inline-block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: rgb(20, 17, 15);
+  transform-origin: 50% 80%;
+  transition:
+    color 0.4s,
+    text-shadow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rd-hero .stat.done .stat-num {
+  text-shadow:
+    rgb(74, 66, 60) 0px 0.5px 0px,
+    rgb(74, 66, 60) 0px 1px 0px,
+    rgb(58, 51, 46) 0px 1.5px 0px,
+    rgb(58, 51, 46) 0px 2px 0px,
+    rgb(43, 37, 33) 0px 2.5px 0px,
+    rgb(43, 37, 33) 0px 3px 0px,
+    rgb(30, 26, 23) 0px 3.5px 0px,
+    rgb(30, 26, 23) 0px 4px 0px,
+    rgb(12, 10, 9) 0px 4.5px 0px,
+    rgb(12, 10, 9) 0px 5px 0px,
+    rgba(12, 10, 9, 0.3) 0px 10px 14px;
+  transform: translateY(-4px);
+  animation: 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0s 1 normal both running rd-hero-statPop;
+}
+@keyframes rd-hero-statPop {
+  0% {
+    transform: translateY(0px) scale(1);
+  }
+  55% {
+    transform: translateY(-7px) scale(1.12);
+  }
+  100% {
+    transform: translateY(-4px) scale(1);
+  }
+}
+.rd-hero .stat-label {
+  position: relative;
+  display: inline-block;
+  font-size: 13px;
+  color: rgb(59, 51, 45);
+  transition: color 0.4s;
+}
+.rd-hero .stat-label::after {
+  content: '';
+  position: absolute;
+  left: 0px;
+  right: 0px;
+  bottom: -5px;
+  height: 1.5px;
+  background: rgb(20, 17, 15);
+  transform: scaleX(0);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rd-hero .stat.done:hover .stat-num {
+  color: rgb(20, 17, 15);
+  text-shadow:
+    rgb(138, 129, 122) 0px 0.5px 0px,
+    rgb(138, 129, 122) 0px 1px 0px,
+    rgb(118, 109, 102) 0px 1.5px 0px,
+    rgb(118, 109, 102) 0px 2px 0px,
+    rgb(97, 88, 81) 0px 2.5px 0px,
+    rgb(97, 88, 81) 0px 3px 0px,
+    rgb(74, 66, 60) 0px 3.5px 0px,
+    rgb(74, 66, 60) 0px 4px 0px,
+    rgb(43, 37, 33) 0px 4.5px 0px,
+    rgb(43, 37, 33) 0px 5px 0px,
+    rgb(20, 17, 15) 0px 6px 0px,
+    rgba(12, 10, 9, 0.4) 0px 20px 24px;
+  animation: 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) 0s 1 normal both running rd-hero-statHover;
+}
+@keyframes rd-hero-statHover {
+  0% {
+    transform: translateY(-4px) rotate(0deg) scale(1);
+  }
+  35% {
+    transform: translateY(-12px) rotate(-4deg) scale(1.14);
+  }
+  65% {
+    transform: translateY(-8px) rotate(2deg) scale(1.08);
+  }
+  100% {
+    transform: translateY(-9px) rotate(0deg) scale(1.1);
+  }
+}
+.rd-hero .stat.done:hover .stat-label {
+  color: rgb(20, 17, 15);
+}
+.rd-hero .stat.done:hover .stat-label::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-hero .stat.done .stat-num,
+  .rd-hero .stat.done:hover .stat-num {
+    animation: auto ease 0s 1 normal none running none;
+  }
+  .rd-hero .stat-num,
+  .rd-hero .stat-label::after {
+    transition: none;
+  }
+}
+.rd-hero .btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s,
+    color 0.35s,
+    border-color 0.35s;
+}
+.rd-hero .btn::before {
+  content: '';
+  position: absolute;
+  inset: 0px;
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.rd-hero .btn::after {
+  content: '';
+  position: absolute;
+  top: 0px;
+  bottom: 0px;
+  left: -75%;
+  width: 45%;
+  z-index: -1;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0)
+  );
+  transform: skewX(-20deg);
+  transition: left 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rd-hero .btn:hover::before,
+.rd-hero .btn:focus-visible::before {
+  opacity: 1;
+}
+.rd-hero .btn:hover::after,
+.rd-hero .btn:focus-visible::after {
+  left: 130%;
+}
+.rd-hero .btn:hover,
+.rd-hero .btn:focus-visible {
+  transform: translateY(-3px);
+}
+.rd-hero .btn:active {
+  transform: translateY(0px) scale(0.97);
+  transition-duration: 0.12s;
+}
+.rd-hero .btn:focus-visible {
+  outline: rgb(169, 128, 63) solid 2px;
+  outline-offset: 4px;
+}
+.rd-hero .btn-dark {
+  color: rgb(246, 239, 227);
+  background: linear-gradient(rgb(44, 38, 34) 0%, rgb(20, 17, 15) 60%, rgb(12, 10, 9) 100%);
+  box-shadow:
+    rgba(255, 255, 255, 0.16) 0px 1px 0px inset,
+    rgba(0, 0, 0, 0.35) 0px -2px 0px inset,
+    rgba(12, 10, 9, 0.35) 0px 2px 3px,
+    rgba(12, 10, 9, 0.6) 0px 12px 24px -10px;
+}
+.rd-hero .btn-dark::before {
+  background: linear-gradient(rgb(226, 192, 127) 0%, rgb(184, 144, 74) 55%, rgb(140, 102, 41) 100%);
+}
+.rd-hero .btn-dark:hover,
+.rd-hero .btn-dark:focus-visible {
+  color: rgb(20, 17, 15);
+  box-shadow:
+    rgba(255, 255, 255, 0.5) 0px 1px 0px inset,
+    rgba(92, 64, 22, 0.35) 0px -2px 0px inset,
+    rgba(140, 102, 41, 0.25) 0px 4px 6px,
+    rgba(140, 102, 41, 0.7) 0px 18px 32px -12px;
+}
+.rd-hero .btn-line {
+  color: rgb(20, 17, 15);
+  border: 1.5px solid rgb(20, 17, 15);
+  background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.15));
+  box-shadow:
+    rgba(255, 255, 255, 0.8) 0px 1px 0px inset,
+    rgba(12, 10, 9, 0.08) 0px 2px 3px,
+    rgba(12, 10, 9, 0.35) 0px 10px 20px -12px;
+}
+.rd-hero .btn-line::before {
+  background: linear-gradient(rgb(44, 38, 34) 0%, rgb(20, 17, 15) 60%, rgb(12, 10, 9) 100%);
+}
+.rd-hero .btn-line::after {
+  background: linear-gradient(
+    100deg,
+    rgba(226, 192, 127, 0),
+    rgba(226, 192, 127, 0.45),
+    rgba(226, 192, 127, 0)
+  );
+}
+.rd-hero .btn-line:hover,
+.rd-hero .btn-line:focus-visible {
+  color: rgb(226, 192, 127);
+  border-color: rgb(184, 144, 74);
+  box-shadow:
+    rgba(255, 255, 255, 0.14) 0px 1px 0px inset,
+    rgba(12, 10, 9, 0.2) 0px 4px 6px,
+    rgba(12, 10, 9, 0.6) 0px 18px 32px -12px;
+}
+.rd-hero .nav-link {
+  position: relative;
+  color: rgb(20, 17, 15);
+  transition: color 0.3s;
+}
+.rd-hero .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0px;
+  right: 0px;
+  bottom: -6px;
+  height: 1.5px;
+  background: rgb(169, 128, 63);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rd-hero .nav-link:hover {
+  color: rgb(169, 128, 63);
+}
+.rd-hero .nav-link:hover::after,
+.rd-hero .nav-link.on::after {
+  transform: scaleX(1);
+}
+.rd-hero .nav-link:focus-visible {
+  outline: rgb(169, 128, 63) solid 2px;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-hero .btn,
+  .rd-hero .btn::after,
+  .rd-hero .btn::before,
+  .rd-hero .nav-link::after {
+    transition: none;
+  }
+  .rd-hero .btn:hover,
+  .rd-hero .btn:focus-visible {
+    transform: none;
+  }
+}

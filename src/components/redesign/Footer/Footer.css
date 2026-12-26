@@ -1,0 +1,268 @@
+/* Footer: the board's styles, scoped under .rd-footer */
+.rd-footer {
+  margin: 0px;
+}
+.rd-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+.rd-footer .btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+  border-radius: 999px;
+  cursor: pointer;
+  padding: 17px 34px;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s,
+    color 0.35s,
+    border-color 0.35s;
+}
+.rd-footer .btn::before {
+  content: '';
+  position: absolute;
+  inset: 0px;
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.rd-footer .btn::after {
+  content: '';
+  position: absolute;
+  top: 0px;
+  bottom: 0px;
+  left: -75%;
+  width: 45%;
+  z-index: -1;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0)
+  );
+  transform: skewX(-20deg);
+  transition: left 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rd-footer .btn:hover::before,
+.rd-footer .btn:focus-visible::before {
+  opacity: 1;
+}
+.rd-footer .btn:hover::after,
+.rd-footer .btn:focus-visible::after {
+  left: 130%;
+}
+.rd-footer .btn:hover,
+.rd-footer .btn:focus-visible {
+  transform: translateY(-3px);
+}
+.rd-footer .btn:active {
+  transform: translateY(0px) scale(0.97);
+  transition-duration: 0.12s;
+}
+.rd-footer .btn:focus-visible {
+  outline: rgb(169, 128, 63) solid 2px;
+  outline-offset: 4px;
+}
+.rd-footer .btn-dark {
+  color: rgb(246, 239, 227);
+  background: linear-gradient(rgb(44, 38, 34) 0%, rgb(20, 17, 15) 60%, rgb(12, 10, 9) 100%);
+  box-shadow:
+    rgba(255, 255, 255, 0.16) 0px 1px 0px inset,
+    rgba(0, 0, 0, 0.35) 0px -2px 0px inset,
+    rgba(12, 10, 9, 0.35) 0px 2px 3px,
+    rgba(12, 10, 9, 0.6) 0px 12px 24px -10px;
+}
+.rd-footer .btn-dark::before {
+  background: linear-gradient(rgb(226, 192, 127) 0%, rgb(184, 144, 74) 55%, rgb(140, 102, 41) 100%);
+}
+.rd-footer .btn-dark:hover,
+.rd-footer .btn-dark:focus-visible {
+  color: rgb(20, 17, 15);
+  box-shadow:
+    rgba(255, 255, 255, 0.5) 0px 1px 0px inset,
+    rgba(92, 64, 22, 0.35) 0px -2px 0px inset,
+    rgba(140, 102, 41, 0.25) 0px 4px 6px,
+    rgba(140, 102, 41, 0.7) 0px 18px 32px -12px;
+}
+.rd-footer .btn-cream {
+  color: rgb(20, 17, 15);
+  background: linear-gradient(
+    rgb(255, 251, 243) 0%,
+    rgb(244, 237, 226) 60%,
+    rgb(230, 220, 203) 100%
+  );
+  box-shadow:
+    rgb(255, 255, 255) 0px 1px 0px inset,
+    rgba(20, 17, 15, 0.12) 0px -2px 0px inset,
+    rgba(0, 0, 0, 0.35) 0px 2px 3px,
+    rgba(0, 0, 0, 0.7) 0px 12px 24px -10px;
+}
+.rd-footer .btn-cream::before {
+  background: linear-gradient(rgb(226, 192, 127) 0%, rgb(184, 144, 74) 55%, rgb(140, 102, 41) 100%);
+}
+.rd-footer .feat-ico svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-footer,
+  .rd-footer * {
+    animation: auto ease 0s 1 normal none running none !important;
+    transition: none !important;
+  }
+}
+.rd-footer .cols {
+  position: absolute;
+  left: 56px;
+  top: 330px;
+  width: 1328px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  padding-top: 34px;
+  border-top: 1px solid rgba(244, 237, 226, 0.12);
+}
+.rd-footer .col h3 {
+  margin: 0px 0px 18px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: rgb(244, 237, 226);
+}
+.rd-footer .col a,
+.rd-footer .col span {
+  display: block;
+  padding: 5px 0px;
+  font-size: 14px;
+  color: rgba(244, 237, 226, 0.66);
+  text-decoration: none;
+  transition:
+    color 0.3s,
+    transform 0.3s;
+}
+.rd-footer .col a:hover {
+  color: rgb(226, 192, 127);
+  transform: translateX(4px);
+}
+.rd-footer .soc {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+.rd-footer .soc a {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(244, 237, 226, 0.18);
+  color: rgb(244, 237, 226);
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.3s;
+}
+.rd-footer .soc a:hover {
+  background-color: rgb(214, 180, 101);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.07) 0px,
+      rgba(255, 255, 255, 0.07) 1px,
+      rgba(120, 84, 20, 0.05) 1px,
+      rgba(120, 84, 20, 0.05) 2px,
+      transparent 2px,
+      transparent 3px
+    ),
+    linear-gradient(
+      118deg,
+      rgb(201, 162, 78) 0%,
+      rgb(235, 210, 138) 28%,
+      rgb(247, 231, 176) 42%,
+      rgb(217, 182, 102) 60%,
+      rgb(195, 154, 69) 82%,
+      rgb(226, 196, 119) 100%
+    );
+  color: rgb(20, 17, 15);
+  border-color: transparent;
+  transform: translateY(-3px);
+}
+.rd-footer .sig {
+  position: absolute;
+  left: 0px;
+  right: 0px;
+  top: 575px;
+  text-align: center;
+  font-family: Allura, cursive;
+  font-size: 210px;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: transparent;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.07) 0px,
+      rgba(255, 255, 255, 0.07) 1px,
+      rgba(120, 84, 20, 0.05) 1px,
+      rgba(120, 84, 20, 0.05) 2px,
+      transparent 2px,
+      transparent 3px
+    ),
+    linear-gradient(
+      118deg,
+      rgb(201, 162, 78) 0%,
+      rgb(235, 210, 138) 28%,
+      rgb(247, 231, 176) 42%,
+      rgb(217, 182, 102) 60%,
+      rgb(195, 154, 69) 82%,
+      rgb(226, 196, 119) 100%
+    );
+  background-clip: text;
+  filter: drop-shadow(rgba(120, 84, 20, 0.5) 0px 3px 0px);
+  transition: clip-path 2.6s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.rd-footer .bar {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: rgba(244, 237, 226, 0.5);
+}
+.rd-footer .top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0px;
+  background: transparent;
+  color: rgb(244, 237, 226);
+  font-family: Montserrat, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rd-footer .top:hover {
+  color: rgb(226, 192, 127);
+}
+.rd-footer a:focus-visible,
+.rd-footer button:focus-visible {
+  outline: rgb(226, 192, 127) solid 2px;
+  outline-offset: 3px;
+}

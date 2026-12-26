@@ -1,0 +1,207 @@
+/* Stats: the board's styles, scoped under .rd-stats */
+.rd-stats {
+  margin: 0px;
+}
+.rd-stats a {
+  color: inherit;
+  text-decoration: none;
+}
+.rd-stats .btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+  border-radius: 999px;
+  cursor: pointer;
+  padding: 17px 34px;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s,
+    color 0.35s,
+    border-color 0.35s;
+}
+.rd-stats .btn::before {
+  content: '';
+  position: absolute;
+  inset: 0px;
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.rd-stats .btn::after {
+  content: '';
+  position: absolute;
+  top: 0px;
+  bottom: 0px;
+  left: -75%;
+  width: 45%;
+  z-index: -1;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0)
+  );
+  transform: skewX(-20deg);
+  transition: left 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rd-stats .btn:hover::before,
+.rd-stats .btn:focus-visible::before {
+  opacity: 1;
+}
+.rd-stats .btn:hover::after,
+.rd-stats .btn:focus-visible::after {
+  left: 130%;
+}
+.rd-stats .btn:hover,
+.rd-stats .btn:focus-visible {
+  transform: translateY(-3px);
+}
+.rd-stats .btn:active {
+  transform: translateY(0px) scale(0.97);
+  transition-duration: 0.12s;
+}
+.rd-stats .btn:focus-visible {
+  outline: rgb(169, 128, 63) solid 2px;
+  outline-offset: 4px;
+}
+.rd-stats .btn-dark {
+  color: rgb(246, 239, 227);
+  background: linear-gradient(rgb(44, 38, 34) 0%, rgb(20, 17, 15) 60%, rgb(12, 10, 9) 100%);
+  box-shadow:
+    rgba(255, 255, 255, 0.16) 0px 1px 0px inset,
+    rgba(0, 0, 0, 0.35) 0px -2px 0px inset,
+    rgba(12, 10, 9, 0.35) 0px 2px 3px,
+    rgba(12, 10, 9, 0.6) 0px 12px 24px -10px;
+}
+.rd-stats .btn-dark::before {
+  background: linear-gradient(rgb(226, 192, 127) 0%, rgb(184, 144, 74) 55%, rgb(140, 102, 41) 100%);
+}
+.rd-stats .btn-dark:hover,
+.rd-stats .btn-dark:focus-visible {
+  color: rgb(20, 17, 15);
+  box-shadow:
+    rgba(255, 255, 255, 0.5) 0px 1px 0px inset,
+    rgba(92, 64, 22, 0.35) 0px -2px 0px inset,
+    rgba(140, 102, 41, 0.25) 0px 4px 6px,
+    rgba(140, 102, 41, 0.7) 0px 18px 32px -12px;
+}
+.rd-stats .btn-cream {
+  color: rgb(20, 17, 15);
+  background: linear-gradient(
+    rgb(255, 251, 243) 0%,
+    rgb(244, 237, 226) 60%,
+    rgb(230, 220, 203) 100%
+  );
+  box-shadow:
+    rgb(255, 255, 255) 0px 1px 0px inset,
+    rgba(20, 17, 15, 0.12) 0px -2px 0px inset,
+    rgba(0, 0, 0, 0.35) 0px 2px 3px,
+    rgba(0, 0, 0, 0.7) 0px 12px 24px -10px;
+}
+.rd-stats .btn-cream::before {
+  background: linear-gradient(rgb(226, 192, 127) 0%, rgb(184, 144, 74) 55%, rgb(140, 102, 41) 100%);
+}
+.rd-stats .feat-ico svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-stats,
+  .rd-stats * {
+    animation: auto ease 0s 1 normal none running none !important;
+    transition: none !important;
+  }
+}
+.rd-stats .shade {
+  position: absolute;
+  top: 0px;
+  bottom: 0px;
+  left: calc(-1 * var(--bleed, 0px));
+  right: calc(-1 * var(--bleed, 0px));
+  background:
+    linear-gradient(
+      rgba(20, 17, 15, 0.78) 0%,
+      rgba(20, 17, 15, 0.42) 30%,
+      rgba(20, 17, 15, 0.5) 55%,
+      rgba(20, 17, 15, 0.96) 100%
+    ),
+    rgba(20, 17, 15, 0.18);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-stats .bgv {
+    display: none;
+  }
+}
+.rd-stats .bar {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  bottom: 64px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(244, 237, 226, 0.25);
+}
+.rd-stats .st {
+  position: relative;
+  padding: 30px 28px 0px 0px;
+  color: rgb(244, 237, 226);
+}
+.rd-stats .st + .st {
+  padding-left: 28px;
+  border-left: 1px solid rgba(244, 237, 226, 0.18);
+}
+.rd-stats .st .big {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 118px;
+  line-height: 0.9;
+  font-variant-numeric: lining-nums tabular-nums;
+  transition: color 0.5s;
+}
+.rd-stats .st .big sup {
+  font-size: 52px;
+  vertical-align: top;
+  line-height: 1.3;
+  margin-left: 2px;
+  color: rgb(226, 192, 127);
+}
+.rd-stats .st .l {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(244, 237, 226);
+}
+.rd-stats .st .d {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(244, 237, 226, 0.66);
+  max-width: 250px;
+}
+.rd-stats .st .tick {
+  position: absolute;
+  left: 0px;
+  top: -1px;
+  height: 3px;
+  background: rgb(226, 192, 127);
+}
+.rd-stats .st + .st .tick {
+  left: 28px;
+}
+.rd-stats .st.on .big {
+  color: rgb(243, 226, 176);
+}

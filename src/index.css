@@ -1,342 +1,90 @@
-@import 'tailwindcss';
-
-/* Cairo, served from this site (SIL Open Font License, public/fonts/Cairo-OFL.txt). */
-@font-face {
-  font-family: 'Cairo';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 1000;
-  src: url('/fonts/cairo-arabic.woff2') format('woff2');
-  unicode-range:
-    U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E,
-    U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB,
-    U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22,
-    U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49,
-    U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F,
-    U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E,
-    U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
-}
-@font-face {
-  font-family: 'Cairo';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 1000;
-  src: url('/fonts/cairo-latin-ext.woff2') format('woff2');
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Cairo';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 1000;
-  src: url('/fonts/cairo-latin.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-/* Breakpoints of the original site (all max-width, inclusive). */
-@custom-variant max-1100 (@media (max-width: 1100px));
-@custom-variant max-900 (@media (max-width: 900px));
-@custom-variant max-768 (@media (max-width: 768px));
-@custom-variant max-480 (@media (max-width: 480px));
-
-/* Design tokens: the same names and values as the original :root variables. */
-@theme {
-  --color-*: initial;
-  --color-transparent: transparent;
-  --color-black: #0a0a0a;
-  --color-charcoal: #1a1a1a;
-  --color-dark: #111111;
-  --color-dark-2: #1e1e1e;
-  --color-dark-3: #252525;
-  --color-gold: #c9a96e;
-  --color-gold-light: #e2c48a;
-  --color-gold-50: rgba(201, 169, 110, 0.5);
-  --color-gold-20: rgba(201, 169, 110, 0.2);
-  --color-gold-10: rgba(201, 169, 110, 0.1);
-  --color-beige: #f5efe6;
-  --color-beige-2: #ede4d8;
-  --color-cream: #faf7f2;
-  --color-grey: #8a8a8a;
-  --color-grey-light: #b0b0b0;
-  --color-white: #ffffff;
-  --color-white-80: rgba(255, 255, 255, 0.8);
-  --color-white-60: rgba(255, 255, 255, 0.6);
-  --color-white-20: rgba(255, 255, 255, 0.2);
-  --color-white-10: rgba(255, 255, 255, 0.1);
-
-  --font-main: 'Cairo', 'Tajawal', sans-serif;
-  --font-secondary: 'Tajawal', 'Cairo', sans-serif;
-
-  --animate-hero-zoom: heroZoom 18s ease-in-out infinite alternate;
-  --animate-grid-pulse: gridPulse 4s ease-in-out infinite;
-  --animate-orb-float: orbFloat 8s ease-in-out infinite;
-  --animate-blink: blink 2s ease-in-out infinite;
-  --animate-scroll-wheel: scrollWheel 2s ease-in-out infinite;
-  --animate-fade-in-right: fadeInRight 0.8s ease forwards;
-  --animate-fade-in-down: fadeInDown 0.8s ease forwards;
-  --animate-fade-in-up: fadeInUp 0.8s ease forwards;
-  --animate-card-float-1: cardFloat1 5s ease-in-out infinite;
-  --animate-card-float-2: cardFloat2 6s ease-in-out infinite;
-  --animate-heartbeat: heartbeat 1.5s ease infinite;
-
-  @keyframes heartbeat {
-    0%,
-    100% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.2);
-    }
-  }
-
-  /* Font Awesome's fa-spin */
-  --animate-fa-spin: faSpin 2s linear infinite;
-
-  @keyframes faSpin {
-    0% {
-      transform: rotate(0deg);
-    }
-    100% {
-      transform: rotate(360deg);
-    }
-  }
-
-  @keyframes cardFloat1 {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-  @keyframes cardFloat2 {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(10px);
-    }
-  }
-
-  @keyframes heroZoom {
-    from {
-      transform: scale(1.05);
-    }
-    to {
-      transform: scale(1.12);
-    }
-  }
-  @keyframes gridPulse {
-    0%,
-    100% {
-      opacity: 0.3;
-    }
-    50% {
-      opacity: 0.8;
-    }
-  }
-  @keyframes orbFloat {
-    0%,
-    100% {
-      transform: translateY(0) scale(1);
-    }
-    50% {
-      transform: translateY(-30px) scale(1.05);
-    }
-  }
-  @keyframes blink {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.3;
-    }
-  }
-  @keyframes scrollWheel {
-    0%,
-    100% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-    80% {
-      transform: translateY(10px);
-      opacity: 0;
-    }
-  }
-  @keyframes fadeInRight {
-    from {
-      opacity: 0;
-      transform: translateX(40px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-  @keyframes fadeInDown {
-    from {
-      opacity: 0;
-      transform: translateY(-20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-}
-
-/* Shakes an empty required field of the contact form (set inline). */
-@keyframes shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  20% {
-    transform: translateX(-6px);
-  }
-  40% {
-    transform: translateX(6px);
-  }
-  60% {
-    transform: translateX(-4px);
-  }
-  80% {
-    transform: translateX(4px);
-  }
-}
-
-/* Transitions of the original site: transition: var(--trans) etc. */
-@utility trans-fast {
-  transition: all 0.2s ease;
-}
-@utility trans {
-  transition: all 0.3s ease;
-}
-@utility trans-slow {
-  transition: all 0.6s ease;
-}
-@utility trans-slower {
-  transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Gold gradient used by buttons and accent text. */
-@utility bg-gold-gradient {
-  background-image: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
-}
-
 /*
- * Scroll reveal (the <Reveal> component). Kept outside Tailwind's layers on purpose:
- * like the original site, these rules win over an element's own transition and
- * transform utilities while it reveals.
+ * Concept Design: global styles of the redesign.
+ * Each section keeps its own styles next to it (src/components/redesign/<Section>/<Section>.css),
+ * scoped under its own class. This file holds only the fonts, the page base and the stage.
  */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(30px);
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
+
+/* Fonts, served from this site (SIL Open Font License, public/fonts/OFL.txt). Latin subset. */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin.woff2') format('woff2');
 }
-[data-reveal='fade-right'] {
-  transform: translateX(30px);
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/montserrat-latin.woff2') format('woff2');
 }
-[data-reveal='fade-left'] {
-  transform: translateX(-30px);
-}
-[data-reveal][data-revealed] {
-  opacity: 1;
-  transform: translate(0, 0);
+@font-face {
+  font-family: 'Allura';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/allura-latin.woff2') format('woff2');
 }
 
-/* Base rules of the original stylesheet, on top of Tailwind's reset. */
-@layer base {
+:root {
+  --cream: #f4ede2;
+  --paper: #fbf7f0;
+  --ink: #14110f;
+  --ink-soft: #3b332d;
+  --gold: #a9803f;
+  --gold-light: #e2c07f;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Montserrat', system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  max-width: none;
+}
+
+::selection {
+  background: var(--gold-light);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: smooth;
-    font-size: 16px;
-    -webkit-tap-highlight-color: initial;
-    /*
-     * Fix: elements waiting to be revealed sit 30px to the side; in the original
-     * this widened the page by 6px on phones (and at about 1024px). Clipping on
-     * <html> as well as <body> keeps the page at the screen width.
-     */
-    overflow-x: clip;
+    scroll-behavior: auto;
   }
+}
 
-  body {
-    font-family: var(--font-main);
-    background-color: var(--color-black);
-    color: var(--color-white);
-    direction: rtl;
-    text-align: right;
-    overflow-x: clip;
-    line-height: 1.7;
-  }
-
-  a {
-    text-decoration: none;
-    color: inherit;
-    transition: all 0.3s ease;
-  }
-
-  ul {
-    list-style: none;
-  }
-
-  img {
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* Tailwind resets headings; the original relied on browser defaults. */
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-weight: bold;
-  }
-  h1 {
-    font-size: 2em;
-  }
-  h2 {
-    font-size: 1.5em;
-  }
-  h3 {
-    font-size: 1.17em;
-  }
-  h4 {
-    font-size: 1em;
-  }
-
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--color-charcoal);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-gold);
-    border-radius: 3px;
-  }
+/* The laptop stage: a 1440×900 board per section, scaled to one screen (see Stage.jsx). */
+.rd-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.rd-stage {
+  position: absolute;
+  top: 0;
+  width: 1440px;
+  height: 900px;
+  transform-origin: 0 0;
 }
