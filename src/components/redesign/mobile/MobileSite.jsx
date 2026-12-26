@@ -159,6 +159,16 @@ function Hero() {
   const t = useCount(seen, 2400);
   return (
     <section id="home" className="m-sec m-hero" ref={ref}>
+      <div className="m-paint" style={{ '--p': t }}>
+        <img src="/redesign/interior-sketch.webp" alt="" aria-hidden="true" />
+        <img
+          className="done"
+          src="/redesign/interior.webp"
+          alt="A sketched living room being painted into the finished interior"
+        />
+        <img className="roller" src="/redesign/roller.webp" alt="" aria-hidden="true" />
+      </div>
+      <div className="m-hwash" aria-hidden="true" />
       <p className="m-kicker">Concept Design</p>
       <h1 className="m-h1">
         Architecture
@@ -175,15 +185,6 @@ function Hero() {
         <a className="btn btn-line" href="#contact">
           Start your project
         </a>
-      </div>
-      <div className="m-paint" style={{ '--p': t }}>
-        <img src="/redesign/interior-sketch.webp" alt="" aria-hidden="true" />
-        <img
-          className="done"
-          src="/redesign/interior.webp"
-          alt="A sketched living room being painted into the finished interior"
-        />
-        <img className="roller" src="/redesign/roller.webp" alt="" aria-hidden="true" />
       </div>
       <dl className="m-hstats">
         {HERO_STATS.map(([n, s, label]) => (

@@ -305,8 +305,32 @@
 
 /* Hero */
 .m-hero {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   padding-top: 104px;
+  padding-bottom: 28px;
   text-align: center;
+}
+.m-hero > :not(.m-paint):not(.m-hwash) {
+  position: relative;
+  z-index: 2;
+}
+.m-hwash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    rgba(244, 237, 226, 0.94) 0%,
+    rgba(244, 237, 226, 0.82) 34%,
+    rgba(244, 237, 226, 0.45) 56%,
+    rgba(244, 237, 226, 0.1) 70%,
+    rgba(244, 237, 226, 0.88) 90%
+  );
+}
+.m-hero .m-hstats {
+  margin-top: auto;
+  padding-top: 40px;
 }
 .m-hero .m-kicker {
   display: flex;
@@ -341,9 +365,9 @@
   align-items: center;
 }
 .m-paint {
-  position: relative;
-  margin: 36px -22px 0;
-  aspect-ratio: 4 / 3;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
 }
 .m-paint img {
@@ -1163,7 +1187,6 @@
     padding-left: 48px;
     padding-right: 48px;
   }
-  .m-paint,
   .m-strip,
   .m-spreads {
     margin-left: -48px;
