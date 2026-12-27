@@ -1,6 +1,7 @@
 // Services: generated from the approved design board, then kept by hand.
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
+import { tr } from '../../../lib/prefs';
 import './Services.css';
 
 class ServicesLogic extends SectionLogic {
@@ -56,9 +57,9 @@ export default function Services({ id = 'services' }) {
         height: '900px',
         position: 'relative',
         overflow: 'hidden',
-        background: '#F4EDE2',
+        background: 'light-dark(#F4EDE2, #1a150e)',
         fontFamily: "'Montserrat', sans-serif",
-        color: '#14110F',
+        color: 'light-dark(#14110F, #f0edeb)',
       }}
       className="rd-services"
       ref={rootRef}
@@ -73,7 +74,7 @@ export default function Services({ id = 'services' }) {
             color: '#A9803F',
           }}
         >
-          {'What we offer'}
+          {tr('What we offer')}
         </div>{' '}
         <h2
           id="services-title"
@@ -84,19 +85,26 @@ export default function Services({ id = 'services' }) {
             fontSize: '54px',
             lineHeight: '1.04',
             whiteSpace: 'nowrap',
-            color: '#14110F',
+            color: 'light-dark(#14110F, #f0edeb)',
           }}
         >
-          {'Services shaped around your space'}
+          {tr('Services shaped around your space')}
         </h2>
       </div>{' '}
       <div style={{ position: 'absolute', left: '960px', top: '112px', width: '384px' }}>
         {' '}
-        <p style={{ margin: '0', fontSize: '15px', lineHeight: '1.8', color: '#3B332D' }}>
-          {'Six services, one studio. Hover a sketch to open the finished space.'}
+        <p
+          style={{
+            margin: '0',
+            fontSize: '15px',
+            lineHeight: '1.8',
+            color: 'light-dark(#3B332D, #d2cac4)',
+          }}
+        >
+          {tr('Six services, one studio. Hover a sketch to open the finished space.')}
         </p>{' '}
         <a href="#contact" className="btn btn-dark" style={{ marginTop: '18px' }}>
-          {'Start a project'}
+          {tr('Start a project')}
         </a>{' '}
       </div>{' '}
       <div className="panels" onMouseLeave={v.hoverOff}>
@@ -105,17 +113,17 @@ export default function Services({ id = 'services' }) {
           className={`pan ${v.on0}`}
           role="button"
           tabIndex="0"
-          aria-label="Interior design"
+          aria-label={tr('Interior design')}
           onMouseEnter={v.pick0}
           onClick={v.pick0}
           style={{ width: `${v.w0}px` }}
         >
           {' '}
           <img className="sk" src="/redesign/interior-sketch.webp" alt="" />{' '}
-          <img className="ph" src="/redesign/interior.webp" alt="Interior design" />{' '}
+          <img className="ph" src="/redesign/interior.webp" alt={tr('Interior design')} />{' '}
           <div className="dim" />
           <div className="dark" /> <div className="no">{'01'}</div>{' '}
-          <div className="vt">{'Interior design'}</div>{' '}
+          <div className="vt">{tr('Interior design')}</div>{' '}
           <div className="body" style={{ width: '520px' }}>
             {' '}
             <div className="chip">
@@ -142,25 +150,31 @@ export default function Services({ id = 'services' }) {
                 lineHeight: '1',
               }}
             >
-              {'Interior design'}
+              {tr('Interior design')}
             </div>{' '}
             <p
               style={{
                 margin: '10px 0 0',
                 fontSize: '14px',
                 lineHeight: '1.7',
-                color: 'rgba(244,237,226,.88)',
+                color: 'light-dark(rgba(244,237,226,.88), rgba(26,21,14,0.88))',
               }}
             >
-              {
-                'Refined interiors for villas, apartments, offices, hotels, restaurants and shops, in the latest international styles.'
-              }
+              {tr(
+                'Refined interiors for villas, apartments, offices, hotels, restaurants and shops, in the latest international styles.',
+              )}
             </p>{' '}
-            <div style={{ marginTop: '10px', fontSize: '12px', color: 'rgba(244,237,226,.7)' }}>
-              {'Villas and apartments · Offices · Hotels and restaurants'}
+            <div
+              style={{
+                marginTop: '10px',
+                fontSize: '12px',
+                color: 'light-dark(rgba(244,237,226,.7), rgba(26,21,14,0.7))',
+              }}
+            >
+              {tr('Villas and apartments · Offices · Hotels and restaurants')}
             </div>{' '}
             <a href="#contact" className="ln">
-              {'Request this service '}
+              {tr('Request this service ')}
               <svg
                 width="18"
                 height="18"
@@ -181,17 +195,17 @@ export default function Services({ id = 'services' }) {
           className={`pan ${v.on1}`}
           role="button"
           tabIndex="0"
-          aria-label="Exterior design"
+          aria-label={tr('Exterior design')}
           onMouseEnter={v.pick1}
           onClick={v.pick1}
           style={{ width: `${v.w1}px` }}
         >
           {' '}
           <img className="sk" src="/redesign/sk-exterior.webp" alt="" />{' '}
-          <img className="ph" src="/redesign/exterior.webp" alt="Exterior design" />{' '}
+          <img className="ph" src="/redesign/exterior.webp" alt={tr('Exterior design')} />{' '}
           <div className="dim" />
           <div className="dark" /> <div className="no">{'02'}</div>{' '}
-          <div className="vt">{'Exterior design'}</div>{' '}
+          <div className="vt">{tr('Exterior design')}</div>{' '}
           <div className="body" style={{ width: '520px' }}>
             {' '}
             <div className="chip">
@@ -218,25 +232,31 @@ export default function Services({ id = 'services' }) {
                 lineHeight: '1',
               }}
             >
-              {'Exterior design'}
+              {tr('Exterior design')}
             </div>{' '}
             <p
               style={{
                 margin: '10px 0 0',
                 fontSize: '14px',
                 lineHeight: '1.7',
-                color: 'rgba(244,237,226,.88)',
+                color: 'light-dark(rgba(244,237,226,.88), rgba(26,21,14,0.88))',
               }}
             >
-              {
-                'Contemporary facades that pair beauty with durability, with materials and colours chosen to express the building.'
-              }
+              {tr(
+                'Contemporary facades that pair beauty with durability, with materials and colours chosen to express the building.',
+              )}
             </p>{' '}
-            <div style={{ marginTop: '10px', fontSize: '12px', color: 'rgba(244,237,226,.7)' }}>
-              {'Facade design · Exterior cladding · Architectural lighting'}
+            <div
+              style={{
+                marginTop: '10px',
+                fontSize: '12px',
+                color: 'light-dark(rgba(244,237,226,.7), rgba(26,21,14,0.7))',
+              }}
+            >
+              {tr('Facade design · Exterior cladding · Architectural lighting')}
             </div>{' '}
             <a href="#contact" className="ln">
-              {'Request this service '}
+              {tr('Request this service ')}
               <svg
                 width="18"
                 height="18"
@@ -257,17 +277,17 @@ export default function Services({ id = 'services' }) {
           className={`pan ${v.on2}`}
           role="button"
           tabIndex="0"
-          aria-label="Landscape design"
+          aria-label={tr('Landscape design')}
           onMouseEnter={v.pick2}
           onClick={v.pick2}
           style={{ width: `${v.w2}px` }}
         >
           {' '}
           <img className="sk" src="/redesign/sk-landscape.webp" alt="" />{' '}
-          <img className="ph" src="/redesign/landscape.webp" alt="Landscape design" />{' '}
+          <img className="ph" src="/redesign/landscape.webp" alt={tr('Landscape design')} />{' '}
           <div className="dim" />
           <div className="dark" /> <div className="no">{'03'}</div>{' '}
-          <div className="vt">{'Landscape design'}</div>{' '}
+          <div className="vt">{tr('Landscape design')}</div>{' '}
           <div className="body" style={{ width: '520px' }}>
             {' '}
             <div className="chip">
@@ -294,25 +314,31 @@ export default function Services({ id = 'services' }) {
                 lineHeight: '1',
               }}
             >
-              {'Landscape design'}
+              {tr('Landscape design')}
             </div>{' '}
             <p
               style={{
                 margin: '10px 0 0',
                 fontSize: '14px',
                 lineHeight: '1.7',
-                color: 'rgba(244,237,226,.88)',
+                color: 'light-dark(rgba(244,237,226,.88), rgba(26,21,14,0.88))',
               }}
             >
-              {
-                'Gardens and green spaces in harmony with nature and the architecture, for calm and beautiful settings.'
-              }
+              {tr(
+                'Gardens and green spaces in harmony with nature and the architecture, for calm and beautiful settings.',
+              )}
             </p>{' '}
-            <div style={{ marginTop: '10px', fontSize: '12px', color: 'rgba(244,237,226,.7)' }}>
-              {'Residential gardens · Pools and water features · Garden lighting'}
+            <div
+              style={{
+                marginTop: '10px',
+                fontSize: '12px',
+                color: 'light-dark(rgba(244,237,226,.7), rgba(26,21,14,0.7))',
+              }}
+            >
+              {tr('Residential gardens · Pools and water features · Garden lighting')}
             </div>{' '}
             <a href="#contact" className="ln">
-              {'Request this service '}
+              {tr('Request this service ')}
               <svg
                 width="18"
                 height="18"
@@ -333,17 +359,17 @@ export default function Services({ id = 'services' }) {
           className={`pan ${v.on3}`}
           role="button"
           tabIndex="0"
-          aria-label="Architectural plans"
+          aria-label={tr('Architectural plans')}
           onMouseEnter={v.pick3}
           onClick={v.pick3}
           style={{ width: `${v.w3}px` }}
         >
           {' '}
           <img className="sk" src="/redesign/sk-villa.webp" alt="" />{' '}
-          <img className="ph" src="/redesign/villa.webp" alt="Architectural plans" />{' '}
+          <img className="ph" src="/redesign/villa.webp" alt={tr('Architectural plans')} />{' '}
           <div className="dim" />
           <div className="dark" /> <div className="no">{'04'}</div>{' '}
-          <div className="vt">{'Architectural plans'}</div>{' '}
+          <div className="vt">{tr('Architectural plans')}</div>{' '}
           <div className="body" style={{ width: '520px' }}>
             {' '}
             <div className="chip">
@@ -370,25 +396,31 @@ export default function Services({ id = 'services' }) {
                 lineHeight: '1',
               }}
             >
-              {'Architectural plans'}
+              {tr('Architectural plans')}
             </div>{' '}
             <p
               style={{
                 margin: '10px 0 0',
                 fontSize: '14px',
                 lineHeight: '1.7',
-                color: 'rgba(244,237,226,.88)',
+                color: 'light-dark(rgba(244,237,226,.88), rgba(26,21,14,0.88))',
               }}
             >
-              {
-                'Precise, complete architectural drawings to current engineering standards, ready for construction.'
-              }
+              {tr(
+                'Precise, complete architectural drawings to current engineering standards, ready for construction.',
+              )}
             </p>{' '}
-            <div style={{ marginTop: '10px', fontSize: '12px', color: 'rgba(244,237,226,.7)' }}>
-              {'Construction drawings · Quantity take-offs · Structural design'}
+            <div
+              style={{
+                marginTop: '10px',
+                fontSize: '12px',
+                color: 'light-dark(rgba(244,237,226,.7), rgba(26,21,14,0.7))',
+              }}
+            >
+              {tr('Construction drawings · Quantity take-offs · Structural design')}
             </div>{' '}
             <a href="#contact" className="ln">
-              {'Request this service '}
+              {tr('Request this service ')}
               <svg
                 width="18"
                 height="18"
@@ -409,17 +441,17 @@ export default function Services({ id = 'services' }) {
           className={`pan ${v.on4}`}
           role="button"
           tabIndex="0"
-          aria-label="Technical office"
+          aria-label={tr('Technical office')}
           onMouseEnter={v.pick4}
           onClick={v.pick4}
           style={{ width: `${v.w4}px` }}
         >
           {' '}
           <img className="sk" src="/redesign/sk-mosque.webp" alt="" />{' '}
-          <img className="ph" src="/redesign/mosque.webp" alt="Technical office" />{' '}
+          <img className="ph" src="/redesign/mosque.webp" alt={tr('Technical office')} />{' '}
           <div className="dim" />
           <div className="dark" /> <div className="no">{'05'}</div>{' '}
-          <div className="vt">{'Technical office'}</div>{' '}
+          <div className="vt">{tr('Technical office')}</div>{' '}
           <div className="body" style={{ width: '520px' }}>
             {' '}
             <div className="chip">
@@ -446,25 +478,31 @@ export default function Services({ id = 'services' }) {
                 lineHeight: '1',
               }}
             >
-              {'Technical office'}
+              {tr('Technical office')}
             </div>{' '}
             <p
               style={{
                 margin: '10px 0 0',
                 fontSize: '14px',
                 lineHeight: '1.7',
-                color: 'rgba(244,237,226,.88)',
+                color: 'light-dark(rgba(244,237,226,.88), rgba(26,21,14,0.88))',
               }}
             >
-              {
-                'Full technical-office support: site supervision, construction follow-up, detailed drawings and work schedules.'
-              }
+              {tr(
+                'Full technical-office support: site supervision, construction follow-up, detailed drawings and work schedules.',
+              )}
             </p>{' '}
-            <div style={{ marginTop: '10px', fontSize: '12px', color: 'rgba(244,237,226,.7)' }}>
-              {'Site supervision · Detailed drawings · Work schedules'}
+            <div
+              style={{
+                marginTop: '10px',
+                fontSize: '12px',
+                color: 'light-dark(rgba(244,237,226,.7), rgba(26,21,14,0.7))',
+              }}
+            >
+              {tr('Site supervision · Detailed drawings · Work schedules')}
             </div>{' '}
             <a href="#contact" className="ln">
-              {'Request this service '}
+              {tr('Request this service ')}
               <svg
                 width="18"
                 height="18"
@@ -485,17 +523,17 @@ export default function Services({ id = 'services' }) {
           className={`pan ${v.on5}`}
           role="button"
           tabIndex="0"
-          aria-label="Commercial design"
+          aria-label={tr('Commercial design')}
           onMouseEnter={v.pick5}
           onClick={v.pick5}
           style={{ width: `${v.w5}px` }}
         >
           {' '}
           <img className="sk" src="/redesign/sk-commercial.webp" alt="" />{' '}
-          <img className="ph" src="/redesign/commercial.webp" alt="Commercial design" />{' '}
+          <img className="ph" src="/redesign/commercial.webp" alt={tr('Commercial design')} />{' '}
           <div className="dim" />
           <div className="dark" /> <div className="no">{'06'}</div>{' '}
-          <div className="vt">{'Commercial design'}</div>{' '}
+          <div className="vt">{tr('Commercial design')}</div>{' '}
           <div className="body" style={{ width: '520px' }}>
             {' '}
             <div className="chip">
@@ -522,23 +560,31 @@ export default function Services({ id = 'services' }) {
                 lineHeight: '1',
               }}
             >
-              {'Commercial design'}
+              {tr('Commercial design')}
             </div>{' '}
             <p
               style={{
                 margin: '10px 0 0',
                 fontSize: '14px',
                 lineHeight: '1.7',
-                color: 'rgba(244,237,226,.88)',
+                color: 'light-dark(rgba(244,237,226,.88), rgba(26,21,14,0.88))',
               }}
             >
-              {'Shops, malls, restaurants and hotels designed to carry the identity of the brand.'}
+              {tr(
+                'Shops, malls, restaurants and hotels designed to carry the identity of the brand.',
+              )}
             </p>{' '}
-            <div style={{ marginTop: '10px', fontSize: '12px', color: 'rgba(244,237,226,.7)' }}>
-              {'Retail stores · Shopping centres · Supermarkets'}
+            <div
+              style={{
+                marginTop: '10px',
+                fontSize: '12px',
+                color: 'light-dark(rgba(244,237,226,.7), rgba(26,21,14,0.7))',
+              }}
+            >
+              {tr('Retail stores · Shopping centres · Supermarkets')}
             </div>{' '}
             <a href="#contact" className="ln">
-              {'Request this service '}
+              {tr('Request this service ')}
               <svg
                 width="18"
                 height="18"

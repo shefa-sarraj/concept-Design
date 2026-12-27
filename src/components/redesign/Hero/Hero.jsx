@@ -1,6 +1,8 @@
 // Hero: generated from the approved design board, then kept by hand.
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
+import { tr } from '../../../lib/prefs';
+import Prefs from '../Prefs';
 import './Hero.css';
 
 class HeroLogic extends SectionLogic {
@@ -72,9 +74,9 @@ export default function Hero({ id = 'home' }) {
         position: 'relative',
         overflow: 'clip',
         overflowClipMargin: 'var(--bleed, 0px)',
-        background: '#F4EDE2',
+        background: 'light-dark(#F4EDE2, #1a150e)',
         fontFamily: "'Montserrat', sans-serif",
-        color: '#14110F',
+        color: 'light-dark(#14110F, #f0edeb)',
       }}
       className="rd-hero"
       ref={rootRef}
@@ -95,7 +97,7 @@ export default function Hero({ id = 'home' }) {
       />{' '}
       <img
         src="/redesign/interior.webp"
-        alt="A sketched living room being painted into the finished interior"
+        alt={tr('A sketched living room being painted into the finished interior')}
         style={{
           position: 'absolute',
           right: 'calc(-1 * var(--bleed, 0px))',
@@ -126,7 +128,7 @@ export default function Hero({ id = 'home' }) {
           position: 'absolute',
           inset: '0',
           background:
-            'linear-gradient(to right, #F4EDE2 0%, #F4EDE2 32%, rgba(244,237,226,0.8) 40%, rgba(244,237,226,0) 56%)',
+            'linear-gradient(to right, light-dark(#F4EDE2, #1a150e) 0%, light-dark(#F4EDE2, #1a150e) 32%, light-dark(rgba(244,237,226,0.8), rgba(26,21,14,0.8)) 40%, light-dark(rgba(244,237,226,0), rgba(26,21,14,0)) 56%)',
           pointerEvents: 'none',
         }}
       />{' '}
@@ -138,7 +140,8 @@ export default function Hero({ id = 'home' }) {
           right: '0',
           top: '0',
           height: '140px',
-          background: 'linear-gradient(to bottom, rgba(244,237,226,0.9), rgba(244,237,226,0))',
+          background:
+            'linear-gradient(to bottom, light-dark(rgba(244,237,226,0.9), rgba(26,21,14,0.9)), light-dark(rgba(244,237,226,0), rgba(26,21,14,0)))',
           pointerEvents: 'none',
         }}
       />{' '}
@@ -154,41 +157,44 @@ export default function Hero({ id = 'home' }) {
         }}
       >
         {' '}
-        <a href="#home" aria-label="Concept Design">
+        <a href="#home" aria-label={tr('Concept Design')}>
           <img
             src="/redesign/logo-black.webp"
-            alt="Concept Design"
+            alt={tr('Concept Design')}
             style={{ height: '68px', display: 'block' }}
           />
         </a>{' '}
         <div style={{ display: 'flex', gap: '36px', fontSize: '14px', fontWeight: '500' }}>
           {' '}
           <a href="#home" className="nav-link on" aria-current="page">
-            {'Home'}
+            {tr('Home')}
           </a>{' '}
           <a href="#about" className="nav-link">
-            {'About'}
+            {tr('About')}
           </a>{' '}
           <a href="#services" className="nav-link">
-            {'Services'}
+            {tr('Services')}
           </a>{' '}
           <a href="#portfolio" className="nav-link">
-            {'Projects'}
+            {tr('Projects')}
           </a>{' '}
           <a href="#stats" className="nav-link">
-            {'Achievements'}
+            {tr('Achievements')}
           </a>{' '}
           <a href="#contact" className="nav-link">
-            {'Contact'}
+            {tr('Contact')}
           </a>{' '}
         </div>{' '}
-        <a
-          href="#contact"
-          className="btn btn-dark"
-          style={{ fontSize: '14px', padding: '13px 26px' }}
-        >
-          {'Start your project'}
-        </a>{' '}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <Prefs />
+          <a
+            href="#contact"
+            className="btn btn-dark"
+            style={{ fontSize: '14px', padding: '13px 26px' }}
+          >
+            {tr('Start your project')}
+          </a>
+        </div>{' '}
       </nav>{' '}
       <div
         className="hero-in"
@@ -203,6 +209,7 @@ export default function Hero({ id = 'home' }) {
       >
         {' '}
         <div
+          lang="en"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -220,7 +227,7 @@ export default function Hero({ id = 'home' }) {
             aria-hidden="true"
             style={{ width: '40px', height: '1px', background: '#A9803F' }}
           />
-          {'CONCEPT DESIGN'}
+          {tr('CONCEPT DESIGN')}
           <span
             aria-hidden="true"
             style={{ width: '40px', height: '1px', background: '#A9803F' }}
@@ -234,10 +241,10 @@ export default function Hero({ id = 'home' }) {
               fontWeight: '600',
               fontSize: '88px',
               lineHeight: '1.02',
-              color: '#14110F',
+              color: 'light-dark(#14110F, #f0edeb)',
             }}
           >
-            {'Architecture'}
+            {tr('Architecture')}
           </span>
           <span
             style={{
@@ -248,7 +255,7 @@ export default function Hero({ id = 'home' }) {
               color: '#A9803F',
             }}
           >
-            {'that inspires the future'}
+            {tr('that inspires the future')}
           </span>
         </h1>{' '}
         <svg
@@ -271,21 +278,21 @@ export default function Hero({ id = 'home' }) {
             margin: '18px auto 0',
             fontSize: '16px',
             lineHeight: '1.8',
-            color: '#2B2521',
+            color: 'light-dark(#2B2521, #ded8d4)',
             maxWidth: '440px',
           }}
         >
-          {
-            'We turn ideas into refined spaces where beauty meets function, shaped by the latest in architectural design.'
-          }
+          {tr(
+            'We turn ideas into refined spaces where beauty meets function, shaped by the latest in architectural design.',
+          )}
         </p>{' '}
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', marginTop: '30px' }}>
           {' '}
           <a href="#portfolio" className="btn btn-dark" style={{ padding: '17px 34px' }}>
-            {'View projects'}
+            {tr('View projects')}
           </a>{' '}
           <a href="#contact" className="btn btn-line" style={{ padding: '15.5px 32px' }}>
-            {'Start your project'}
+            {tr('Start your project')}
           </a>{' '}
         </div>{' '}
         <div
@@ -295,27 +302,33 @@ export default function Hero({ id = 'home' }) {
             gap: '44px',
             marginTop: '44px',
             paddingTop: '20px',
-            borderTop: '1px solid rgba(20,17,15,0.18)',
+            borderTop: '1px solid light-dark(rgba(20,17,15,0.18), rgba(240,237,235,0.18))',
           }}
         >
           {' '}
           <div className={`stat ${v.done}`}>
             <div>
-              <span className="stat-num">{v.n1}</span>
+              <span className="stat-num" dir="ltr">
+                {v.n1}
+              </span>
             </div>
-            <span className="stat-label">{'Projects completed'}</span>
+            <span className="stat-label">{tr('Projects completed')}</span>
           </div>{' '}
           <div className={`stat ${v.done}`}>
             <div>
-              <span className="stat-num">{v.n2}</span>
+              <span className="stat-num" dir="ltr">
+                {v.n2}
+              </span>
             </div>
-            <span className="stat-label">{'Years of experience'}</span>
+            <span className="stat-label">{tr('Years of experience')}</span>
           </div>{' '}
           <div className={`stat ${v.done}`}>
             <div>
-              <span className="stat-num">{v.n3}</span>
+              <span className="stat-num" dir="ltr">
+                {v.n3}
+              </span>
             </div>
-            <span className="stat-label">{'Client satisfaction'}</span>
+            <span className="stat-label">{tr('Client satisfaction')}</span>
           </div>{' '}
         </div>{' '}
       </div>{' '}
@@ -333,8 +346,8 @@ export default function Hero({ id = 'home' }) {
           fontFamily: 'inherit',
           fontSize: '13px',
           fontWeight: '500',
-          color: '#14110F',
-          background: 'rgba(244,237,226,0.92)',
+          color: 'light-dark(#14110F, #f0edeb)',
+          background: 'light-dark(rgba(244,237,226,0.92), rgba(26,21,14,0.92))',
           border: '1px solid rgba(169,128,63,0.5)',
           borderRadius: '999px',
           padding: '10px 16px',
@@ -351,7 +364,7 @@ export default function Hero({ id = 'home' }) {
             strokeLinejoin="round"
           />
         </svg>
-        {'Replay animation'}
+        {tr('Replay animation')}
       </button>{' '}
     </div>
   );

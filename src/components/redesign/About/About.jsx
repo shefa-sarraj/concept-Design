@@ -1,6 +1,7 @@
 // About: generated from the approved design board, then kept by hand.
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
+import { tr } from '../../../lib/prefs';
 import './About.css';
 
 class AboutLogic extends SectionLogic {
@@ -8,8 +9,8 @@ class AboutLogic extends SectionLogic {
     super(props);
     this.P = [
       {
-        name: 'Modern villa',
-        room: 'Villa exterior',
+        name: tr('Modern villa'),
+        room: tr('Villa exterior'),
         photo: '/redesign/exterior.webp',
         sketch: '/redesign/sk-exterior.webp',
         layout: 'res',
@@ -26,8 +27,8 @@ class AboutLogic extends SectionLogic {
         },
       },
       {
-        name: 'Classic villa',
-        room: 'Villa exterior',
+        name: tr('Classic villa'),
+        room: tr('Villa exterior'),
         photo: '/redesign/villa.webp',
         sketch: '/redesign/sk-villa.webp',
         layout: 'res',
@@ -44,8 +45,8 @@ class AboutLogic extends SectionLogic {
         },
       },
       {
-        name: 'Family living room',
-        room: 'Living room',
+        name: tr('Family living room'),
+        room: tr('Living room'),
         photo: '/redesign/interior.webp',
         sketch: '/redesign/interior-sketch.webp',
         layout: 'res',
@@ -62,8 +63,8 @@ class AboutLogic extends SectionLogic {
         },
       },
       {
-        name: 'Mosque',
-        room: 'Prayer hall',
+        name: tr('Mosque'),
+        room: tr('Prayer hall'),
         photo: '/redesign/mosque.webp',
         sketch: '/redesign/sk-mosque.webp',
         layout: 'mosque',
@@ -80,8 +81,8 @@ class AboutLogic extends SectionLogic {
         },
       },
       {
-        name: 'Retail store',
-        room: 'Shop floor',
+        name: tr('Retail store'),
+        room: tr('Shop floor'),
         photo: '/redesign/commercial.webp',
         sketch: '/redesign/sk-commercial.webp',
         layout: 'retail',
@@ -98,8 +99,8 @@ class AboutLogic extends SectionLogic {
         },
       },
       {
-        name: 'Garden terrace',
-        room: 'Garden',
+        name: tr('Garden terrace'),
+        room: tr('Garden'),
         photo: '/redesign/landscape.webp',
         sketch: '/redesign/sk-landscape.webp',
         layout: 'garden',
@@ -118,34 +119,39 @@ class AboutLogic extends SectionLogic {
     ];
     this.SHOW = [
       [
-        [52, 33, 'Stone cladding', 'A lit stone column anchors the glass box.'],
-        [66, 50, 'Full-height glazing', 'Floor-to-ceiling glass opens the living space.'],
-        [62, 76, 'Pool terrace', 'A shallow pool with a fire pit for evenings outside.'],
+        [52, 33, tr('Stone cladding'), tr('A lit stone column anchors the glass box.')],
+        [66, 50, tr('Full-height glazing'), tr('Floor-to-ceiling glass opens the living space.')],
+        [62, 76, tr('Pool terrace'), tr('A shallow pool with a fire pit for evenings outside.')],
       ],
       [
-        [24, 44, 'Arched entrance', 'A tall arch with a carved lattice screen.'],
-        [74, 38, 'Stepped terraces', 'Layered balconies with warm, hidden lighting.'],
-        [60, 70, 'Pool in the stone court', 'Water set into the paving, framed by planting.'],
+        [24, 44, tr('Arched entrance'), tr('A tall arch with a carved lattice screen.')],
+        [74, 38, tr('Stepped terraces'), tr('Layered balconies with warm, hidden lighting.')],
+        [
+          60,
+          70,
+          tr('Pool in the stone court'),
+          tr('Water set into the paving, framed by planting.'),
+        ],
       ],
       [
-        [60, 18, 'Layered cove ceiling', 'Curved ceiling planes with soft hidden light.'],
-        [46, 44, 'Marble feature wall', 'Book-matched marble flanked by lit niches.'],
-        [74, 64, 'Curved sofa', 'Soft neutrals shaped around conversation.'],
+        [60, 18, tr('Layered cove ceiling'), tr('Curved ceiling planes with soft hidden light.')],
+        [46, 44, tr('Marble feature wall'), tr('Book-matched marble flanked by lit niches.')],
+        [74, 64, tr('Curved sofa'), tr('Soft neutrals shaped around conversation.')],
       ],
       [
-        [44, 36, 'Faceted dome', 'A white dome folded into crisp facets.'],
-        [48, 60, 'Pointed arches', 'Tall arched openings glowing from inside.'],
-        [44, 82, 'Reflecting pool', 'Still water doubles the facade at night.'],
+        [44, 36, tr('Faceted dome'), tr('A white dome folded into crisp facets.')],
+        [48, 60, tr('Pointed arches'), tr('Tall arched openings glowing from inside.')],
+        [44, 82, tr('Reflecting pool'), tr('Still water doubles the facade at night.')],
       ],
       [
-        [52, 34, 'Pendant lighting', 'Lantern pendants and linear lights guide the eye.'],
-        [57, 68, 'Produce island', 'A wooden island makes fresh produce the centrepiece.'],
-        [18, 64, 'Wood and marble', 'Warm timber shelving on a polished marble floor.'],
+        [52, 34, tr('Pendant lighting'), tr('Lantern pendants and linear lights guide the eye.')],
+        [57, 68, tr('Produce island'), tr('A wooden island makes fresh produce the centrepiece.')],
+        [18, 64, tr('Wood and marble'), tr('Warm timber shelving on a polished marble floor.')],
       ],
       [
-        [30, 60, 'Lit water channel', 'Cascades run the length of the terrace.'],
-        [76, 62, 'Fire-pit lounge', 'A sunken seating area around an open flame.'],
-        [42, 34, 'Infinity pool', 'The pool edge melts into the sea view.'],
+        [30, 60, tr('Lit water channel'), tr('Cascades run the length of the terrace.')],
+        [76, 62, tr('Fire-pit lounge'), tr('A sunken seating area around an open flame.')],
+        [42, 34, tr('Infinity pool'), tr('The pool edge melts into the sea view.')],
       ],
     ];
     this.state = { hover: false, active: 0, tour: -1, phase: 0, walking: false, yaw: 0, pitch: 0 };
@@ -301,8 +307,8 @@ class AboutLogic extends SectionLogic {
     }
     v.navOn = hover ? 1 : 0;
     v.hint = hover
-      ? 'You have control: use the arrows, then click the front card to see the project.'
-      : 'Our projects, from sketch to space. Hover to take control.';
+      ? tr('You have control: use the arrows, then click the front card to see the project.')
+      : tr('Our projects, from sketch to space. Hover to take control.');
     v.hoverOn = () => this.setState({ hover: true });
     v.hoverOff = () => {
       if (this.state.tour < 0) this.setState({ hover: false });
@@ -355,10 +361,10 @@ class AboutLogic extends SectionLogic {
     v.hso = step === 4 ? 1 : 0;
     v.tourHint =
       step <= 0
-        ? 'From sketch to render'
+        ? tr('From sketch to render')
         : step === 4
-          ? 'The full picture'
-          : 'Detail ' + step + ' of 3';
+          ? tr('The full picture')
+          : tr('Detail {n} of 3', { n: step });
     const cur = tour >= 0 ? tour : active,
       going = tour >= 0 && phase >= 2 && this.state.run;
     for (let i = 0; i < n; i++) {
@@ -440,9 +446,9 @@ export default function About({ id = 'about' }) {
         position: 'relative',
         overflow: 'clip',
         overflowClipMargin: 'var(--bleed, 0px)',
-        background: '#F4EDE2',
+        background: 'light-dark(#F4EDE2, #1a150e)',
         fontFamily: "'Montserrat', sans-serif",
-        color: '#14110F',
+        color: 'light-dark(#14110F, #f0edeb)',
       }}
       className="rd-about"
       ref={rootRef}
@@ -478,7 +484,7 @@ export default function About({ id = 'about' }) {
             color: '#A9803F',
           }}
         >
-          {'Our story'}
+          {tr('Our story')}
         </div>{' '}
         <h2
           id="about-title"
@@ -488,24 +494,40 @@ export default function About({ id = 'about' }) {
             fontWeight: '600',
             fontSize: '60px',
             lineHeight: '1.04',
-            color: '#14110F',
+            color: 'light-dark(#14110F, #f0edeb)',
           }}
         >
-          {'We redefine what design means'}
+          {tr('We redefine what design means')}
         </h2>{' '}
-        <p style={{ margin: '22px 0 0', fontSize: '15px', lineHeight: '1.8', color: '#3B332D' }}>
-          <strong style={{ fontWeight: '600', color: '#14110F' }}>{'Concept Design'}</strong>
-          {
-            ' is a studio for architecture, interior and exterior design, and landscape design. We create design solutions that bring luxury and function together.'
-          }
+        <p
+          style={{
+            margin: '22px 0 0',
+            fontSize: '15px',
+            lineHeight: '1.8',
+            color: 'light-dark(#3B332D, #d2cac4)',
+          }}
+        >
+          <strong style={{ fontWeight: '600', color: 'light-dark(#14110F, #f0edeb)' }}>
+            {tr('Concept Design')}
+          </strong>
+          {tr(
+            ' is a studio for architecture, interior and exterior design, and landscape design. We create design solutions that bring luxury and function together.',
+          )}
         </p>{' '}
-        <p style={{ margin: '12px 0 0', fontSize: '15px', lineHeight: '1.8', color: '#3B332D' }}>
-          {
-            'With more than 7 years in the Palestinian market, our team of architects turns your vision into a real space that goes beyond what you expected.'
-          }
+        <p
+          style={{
+            margin: '12px 0 0',
+            fontSize: '15px',
+            lineHeight: '1.8',
+            color: 'light-dark(#3B332D, #d2cac4)',
+          }}
+        >
+          {tr(
+            'With more than 7 years in the Palestinian market, our team of architects turns your vision into a real space that goes beyond what you expected.',
+          )}
         </p>{' '}
         <a href="#contact" className="btn btn-dark" style={{ marginTop: '30px' }}>
-          {'Get to know us'}
+          {tr('Get to know us')}
         </a>{' '}
       </div>{' '}
       <div className="deck" onMouseEnter={v.hoverOn} onMouseLeave={v.hoverOff}>
@@ -513,7 +535,7 @@ export default function About({ id = 'about' }) {
         <button
           type="button"
           className={`card ${v.f0}`}
-          aria-label="Modern villa, Exterior design. Step inside"
+          aria-label={tr('Modern villa, Exterior design. Step inside')}
           onClick={v.c0}
           style={{ zIndex: v.z0, opacity: v.o0, transform: v.t0 }}
         >
@@ -521,16 +543,16 @@ export default function About({ id = 'about' }) {
           <img className="sk" src="/redesign/sk-exterior.webp" alt="" />{' '}
           <img className="ph" src="/redesign/exterior.webp" alt="" style={{ opacity: v.p0 }} />{' '}
           <span className="tag" style={{ opacity: v.g0 }}>
-            {'Modern villa'}
+            {tr('Modern villa')}
           </span>{' '}
           <span className="enter" aria-hidden="true" style={{ opacity: v.e0 }}>
-            {'See the project'}
+            {tr('See the project')}
           </span>{' '}
         </button>{' '}
         <button
           type="button"
           className={`card ${v.f1}`}
-          aria-label="Classic villa, Architecture. Step inside"
+          aria-label={tr('Classic villa, Architecture. Step inside')}
           onClick={v.c1}
           style={{ zIndex: v.z1, opacity: v.o1, transform: v.t1 }}
         >
@@ -538,16 +560,16 @@ export default function About({ id = 'about' }) {
           <img className="sk" src="/redesign/sk-villa.webp" alt="" />{' '}
           <img className="ph" src="/redesign/villa.webp" alt="" style={{ opacity: v.p1 }} />{' '}
           <span className="tag" style={{ opacity: v.g1 }}>
-            {'Classic villa'}
+            {tr('Classic villa')}
           </span>{' '}
           <span className="enter" aria-hidden="true" style={{ opacity: v.e1 }}>
-            {'See the project'}
+            {tr('See the project')}
           </span>{' '}
         </button>{' '}
         <button
           type="button"
           className={`card ${v.f2}`}
-          aria-label="Family living room, Interior design. Step inside"
+          aria-label={tr('Family living room, Interior design. Step inside')}
           onClick={v.c2}
           style={{ zIndex: v.z2, opacity: v.o2, transform: v.t2 }}
         >
@@ -555,16 +577,16 @@ export default function About({ id = 'about' }) {
           <img className="sk" src="/redesign/interior-sketch.webp" alt="" />{' '}
           <img className="ph" src="/redesign/interior.webp" alt="" style={{ opacity: v.p2 }} />{' '}
           <span className="tag" style={{ opacity: v.g2 }}>
-            {'Family living room'}
+            {tr('Family living room')}
           </span>{' '}
           <span className="enter" aria-hidden="true" style={{ opacity: v.e2 }}>
-            {'See the project'}
+            {tr('See the project')}
           </span>{' '}
         </button>{' '}
         <button
           type="button"
           className={`card ${v.f3}`}
-          aria-label="Mosque, Architecture. Step inside"
+          aria-label={tr('Mosque, Architecture. Step inside')}
           onClick={v.c3}
           style={{ zIndex: v.z3, opacity: v.o3, transform: v.t3 }}
         >
@@ -572,16 +594,16 @@ export default function About({ id = 'about' }) {
           <img className="sk" src="/redesign/sk-mosque.webp" alt="" />{' '}
           <img className="ph" src="/redesign/mosque.webp" alt="" style={{ opacity: v.p3 }} />{' '}
           <span className="tag" style={{ opacity: v.g3 }}>
-            {'Mosque'}
+            {tr('Mosque')}
           </span>{' '}
           <span className="enter" aria-hidden="true" style={{ opacity: v.e3 }}>
-            {'See the project'}
+            {tr('See the project')}
           </span>{' '}
         </button>{' '}
         <button
           type="button"
           className={`card ${v.f4}`}
-          aria-label="Retail store, Commercial design. Step inside"
+          aria-label={tr('Retail store, Commercial design. Step inside')}
           onClick={v.c4}
           style={{ zIndex: v.z4, opacity: v.o4, transform: v.t4 }}
         >
@@ -589,16 +611,16 @@ export default function About({ id = 'about' }) {
           <img className="sk" src="/redesign/sk-commercial.webp" alt="" />{' '}
           <img className="ph" src="/redesign/commercial.webp" alt="" style={{ opacity: v.p4 }} />{' '}
           <span className="tag" style={{ opacity: v.g4 }}>
-            {'Retail store'}
+            {tr('Retail store')}
           </span>{' '}
           <span className="enter" aria-hidden="true" style={{ opacity: v.e4 }}>
-            {'See the project'}
+            {tr('See the project')}
           </span>{' '}
         </button>{' '}
         <button
           type="button"
           className={`card ${v.f5}`}
-          aria-label="Garden terrace, Landscape design. Step inside"
+          aria-label={tr('Garden terrace, Landscape design. Step inside')}
           onClick={v.c5}
           style={{ zIndex: v.z5, opacity: v.o5, transform: v.t5 }}
         >
@@ -606,16 +628,16 @@ export default function About({ id = 'about' }) {
           <img className="sk" src="/redesign/sk-landscape.webp" alt="" />{' '}
           <img className="ph" src="/redesign/landscape.webp" alt="" style={{ opacity: v.p5 }} />{' '}
           <span className="tag" style={{ opacity: v.g5 }}>
-            {'Garden terrace'}
+            {tr('Garden terrace')}
           </span>{' '}
           <span className="enter" aria-hidden="true" style={{ opacity: v.e5 }}>
-            {'See the project'}
+            {tr('See the project')}
           </span>{' '}
         </button>{' '}
         <button
           type="button"
           className="nav"
-          aria-label="Previous project"
+          aria-label={tr('Previous project')}
           onClick={v.prev}
           style={{ left: '120px', opacity: v.navOn }}
         >
@@ -644,7 +666,7 @@ export default function About({ id = 'about' }) {
         <button
           type="button"
           className="nav"
-          aria-label="Next project"
+          aria-label={tr('Next project')}
           onClick={v.next}
           style={{ right: '120px', opacity: v.navOn }}
         >
@@ -673,7 +695,7 @@ export default function About({ id = 'about' }) {
           margin: '0',
           textAlign: 'center',
           fontSize: '13px',
-          color: '#3B332D',
+          color: 'light-dark(#3B332D, #d2cac4)',
         }}
       >
         {v.hint}
@@ -697,8 +719,8 @@ export default function About({ id = 'about' }) {
               <path d="M11 6.8 6 20M13 6.8 18 20M8.2 14.5h7.6" />
             </svg>
           </div>
-          <div className="ft">{'Creative vision'}</div>
-          <div className="fd">{'Designs that reflect who you are and what you need.'}</div>
+          <div className="ft">{tr('Creative vision')}</div>
+          <div className="fd">{tr('Designs that reflect who you are and what you need.')}</div>
         </div>{' '}
         <div className="col" tabIndex="0">
           <div className="feat-ico">
@@ -707,8 +729,8 @@ export default function About({ id = 'about' }) {
               <path d="M8.6 11.3 6 3h4l2 5 2-5h4l-2.6 8.3M12 13v4" />
             </svg>
           </div>
-          <div className="ft">{'Uncompromising quality'}</div>
-          <div className="fd">{'The highest standards at every stage of the work.'}</div>
+          <div className="ft">{tr('Uncompromising quality')}</div>
+          <div className="fd">{tr('The highest standards at every stage of the work.')}</div>
         </div>{' '}
         <div className="col" tabIndex="0">
           <div className="feat-ico">
@@ -717,14 +739,14 @@ export default function About({ id = 'about' }) {
               <path d="M12 7.5V12l3 2" />
             </svg>
           </div>
-          <div className="ft">{'On-time delivery'}</div>
-          <div className="fd">{'We respect your time and keep to the dates we agree.'}</div>
+          <div className="ft">{tr('On-time delivery')}</div>
+          <div className="fd">{tr('We respect your time and keep to the dates we agree.')}</div>
         </div>{' '}
       </div>{' '}
       <div
         className={`tour ${v.tourIn}`}
         role="dialog"
-        aria-label="Project tour"
+        aria-label={tr('Project tour')}
         aria-hidden={v.tourHidden}
         style={{
           left: `${v.tl}px`,
@@ -865,7 +887,12 @@ export default function About({ id = 'about' }) {
           style={{ left: '72px', display: 'flex', gap: '12px', opacity: v.uiOn }}
         >
           {' '}
-          <button type="button" className="tnav" aria-label="Previous project" onClick={v.tPrev}>
+          <button
+            type="button"
+            className="tnav"
+            aria-label={tr('Previous project')}
+            onClick={v.tPrev}
+          >
             <svg
               width="18"
               height="18"
@@ -880,7 +907,7 @@ export default function About({ id = 'about' }) {
               <path d="M11 3 5 9l6 6" />
             </svg>
           </button>{' '}
-          <button type="button" className="tnav" aria-label="Next project" onClick={v.tNext}>
+          <button type="button" className="tnav" aria-label={tr('Next project')} onClick={v.tNext}>
             <svg
               width="18"
               height="18"
@@ -898,7 +925,7 @@ export default function About({ id = 'about' }) {
           <button
             type="button"
             className="tnav"
-            aria-label="Play from the start"
+            aria-label={tr('Play from the start')}
             onClick={v.tAgain}
           >
             <svg
@@ -922,7 +949,7 @@ export default function About({ id = 'about' }) {
           onClick={v.tClose}
           style={{ right: '72px', padding: '14px 26px', opacity: v.uiOn }}
         >
-          {'Back to projects'}
+          {tr('Back to projects')}
         </button>{' '}
       </div>{' '}
     </section>

@@ -1,6 +1,7 @@
 // Stats: generated from the approved design board, then kept by hand.
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
+import { tr } from '../../../lib/prefs';
 import './Stats.css';
 
 class StatsLogic extends SectionLogic {
@@ -115,7 +116,7 @@ export default function Stats({ id = 'stats' }) {
             color: '#E2C07F',
           }}
         >
-          {'In numbers'}
+          {tr('In numbers')}
         </div>{' '}
         <h2
           id="stats-title"
@@ -129,7 +130,7 @@ export default function Stats({ id = 'stats' }) {
             whiteSpace: 'nowrap',
           }}
         >
-          {'Seven years of building'}
+          {tr('Seven years of building')}
         </h2>
       </div>{' '}
       <a
@@ -137,7 +138,7 @@ export default function Stats({ id = 'stats' }) {
         href="#portfolio"
         style={{ position: 'absolute', right: '56px', top: '150px', gap: '10px' }}
       >
-        <span>{'See the projects'}</span>
+        <span>{tr('See the projects')}</span>
         <svg
           width="18"
           height="18"
@@ -160,8 +161,8 @@ export default function Stats({ id = 'stats' }) {
             {v.n0}
             <sup>{'+'}</sup>
           </span>
-          <span className="l">{'Completed projects'}</span>
-          <span className="d">{'Homes, interiors, shops, gardens and mosques.'}</span>
+          <span className="l">{tr('Completed projects')}</span>
+          <span className="d">{tr('Homes, interiors, shops, gardens and mosques.')}</span>
         </div>{' '}
         <div className={`st ${v.on1}`} onMouseEnter={v.pick1}>
           <i className="tick" aria-hidden="true" style={{ width: `calc(${v.bar1}% - 28px)` }} />
@@ -169,8 +170,8 @@ export default function Stats({ id = 'stats' }) {
             {v.n1}
             <sup>{'+'}</sup>
           </span>
-          <span className="l">{'Years of experience'}</span>
-          <span className="d">{'Of designing and following projects to handover.'}</span>
+          <span className="l">{tr('Years of experience')}</span>
+          <span className="d">{tr('Of designing and following projects to handover.')}</span>
         </div>{' '}
         <div className={`st ${v.on2}`} onMouseEnter={v.pick2}>
           <i className="tick" aria-hidden="true" style={{ width: `calc(${v.bar2}% - 28px)` }} />
@@ -178,8 +179,8 @@ export default function Stats({ id = 'stats' }) {
             {v.n2}
             <sup>{'%'}</sup>
           </span>
-          <span className="l">{'Client satisfaction'}</span>
-          <span className="d">{'Of our clients would work with us again.'}</span>
+          <span className="l">{tr('Client satisfaction')}</span>
+          <span className="d">{tr('Of our clients would work with us again.')}</span>
         </div>{' '}
         <div className={`st ${v.on3}`} onMouseEnter={v.pick3}>
           <i className="tick" aria-hidden="true" style={{ width: `calc(${v.bar3}% - 28px)` }} />
@@ -187,8 +188,8 @@ export default function Stats({ id = 'stats' }) {
             {v.n3}
             <sup>{'+'}</sup>
           </span>
-          <span className="l">{'Returning clients'}</span>
-          <span className="d">{'Who came back to us for their next project.'}</span>
+          <span className="l">{tr('Returning clients')}</span>
+          <span className="d">{tr('Who came back to us for their next project.')}</span>
         </div>{' '}
       </div>{' '}
     </section>

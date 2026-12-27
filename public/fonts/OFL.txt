@@ -1,2 +1,3 @@
 Copyright for Cormorant Garamond: The Cormorant Project Authors. Montserrat: The Montserrat Project Authors. Allura: TypeSETit, LLC.
-All three are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+Amiri: The Amiri Project Authors. IBM Plex Sans Arabic: IBM Corp.
+All five are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org

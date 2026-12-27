@@ -1,6 +1,7 @@
 // WhyUs: generated from the approved design board, then kept by hand.
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
+import { tr } from '../../../lib/prefs';
 import './WhyUs.css';
 
 class WhyUsLogic extends SectionLogic {
@@ -45,9 +46,9 @@ export default function WhyUs({ id = 'why' }) {
         height: '900px',
         position: 'relative',
         overflow: 'hidden',
-        background: '#F4EDE2',
+        background: 'light-dark(#F4EDE2, #1a150e)',
         fontFamily: "'Montserrat', sans-serif",
-        color: '#14110F',
+        color: 'light-dark(#14110F, #f0edeb)',
       }}
       className="rd-why"
       ref={rootRef}
@@ -78,7 +79,7 @@ export default function WhyUs({ id = 'why' }) {
             color: '#A9803F',
           }}
         >
-          {'Why us'}
+          {tr('Why us')}
         </div>{' '}
         <h2
           id="why-title"
@@ -88,11 +89,11 @@ export default function WhyUs({ id = 'why' }) {
             fontWeight: '600',
             fontSize: '58px',
             lineHeight: '1.04',
-            color: '#14110F',
+            color: 'light-dark(#14110F, #f0edeb)',
             whiteSpace: 'nowrap',
           }}
         >
-          {'Why choose Concept Design'}
+          {tr('Why choose Concept Design')}
         </h2>
       </div>{' '}
       <p
@@ -104,19 +105,19 @@ export default function WhyUs({ id = 'why' }) {
           width: '560px',
           fontSize: '15px',
           lineHeight: '1.7',
-          color: '#3B332D',
+          color: 'light-dark(#3B332D, #d2cac4)',
         }}
       >
-        {
-          'We offer more than design: a complete experience, from the first idea to the final handover.'
-        }
+        {tr(
+          'We offer more than design: a complete experience, from the first idea to the final handover.',
+        )}
       </p>{' '}
       <a
         className="btn btn-dark"
         href="#contact"
         style={{ position: 'absolute', right: '56px', top: '228px', gap: '10px' }}
       >
-        <span>{'Start your project'}</span>
+        <span>{tr('Start your project')}</span>
         <svg
           width="18"
           height="18"
@@ -152,11 +153,11 @@ export default function WhyUs({ id = 'why' }) {
           <span className="n" aria-hidden="true">
             {'01'}
           </span>
-          <span className="tt">{'Innovative design solutions'}</span>
+          <span className="tt">{tr('Innovative design solutions')}</span>
           <span className="dd">
-            {
-              'We create original, creative solutions for every project, shaped by what the client needs and by the character of the place.'
-            }
+            {tr(
+              'We create original, creative solutions for every project, shaped by what the client needs and by the character of the place.',
+            )}
           </span>
         </button>{' '}
         <button type="button" className={`pl ${v.on1}`} onMouseEnter={v.pick1} onClick={v.pick1}>
@@ -178,11 +179,11 @@ export default function WhyUs({ id = 'why' }) {
           <span className="n" aria-hidden="true">
             {'02'}
           </span>
-          <span className="tt">{'Professional architectural expertise'}</span>
+          <span className="tt">{tr('Professional architectural expertise')}</span>
           <span className="dd">
-            {
-              'A team of highly qualified architects with wide experience across every kind of project.'
-            }
+            {tr(
+              'A team of highly qualified architects with wide experience across every kind of project.',
+            )}
           </span>
         </button>{' '}
         <button type="button" className={`pl ${v.on2}`} onMouseEnter={v.pick2} onClick={v.pick2}>
@@ -204,11 +205,11 @@ export default function WhyUs({ id = 'why' }) {
           <span className="n" aria-hidden="true">
             {'03'}
           </span>
-          <span className="tt">{'High quality of execution'}</span>
+          <span className="tt">{tr('High quality of execution')}</span>
           <span className="dd">
-            {
-              'We hold to the highest quality standards at every stage of design and execution, for exceptional results.'
-            }
+            {tr(
+              'We hold to the highest quality standards at every stage of design and execution, for exceptional results.',
+            )}
           </span>
         </button>{' '}
         <button type="button" className={`pl ${v.on3}`} onMouseEnter={v.pick3} onClick={v.pick3}>
@@ -230,11 +231,11 @@ export default function WhyUs({ id = 'why' }) {
           <span className="n" aria-hidden="true">
             {'04'}
           </span>
-          <span className="tt">{'Close follow-up of every project'}</span>
+          <span className="tt">{tr('Close follow-up of every project')}</span>
           <span className="dd">
-            {
-              'We follow every detail of your project, from the very first moment to the final handover.'
-            }
+            {tr(
+              'We follow every detail of your project, from the very first moment to the final handover.',
+            )}
           </span>
         </button>{' '}
       </div>{' '}

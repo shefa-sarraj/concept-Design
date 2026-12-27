@@ -44,9 +44,9 @@
   z-index: -1;
   background: linear-gradient(
     100deg,
-    rgba(255, 255, 255, 0),
-    rgba(255, 255, 255, 0.55),
-    rgba(255, 255, 255, 0)
+    light-dark(rgba(255, 255, 255, 0), rgba(0, 0, 0, 0)),
+    light-dark(rgba(255, 255, 255, 0.55), rgba(0, 0, 0, 0.55)),
+    light-dark(rgba(255, 255, 255, 0), rgba(0, 0, 0, 0))
   );
   transform: skewX(-20deg);
   transition: left 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -72,8 +72,12 @@
   outline-offset: 4px;
 }
 .rd-about .btn-dark {
-  color: rgb(246, 239, 227);
-  background: linear-gradient(rgb(44, 38, 34) 0%, rgb(20, 17, 15) 60%, rgb(12, 10, 9) 100%);
+  color: light-dark(rgb(246, 239, 227), rgba(24, 20, 13, 1));
+  background: linear-gradient(
+    light-dark(rgb(44, 38, 34), rgba(221, 215, 211, 1)) 0%,
+    light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1)) 60%,
+    light-dark(rgb(12, 10, 9), rgba(246, 244, 243, 1)) 100%
+  );
   box-shadow:
     rgba(255, 255, 255, 0.16) 0px 1px 0px inset,
     rgba(0, 0, 0, 0.35) 0px -2px 0px inset,
@@ -85,7 +89,7 @@
 }
 .rd-about .btn-dark:hover,
 .rd-about .btn-dark:focus-visible {
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   box-shadow:
     rgba(255, 255, 255, 0.5) 0px 1px 0px inset,
     rgba(92, 64, 22, 0.35) 0px -2px 0px inset,
@@ -93,10 +97,10 @@
     rgba(140, 102, 41, 0.7) 0px 18px 32px -12px;
 }
 .rd-about .btn-cream {
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   background: linear-gradient(
-    rgb(255, 251, 243) 0%,
-    rgb(244, 237, 226) 60%,
+    light-dark(rgb(255, 251, 243), rgba(8, 7, 4, 1)) 0%,
+    light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1)) 60%,
     rgb(230, 220, 203) 100%
   );
   box-shadow:
@@ -180,10 +184,10 @@
   pointer-events: none;
   background: linear-gradient(
     to right,
-    rgb(244, 237, 226) 0%,
-    rgb(244, 237, 226) 32%,
-    rgba(244, 237, 226, 0.8) 40%,
-    rgba(244, 237, 226, 0) 56%
+    light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1)) 0%,
+    light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1)) 32%,
+    light-dark(rgba(244, 237, 226, 0.8), rgba(26, 21, 14, 0.8)) 40%,
+    light-dark(rgba(244, 237, 226, 0), rgba(26, 21, 14, 0)) 56%
   );
 }
 .rd-about .contact {
@@ -213,8 +217,8 @@
   padding: 0px;
   border-radius: 20px;
   overflow: hidden;
-  border: 8px solid rgb(251, 247, 240);
-  background: rgb(251, 247, 240);
+  border: 8px solid light-dark(rgb(251, 247, 240), rgba(12, 10, 7, 1));
+  background: light-dark(rgb(251, 247, 240), rgba(12, 10, 7, 1));
   box-shadow: rgba(12, 10, 9, 0.55) 0px 30px 60px -30px;
   cursor: pointer;
   transform-style: preserve-3d;
@@ -259,8 +263,8 @@
   font-family: Montserrat, sans-serif;
   font-size: 12px;
   font-weight: 600;
-  color: rgb(244, 237, 226);
-  background: rgba(20, 17, 15, 0.85);
+  color: light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1));
+  background: light-dark(rgba(20, 17, 15, 0.85), rgba(240, 237, 235, 0.85));
   transition:
     opacity 0.5s,
     transform 0.5s;
@@ -278,8 +282,8 @@
   font-family: Montserrat, sans-serif;
   font-size: 12px;
   font-weight: 600;
-  color: rgb(20, 17, 15);
-  background: rgba(251, 247, 240, 0.94);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
+  background: light-dark(rgba(251, 247, 240, 0.94), rgba(12, 10, 7, 0.94));
   transition: opacity 0.5s;
 }
 .rd-about .nav {
@@ -293,8 +297,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgb(246, 239, 227);
-  background: linear-gradient(rgb(44, 38, 34), rgb(20, 17, 15));
+  color: light-dark(rgb(246, 239, 227), rgba(24, 20, 13, 1));
+  background: linear-gradient(
+    light-dark(rgb(44, 38, 34), rgba(221, 215, 211, 1)),
+    light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1))
+  );
   box-shadow:
     rgba(255, 255, 255, 0.16) 0px 1px 0px inset,
     rgba(12, 10, 9, 0.8) 0px 10px 20px -10px;
@@ -321,14 +328,14 @@
   width: 8px;
   height: 8px;
   border-radius: 99px;
-  background: rgba(20, 17, 15, 0.25);
+  background: light-dark(rgba(20, 17, 15, 0.25), rgba(240, 237, 235, 0.25));
   transition:
     width 0.4s,
     background 0.4s;
 }
 .rd-about .dot.on {
   width: 26px;
-  background: rgb(20, 17, 15);
+  background: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
 }
 .rd-about .col {
   position: relative;
@@ -349,7 +356,7 @@
   top: 26px;
   bottom: 26px;
   width: 1px;
-  background: rgba(20, 17, 15, 0.14);
+  background: light-dark(rgba(20, 17, 15, 0.14), rgba(240, 237, 235, 0.14));
   transition: opacity 0.3s;
 }
 .rd-about .col:first-child::before {
@@ -362,7 +369,7 @@
   font-family: 'Cormorant Garamond', serif;
   font-size: 28px;
   font-weight: 600;
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   transition: color 0.45s;
 }
 .rd-about .col .fd {
@@ -371,7 +378,7 @@
   margin-top: 6px;
   font-size: 14px;
   line-height: 1.7;
-  color: rgb(59, 51, 45);
+  color: light-dark(rgb(59, 51, 45), rgba(210, 202, 196, 1));
   max-width: 300px;
   transition: color 0.45s;
 }
@@ -388,7 +395,7 @@
   background: linear-gradient(
     115deg,
     transparent 30%,
-    rgba(255, 250, 230, 0.55) 45%,
+    light-dark(rgba(255, 250, 230, 0.55), rgba(16, 15, 9, 0.55)) 45%,
     transparent 60%
   );
   transform: translateX(-120%);
@@ -408,8 +415,8 @@
   background-image:
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.07) 0px,
-      rgba(255, 255, 255, 0.07) 1px,
+      light-dark(rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.07)) 0px,
+      light-dark(rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.07)) 1px,
       rgba(120, 84, 20, 0.05) 1px,
       rgba(120, 84, 20, 0.05) 2px,
       transparent 2px,
@@ -424,7 +431,7 @@
       rgb(195, 154, 69) 82%,
       rgb(226, 196, 119) 100%
     );
-  border-color: rgba(255, 244, 210, 0.7);
+  border-color: light-dark(rgba(255, 244, 210, 0.7), rgba(29, 26, 16, 0.7));
   box-shadow:
     rgb(180, 140, 62) 0px 1px 0px,
     rgb(169, 131, 54) 0px 2px 0px,
@@ -438,7 +445,7 @@
     rgba(255, 246, 215, 0.45) 2px 0px 0px inset,
     rgba(140, 100, 40, 0.35) -2px 0px 0px inset,
     rgba(120, 84, 20, 0.35) 0px -3px 0px inset,
-    rgba(255, 240, 200, 0.35) 0px 0px 0px 1px inset;
+    light-dark(rgba(255, 240, 200, 0.35), rgba(36, 31, 19, 0.35)) 0px 0px 0px 1px inset;
 }
 .rd-about .col:hover::before,
 .rd-about .col:focus-visible::before,
@@ -448,11 +455,11 @@
 }
 .rd-about .col:hover .ft,
 .rd-about .col:focus-visible .ft {
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
 }
 .rd-about .col:hover .fd,
 .rd-about .col:focus-visible .fd {
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
 }
 .rd-about .col .feat-ico {
   width: 52px;
@@ -461,8 +468,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgb(20, 17, 15);
-  border: 1.5px solid rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
+  border: 1.5px solid light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   transition:
     background 0.4s,
     color 0.4s,
@@ -489,8 +496,8 @@
 }
 .rd-about .col:hover .feat-ico,
 .rd-about .col:focus-visible .feat-ico {
-  background: rgb(20, 17, 15);
-  border-color: rgb(20, 17, 15);
+  background: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
+  border-color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   color: rgb(233, 205, 130);
   transform: rotate(8deg);
 }
@@ -507,7 +514,7 @@
   position: absolute;
   z-index: 50;
   overflow: hidden;
-  background: rgb(233, 224, 210);
+  background: light-dark(rgb(233, 224, 210), rgba(44, 36, 23, 1));
 }
 .rd-about .tour.wide {
   box-shadow: 0 0 0 calc(var(--bleed, 0px) + 2px) #14110f;
@@ -520,7 +527,7 @@
   width: 1440px;
   height: 900px;
   overflow: hidden;
-  background: rgb(20, 17, 15);
+  background: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
 }
 .rd-about .bob {
   position: absolute;
@@ -563,7 +570,7 @@
   bottom: 70px;
   max-width: 520px;
   text-align: right;
-  color: rgb(244, 237, 226);
+  color: light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1));
   font-family: 'Cormorant Garamond', serif;
   font-weight: 600;
   font-size: 44px;
@@ -645,7 +652,7 @@
   background: linear-gradient(
     rgba(226, 192, 127, 0),
     rgb(226, 192, 127) 30%,
-    rgb(244, 237, 226) 50%,
+    light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1)) 50%,
     rgb(226, 192, 127) 70%,
     rgba(226, 192, 127, 0)
   );
@@ -672,8 +679,8 @@
   font-family: Montserrat, sans-serif;
   font-size: 12px;
   font-weight: 600;
-  color: rgb(20, 17, 15);
-  background: rgb(244, 237, 226);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
+  background: light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1));
   box-shadow: rgba(244, 237, 226, 0.25) 0px 0px 0px 6px;
   animation: 2.2s ease-out 0s infinite normal none running rd-about-ping;
 }
@@ -683,8 +690,8 @@
   font-family: Montserrat, sans-serif;
   font-size: 12px;
   font-weight: 600;
-  color: rgb(244, 237, 226);
-  background: rgba(20, 17, 15, 0.72);
+  color: light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1));
+  background: light-dark(rgba(20, 17, 15, 0.72), rgba(240, 237, 235, 0.72));
   white-space: nowrap;
 }
 @keyframes rd-about-ping {
@@ -705,9 +712,9 @@
   width: 400px;
   padding: 22px 24px;
   border-radius: 18px;
-  background: rgba(20, 17, 15, 0.62);
+  background: light-dark(rgba(20, 17, 15, 0.62), rgba(240, 237, 235, 0.62));
   backdrop-filter: blur(10px);
-  color: rgb(244, 237, 226);
+  color: light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1));
   transition:
     opacity 0.6s 0.7s,
     transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s;
@@ -722,7 +729,7 @@
 }
 .rd-about .dn em {
   font-style: normal;
-  color: rgba(244, 237, 226, 0.5);
+  color: light-dark(rgba(244, 237, 226, 0.5), rgba(26, 21, 14, 0.5));
 }
 .rd-about .dt {
   margin-top: 8px;
@@ -736,7 +743,7 @@
   font-family: Montserrat, sans-serif;
   font-size: 14px;
   line-height: 1.6;
-  color: rgba(244, 237, 226, 0.85);
+  color: light-dark(rgba(244, 237, 226, 0.85), rgba(26, 21, 14, 0.85));
 }
 @media (prefers-reduced-motion: reduce) {
   .rd-about .hs i {
@@ -776,9 +783,9 @@
   mix-blend-mode: screen;
   background: linear-gradient(
       105deg,
-      rgba(255, 244, 220, 0) 38%,
-      rgba(255, 244, 220, 0.32) 50%,
-      rgba(255, 244, 220, 0) 62%
+      light-dark(rgba(255, 244, 220, 0), rgba(23, 19, 12, 0)) 38%,
+      light-dark(rgba(255, 244, 220, 0.32), rgba(23, 19, 12, 0.32)) 50%,
+      light-dark(rgba(255, 244, 220, 0), rgba(23, 19, 12, 0)) 62%
     )
     120% 0px / 260% 100%;
 }
@@ -884,7 +891,7 @@
   left: 72px;
   bottom: 70px;
   pointer-events: none;
-  color: rgb(244, 237, 226);
+  color: light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1));
   text-shadow: rgba(12, 10, 9, 0.55) 0px 2px 18px;
   transition: opacity 0.8s 0.3s;
 }
@@ -897,9 +904,9 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  border: 1.5px solid rgba(244, 237, 226, 0.8);
+  border: 1.5px solid light-dark(rgba(244, 237, 226, 0.8), rgba(26, 21, 14, 0.8));
   background: rgba(12, 10, 9, 0.45);
-  color: rgb(244, 237, 226);
+  color: light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1));
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -910,8 +917,8 @@
     transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 .rd-about .tnav:hover {
-  background: rgb(244, 237, 226);
-  color: rgb(20, 17, 15);
+  background: light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1));
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   transform: scale(1.08);
 }
 .rd-about .tnav:focus-visible {
@@ -928,10 +935,23 @@
   background: rgba(12, 10, 9, 0.55);
   font-size: 13px;
   font-weight: 500;
-  color: rgb(244, 237, 226);
+  color: light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1));
 }
 @media (prefers-reduced-motion: reduce) {
   .rd-about .world.walk {
     animation: auto ease 0s 1 normal none running none !important;
   }
+}
+
+/* Arabic: the text is shorter than the English, so it is centred on the card carousel (top 125,
+   height 390), with the button under it on the reading side. */
+:root[lang='ar'] .rd-about .rise {
+  top: 125px !important;
+  height: 390px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+:root[lang='ar'] .rd-about .rise > a {
+  align-self: flex-start;
 }

@@ -9,9 +9,40 @@
     />
     <meta name="theme-color" content="#F4EDE2" />
     <title>Concept Design | Architecture and interior design in Palestine</title>
+    <script>
+      /* Apply the saved language and theme before the first paint (see src/lib/prefs.js). */
+      (function () {
+        var d = document.documentElement,
+          l = null,
+          t = null;
+        try {
+          l = localStorage.getItem('cd-lang');
+          t = localStorage.getItem('cd-theme');
+        } catch (e) {}
+        if (l === 'ar') {
+          d.lang = 'ar';
+          d.dir = 'rtl';
+        }
+        if (t !== 'light' && t !== 'dark')
+          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.dataset.theme = t;
+      })();
+    </script>
     <link rel="icon" type="image/webp" href="/redesign/logo-black.webp" />
-    <link rel="preload" as="font" href="/fonts/cormorant-garamond-latin.woff2" type="font/woff2" crossorigin />
-    <link rel="preload" as="font" href="/fonts/montserrat-latin.woff2" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      href="/fonts/cormorant-garamond-latin.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      href="/fonts/montserrat-latin.woff2"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="preload" as="font" href="/fonts/allura-latin.woff2" type="font/woff2" crossorigin />
     <link rel="preload" as="image" href="/redesign/interior-sketch.webp" fetchpriority="high" />
   </head>

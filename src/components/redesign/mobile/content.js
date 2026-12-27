@@ -1,13 +1,14 @@
 // Content of the phone layouts: the same words and pictures as the laptop boards.
 const img = (f) => `/redesign/${f}`;
 
+/* Each menu entry carries a picture of its section, shown beside it in the phone menu. */
 export const NAV = [
-  ['#home', 'Home'],
-  ['#about', 'About'],
-  ['#services', 'Services'],
-  ['#portfolio', 'Projects'],
-  ['#stats', 'Achievements'],
-  ['#contact', 'Contact'],
+  ['#home', 'Home', '/redesign/interior.webp'],
+  ['#about', 'About', '/redesign/villa.webp'],
+  ['#services', 'Services', '/redesign/sk-villa.webp'],
+  ['#portfolio', 'Projects', '/redesign/exterior.webp'],
+  ['#stats', 'Achievements', '/redesign/stats-bg.jpg'],
+  ['#contact', 'Contact', '/redesign/sk-exterior.webp'],
 ];
 
 export const HERO_STATS = [

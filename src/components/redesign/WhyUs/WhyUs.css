@@ -44,9 +44,9 @@
   z-index: -1;
   background: linear-gradient(
     100deg,
-    rgba(255, 255, 255, 0),
-    rgba(255, 255, 255, 0.55),
-    rgba(255, 255, 255, 0)
+    light-dark(rgba(255, 255, 255, 0), rgba(0, 0, 0, 0)),
+    light-dark(rgba(255, 255, 255, 0.55), rgba(0, 0, 0, 0.55)),
+    light-dark(rgba(255, 255, 255, 0), rgba(0, 0, 0, 0))
   );
   transform: skewX(-20deg);
   transition: left 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -72,8 +72,12 @@
   outline-offset: 4px;
 }
 .rd-why .btn-dark {
-  color: rgb(246, 239, 227);
-  background: linear-gradient(rgb(44, 38, 34) 0%, rgb(20, 17, 15) 60%, rgb(12, 10, 9) 100%);
+  color: light-dark(rgb(246, 239, 227), rgba(24, 20, 13, 1));
+  background: linear-gradient(
+    light-dark(rgb(44, 38, 34), rgba(221, 215, 211, 1)) 0%,
+    light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1)) 60%,
+    light-dark(rgb(12, 10, 9), rgba(246, 244, 243, 1)) 100%
+  );
   box-shadow:
     rgba(255, 255, 255, 0.16) 0px 1px 0px inset,
     rgba(0, 0, 0, 0.35) 0px -2px 0px inset,
@@ -85,7 +89,7 @@
 }
 .rd-why .btn-dark:hover,
 .rd-why .btn-dark:focus-visible {
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   box-shadow:
     rgba(255, 255, 255, 0.5) 0px 1px 0px inset,
     rgba(92, 64, 22, 0.35) 0px -2px 0px inset,
@@ -93,10 +97,10 @@
     rgba(140, 102, 41, 0.7) 0px 18px 32px -12px;
 }
 .rd-why .btn-cream {
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   background: linear-gradient(
-    rgb(255, 251, 243) 0%,
-    rgb(244, 237, 226) 60%,
+    light-dark(rgb(255, 251, 243), rgba(8, 7, 4, 1)) 0%,
+    light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1)) 60%,
     rgb(230, 220, 203) 100%
   );
   box-shadow:
@@ -137,13 +141,13 @@
 .rd-why .pl {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(20, 17, 15, 0.12);
+  border: 1px solid light-dark(rgba(20, 17, 15, 0.12), rgba(240, 237, 235, 0.12));
   border-radius: 24px;
-  background: rgba(251, 247, 240, 0.88);
+  background: light-dark(rgba(251, 247, 240, 0.88), rgba(12, 10, 7, 0.88));
   padding: 34px 30px;
   text-align: left;
   cursor: pointer;
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   display: flex;
   flex-direction: column;
   transition:
@@ -162,7 +166,7 @@
   background: linear-gradient(
     115deg,
     transparent 30%,
-    rgba(255, 250, 230, 0.55) 45%,
+    light-dark(rgba(255, 250, 230, 0.55), rgba(16, 15, 9, 0.55)) 45%,
     transparent 60%
   );
   transform: translateX(-120%);
@@ -175,7 +179,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid rgb(20, 17, 15);
+  border: 1.5px solid light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   transition:
     background 0.4s,
     color 0.4s,
@@ -189,7 +193,7 @@
   font-weight: 500;
   line-height: 0.8;
   color: transparent;
-  -webkit-text-stroke: 1.2px rgba(20, 17, 15, 0.3);
+  -webkit-text-stroke: 1.2px light-dark(rgba(20, 17, 15, 0.3), rgba(240, 237, 235, 0.3));
   transition: -webkit-text-stroke-color 0.5s;
 }
 .rd-why .pl .tt {
@@ -207,15 +211,15 @@
   margin-top: 10px;
   font-size: 13.5px;
   line-height: 1.7;
-  color: rgb(59, 51, 45);
+  color: light-dark(rgb(59, 51, 45), rgba(210, 202, 196, 1));
 }
 .rd-why .pl.on {
   background-color: rgb(214, 180, 101);
   background-image:
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.07) 0px,
-      rgba(255, 255, 255, 0.07) 1px,
+      light-dark(rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.07)) 0px,
+      light-dark(rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.07)) 1px,
       rgba(120, 84, 20, 0.05) 1px,
       rgba(120, 84, 20, 0.05) 2px,
       transparent 2px,
@@ -230,7 +234,7 @@
       rgb(195, 154, 69) 82%,
       rgb(226, 196, 119) 100%
     );
-  border-color: rgba(255, 244, 210, 0.7);
+  border-color: light-dark(rgba(255, 244, 210, 0.7), rgba(29, 26, 16, 0.7));
   box-shadow:
     rgb(180, 140, 62) 0px 1px 0px,
     rgb(169, 131, 54) 0px 2px 0px,
@@ -252,8 +256,8 @@
     opacity 0.3s;
 }
 .rd-why .pl.on .ic {
-  background: rgb(20, 17, 15);
-  border-color: rgb(20, 17, 15);
+  background: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
+  border-color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   color: rgb(233, 205, 130);
   transform: rotate(8deg);
   box-shadow:
@@ -261,13 +265,13 @@
     rgba(40, 28, 10, 0.6) 0px 6px 12px -4px;
 }
 .rd-why .pl.on .n {
-  -webkit-text-stroke-color: rgb(20, 17, 15);
+  -webkit-text-stroke-color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
 }
 .rd-why .pl.on .tt {
   text-shadow: rgba(255, 244, 210, 0.65) 0px 1px 0px;
 }
 .rd-why .pl.on .dd {
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
 }
 .rd-why .pl:focus-visible {
   outline: rgb(169, 128, 63) solid 2px;

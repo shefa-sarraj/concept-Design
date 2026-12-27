@@ -44,9 +44,9 @@
   z-index: -1;
   background: linear-gradient(
     100deg,
-    rgba(255, 255, 255, 0),
-    rgba(255, 255, 255, 0.55),
-    rgba(255, 255, 255, 0)
+    light-dark(rgba(255, 255, 255, 0), rgba(0, 0, 0, 0)),
+    light-dark(rgba(255, 255, 255, 0.55), rgba(0, 0, 0, 0.55)),
+    light-dark(rgba(255, 255, 255, 0), rgba(0, 0, 0, 0))
   );
   transform: skewX(-20deg);
   transition: left 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -72,8 +72,12 @@
   outline-offset: 4px;
 }
 .rd-services .btn-dark {
-  color: rgb(246, 239, 227);
-  background: linear-gradient(rgb(44, 38, 34) 0%, rgb(20, 17, 15) 60%, rgb(12, 10, 9) 100%);
+  color: light-dark(rgb(246, 239, 227), rgba(24, 20, 13, 1));
+  background: linear-gradient(
+    light-dark(rgb(44, 38, 34), rgba(221, 215, 211, 1)) 0%,
+    light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1)) 60%,
+    light-dark(rgb(12, 10, 9), rgba(246, 244, 243, 1)) 100%
+  );
   box-shadow:
     rgba(255, 255, 255, 0.16) 0px 1px 0px inset,
     rgba(0, 0, 0, 0.35) 0px -2px 0px inset,
@@ -85,7 +89,7 @@
 }
 .rd-services .btn-dark:hover,
 .rd-services .btn-dark:focus-visible {
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   box-shadow:
     rgba(255, 255, 255, 0.5) 0px 1px 0px inset,
     rgba(92, 64, 22, 0.35) 0px -2px 0px inset,
@@ -93,10 +97,10 @@
     rgba(140, 102, 41, 0.7) 0px 18px 32px -12px;
 }
 .rd-services .btn-cream {
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   background: linear-gradient(
-    rgb(255, 251, 243) 0%,
-    rgb(244, 237, 226) 60%,
+    light-dark(rgb(255, 251, 243), rgba(8, 7, 4, 1)) 0%,
+    light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1)) 60%,
     rgb(230, 220, 203) 100%
   );
   box-shadow:
@@ -140,7 +144,7 @@
   border-radius: 22px;
   overflow: hidden;
   cursor: pointer;
-  background: rgb(251, 247, 240);
+  background: light-dark(rgb(251, 247, 240), rgba(12, 10, 7, 1));
   box-shadow: rgba(12, 10, 9, 0.6) 0px 30px 60px -36px;
   transition: width 0.85s cubic-bezier(0.7, 0, 0.2, 1);
 }
@@ -165,7 +169,10 @@
 .rd-services .pan .dim {
   position: absolute;
   inset: 0px;
-  background: linear-gradient(rgba(244, 237, 226, 0) 30%, rgba(244, 237, 226, 0.85));
+  background: linear-gradient(
+    light-dark(rgba(244, 237, 226, 0), rgba(26, 21, 14, 0)) 30%,
+    light-dark(rgba(244, 237, 226, 0.85), rgba(26, 21, 14, 0.85))
+  );
   transition: opacity 0.6s;
 }
 .rd-services .pan.on .dim {
@@ -204,7 +211,7 @@
   font-family: 'Cormorant Garamond', serif;
   font-weight: 600;
   font-size: 30px;
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   transition: opacity 0.4s;
 }
 .rd-services .pan.on .no,
@@ -216,7 +223,7 @@
   left: 34px;
   right: 34px;
   bottom: 32px;
-  color: rgb(244, 237, 226);
+  color: light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1));
   opacity: 0;
   transform: translateY(20px);
   transition:
@@ -237,8 +244,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(244, 237, 226, 0.14);
-  border: 1px solid rgba(244, 237, 226, 0.35);
+  background: light-dark(rgba(244, 237, 226, 0.14), rgba(26, 21, 14, 0.14));
+  border: 1px solid light-dark(rgba(244, 237, 226, 0.35), rgba(26, 21, 14, 0.35));
   color: rgb(226, 192, 127);
   backdrop-filter: blur(6px);
 }
@@ -254,4 +261,12 @@
 .rd-services .pan:focus-visible {
   outline: rgb(169, 128, 63) solid 2px;
   outline-offset: 4px;
+}
+
+/* Arabic: the taller script needs a smaller size and a tighter line to fit the narrow panels.
+   Turned back for reading (see useMirror.js), the label lands one width off centre: shift it back. */
+:root[lang='ar'] .rd-services .pan .vt {
+  font-size: 26px;
+  line-height: 1.25;
+  transform: translateX(50%) rotate(180deg);
 }

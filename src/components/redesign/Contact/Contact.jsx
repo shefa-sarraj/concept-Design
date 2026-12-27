@@ -1,6 +1,7 @@
 // Contact: generated from the approved design board, then kept by hand.
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
+import { tr } from '../../../lib/prefs';
 import './Contact.css';
 
 class ContactLogic extends SectionLogic {
@@ -50,7 +51,7 @@ class ContactLogic extends SectionLogic {
     v.okY = s.sent ? 0 : 10;
     v.flip = s.flip ? 'flip' : '';
     v.toggle = () => this.setState({ flip: !this.state.flip });
-    v.hint = s.flip ? 'Turn it back' : 'Turn the card for our details';
+    v.hint = s.flip ? tr('Turn it back') : tr('Turn the card for our details');
     const folded = s.sending || s.sent;
     v.away = folded ? 'away' : '';
     v.envOp = folded ? 1 : 0;
@@ -75,7 +76,7 @@ export default function Contact({ id = 'contact' }) {
         overflow: 'clip',
         overflowClipMargin: 'var(--bleed, 0px)',
         fontFamily: "'Montserrat', sans-serif",
-        color: '#14110F',
+        color: 'light-dark(#14110F, #f0edeb)',
       }}
       className="rd-contact"
       ref={rootRef}
@@ -93,7 +94,7 @@ export default function Contact({ id = 'contact' }) {
             color: '#A9803F',
           }}
         >
-          {'Contact us'}
+          {tr('Contact us')}
         </div>{' '}
         <h2
           id="contact-title"
@@ -106,14 +107,14 @@ export default function Contact({ id = 'contact' }) {
             whiteSpace: 'nowrap',
           }}
         >
-          {'Start your project today'}
+          {tr('Start your project today')}
         </h2>{' '}
       </div>{' '}
       <div
         className={`cardw ${v.flip}`}
         role="button"
         tabIndex="0"
-        aria-label="Turn the business card over to see our details"
+        aria-label={tr('Turn the business card over to see our details')}
         onClick={v.toggle}
       >
         {' '}
@@ -128,10 +129,16 @@ export default function Contact({ id = 'contact' }) {
                 color: '#E2C07F',
               }}
             >
-              {'Concept Design'}
+              {tr('Concept Design')}
             </span>{' '}
-            <span style={{ fontSize: '12px', fontWeight: '600', color: 'rgba(244,237,226,.6)' }}>
-              {'Architecture and interior design'}
+            <span
+              style={{
+                fontSize: '12px',
+                fontWeight: '600',
+                color: 'light-dark(rgba(244,237,226,.6), rgba(26,21,14,0.6))',
+              }}
+            >
+              {tr('Architecture and interior design')}
             </span>
             <span className="flipbtn">
               <svg
@@ -147,7 +154,7 @@ export default function Contact({ id = 'contact' }) {
               >
                 <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" />
               </svg>
-              <span>{'Turn over'}</span>
+              <span>{tr('Turn over')}</span>
             </span>
           </div>{' '}
           <div className="face back">
@@ -197,9 +204,14 @@ export default function Contact({ id = 'contact' }) {
               >
                 <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6" />
               </svg>
-              <span>{'conceptdesign.me@gmail.com'}</span>
+              <span>{tr('conceptdesign.me@gmail.com')}</span>
             </a>
-            <a href="https://www.instagram.com/arch.conceptdesign/" target="_blank" rel="noopener">
+            <a
+              href="https://www.instagram.com/arch.conceptdesign/"
+              target="_blank"
+              rel="noopener"
+              dir="ltr"
+            >
               <svg
                 viewBox="0 0 24 24"
                 width="18"
@@ -213,7 +225,7 @@ export default function Contact({ id = 'contact' }) {
               >
                 <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM16 11.4A4 4 0 1 1 12.6 8a4 4 0 0 1 3.4 3.4zM17.5 6.5h.01" />
               </svg>
-              <span>{'@arch.conceptdesign'}</span>
+              <span>{tr('@arch.conceptdesign')}</span>
             </a>
             <span className="t">
               <svg
@@ -229,7 +241,7 @@ export default function Contact({ id = 'contact' }) {
               >
                 <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />
               </svg>
-              <span>{'Palestine, Al-Shuhada Street'}</span>
+              <span>{tr('Palestine, Al-Shuhada Street')}</span>
             </span>
             <span className="flipbtn dark">
               <svg
@@ -245,7 +257,7 @@ export default function Contact({ id = 'contact' }) {
               >
                 <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" />
               </svg>
-              <span>{'Turn back'}</span>
+              <span>{tr('Turn back')}</span>
             </span>
           </div>{' '}
         </div>{' '}
@@ -268,44 +280,55 @@ export default function Contact({ id = 'contact' }) {
       </p>{' '}
       <form className={`sheet ${v.away}`} noValidate>
         {' '}
-        <div className="to">{'Dear Concept Design,'}</div>{' '}
+        <div className="to">{tr('Dear Concept Design,')}</div>{' '}
         <div className={`row ${v.bad_name}`} style={{ marginTop: '18px' }}>
-          <label htmlFor="c4-name">{'From'}</label>
-          <input id="c4-name" name="name" placeholder="your full name" autoComplete="name" />
+          <label htmlFor="c4-name">{tr('From')}</label>
+          <input id="c4-name" name="name" placeholder={tr('your full name')} autoComplete="name" />
         </div>{' '}
         <div className={`row ${v.bad_email}`}>
-          <label htmlFor="c4-email">{'Email'}</label>
+          <label htmlFor="c4-email">{tr('Email')}</label>
           <input
             id="c4-email"
             name="email"
             type="email"
-            placeholder="you@example.com"
+            placeholder={tr('you@example.com')}
             autoComplete="email"
           />
         </div>{' '}
         <div className="row">
-          <label htmlFor="c4-phone">{'Phone'}</label>
-          <input id="c4-phone" name="phone" type="tel" placeholder="+970 ..." autoComplete="tel" />
+          <label htmlFor="c4-phone">{tr('Phone')}</label>
+          <input
+            id="c4-phone"
+            name="phone"
+            type="tel"
+            dir="ltr"
+            placeholder="+970 ..."
+            autoComplete="tel"
+          />
         </div>{' '}
         <div className="row">
-          <label htmlFor="c4-service">{'About'}</label>
+          <label htmlFor="c4-service">{tr('About')}</label>
           <select id="c4-service" name="service">
-            <option>{'Interior design'}</option>
-            <option>{'Exterior design'}</option>
-            <option>{'Landscape design'}</option>
-            <option>{'Architectural plans'}</option>
-            <option>{'Commercial design'}</option>
-            <option>{'Technical office services'}</option>
+            <option>{tr('Interior design')}</option>
+            <option>{tr('Exterior design')}</option>
+            <option>{tr('Landscape design')}</option>
+            <option>{tr('Architectural plans')}</option>
+            <option>{tr('Commercial design')}</option>
+            <option>{tr('Technical office services')}</option>
           </select>
         </div>{' '}
         <div className={`row ${v.bad_message}`} style={{ alignItems: 'flex-start' }}>
-          <label htmlFor="c4-message">{'Message'}</label>
-          <textarea id="c4-message" name="message" placeholder="tell us about your space..." />
+          <label htmlFor="c4-message">{tr('Message')}</label>
+          <textarea
+            id="c4-message"
+            name="message"
+            placeholder={tr('tell us about your space...')}
+          />
         </div>{' '}
         <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginTop: '26px' }}>
           {' '}
           <button type="button" className="btn btn-dark" onClick={v.submit} style={{ gap: '10px' }}>
-            <span>{'Seal and send'}</span>
+            <span>{tr('Seal and send')}</span>
             <svg
               width="18"
               height="18"
@@ -330,7 +353,7 @@ export default function Contact({ id = 'contact' }) {
         <i className="bk" />
         <i className="fr" />
         <i className="seal" style={{ opacity: v.sealOp, transform: `scale(${v.sealS})` }}>
-          {'CD'}
+          {tr('CD')}
         </i>
       </div>{' '}
       <div style={{ position: 'absolute', left: '760px', top: '846px', zIndex: '4' }}>
@@ -343,7 +366,7 @@ export default function Contact({ id = 'contact' }) {
             margin: '0',
             fontSize: '13.5px',
             fontWeight: '600',
-            color: '#14110F',
+            color: 'light-dark(#14110F, #f0edeb)',
             opacity: v.okOp,
             transform: `translateY(${v.okY}px)`,
             transition: 'opacity .4s ease, transform .4s ease',
@@ -362,7 +385,7 @@ export default function Contact({ id = 'contact' }) {
           >
             <path d="M20 6 9 17l-5-5" />
           </svg>
-          <span>{'Your message has been sent. We will be in touch soon.'}</span>
+          <span>{tr('Your message has been sent. We will be in touch soon.')}</span>
         </p>
       </div>{' '}
     </section>

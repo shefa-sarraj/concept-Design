@@ -1,6 +1,7 @@
 // Footer: generated from the approved design board, then kept by hand.
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
+import { tr } from '../../../lib/prefs';
 import './Footer.css';
 
 class FooterLogic extends SectionLogic {
@@ -49,7 +50,7 @@ export default function Footer({ id = 'footer' }) {
   return (
     <footer
       id={idProp}
-      aria-label="Site footer"
+      aria-label={tr('Site footer')}
       onMouseEnter={v.rewrite}
       style={{
         width: '1440px',
@@ -85,7 +86,7 @@ export default function Footer({ id = 'footer' }) {
             color: '#E2C07F',
           }}
         >
-          {'Thank you for visiting'}
+          {tr('Thank you for visiting')}
         </div>{' '}
         <p
           style={{
@@ -96,7 +97,7 @@ export default function Footer({ id = 'footer' }) {
             lineHeight: '1.04',
           }}
         >
-          {'Let us draw your next space.'}
+          {tr('Let us draw your next space.')}
         </p>{' '}
       </div>{' '}
       <a
@@ -104,7 +105,7 @@ export default function Footer({ id = 'footer' }) {
         href="#contact"
         style={{ position: 'absolute', right: '56px', top: '168px', gap: '10px' }}
       >
-        <span>{'Start your project'}</span>
+        <span>{tr('Start your project')}</span>
         <svg
           width="18"
           height="18"
@@ -122,16 +123,16 @@ export default function Footer({ id = 'footer' }) {
       <div className="cols">
         {' '}
         <div className="col">
-          <h3>{'Concept Design'}</h3>
+          <h3>{tr('Concept Design')}</h3>
           <span style={{ maxWidth: '300px', lineHeight: '1.75' }}>
-            {
-              'We turn ideas into refined spaces that bring beauty and function together, with the latest in architectural design in Palestine.'
-            }
+            {tr(
+              'We turn ideas into refined spaces that bring beauty and function together, with the latest in architectural design in Palestine.',
+            )}
           </span>
           <div className="soc">
             <a
               href="https://www.instagram.com/arch.conceptdesign/"
-              aria-label="Instagram"
+              aria-label={tr('Instagram')}
               target="_blank"
               rel="noopener"
             >
@@ -151,7 +152,7 @@ export default function Footer({ id = 'footer' }) {
             </a>
             <a
               href="https://wa.me/970592181541"
-              aria-label="WhatsApp"
+              aria-label={tr('WhatsApp')}
               target="_blank"
               rel="noopener"
             >
@@ -169,7 +170,7 @@ export default function Footer({ id = 'footer' }) {
                 <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5zM8.5 8.5c0 3.6 3.4 7 7 7l1.4-1.6-2-1-1 .9a5 5 0 0 1-2.7-2.7l.9-1-1-2-1.6 1.4z" />
               </svg>
             </a>
-            <a href="mailto:conceptdesign.me@gmail.com" aria-label="Email">
+            <a href="mailto:conceptdesign.me@gmail.com" aria-label={tr('Email')}>
               <svg
                 viewBox="0 0 24 24"
                 width="18"
@@ -187,32 +188,32 @@ export default function Footer({ id = 'footer' }) {
           </div>
         </div>{' '}
         <div className="col">
-          <h3>{'Explore'}</h3>
-          <a href="#home">{'Home'}</a>
-          <a href="#about">{'About'}</a>
-          <a href="#services">{'Services'}</a>
-          <a href="#portfolio">{'Projects'}</a>
-          <a href="#stats">{'Achievements'}</a>
-          <a href="#contact">{'Contact'}</a>
+          <h3>{tr('Explore')}</h3>
+          <a href="#home">{tr('Home')}</a>
+          <a href="#about">{tr('About')}</a>
+          <a href="#services">{tr('Services')}</a>
+          <a href="#portfolio">{tr('Projects')}</a>
+          <a href="#stats">{tr('Achievements')}</a>
+          <a href="#contact">{tr('Contact')}</a>
         </div>{' '}
         <div className="col">
-          <h3>{'Services'}</h3>
-          <a href="#services">{'Interior design'}</a>
-          <a href="#services">{'Exterior design'}</a>
-          <a href="#services">{'Landscape design'}</a>
-          <a href="#services">{'Architectural plans'}</a>
-          <a href="#services">{'Commercial design'}</a>
+          <h3>{tr('Services')}</h3>
+          <a href="#services">{tr('Interior design')}</a>
+          <a href="#services">{tr('Exterior design')}</a>
+          <a href="#services">{tr('Landscape design')}</a>
+          <a href="#services">{tr('Architectural plans')}</a>
+          <a href="#services">{tr('Commercial design')}</a>
         </div>{' '}
         <div className="col">
-          <h3>{'Contact'}</h3>
+          <h3>{tr('Contact')}</h3>
           <a href="tel:+970592181541" dir="ltr">
             {'+970 592 181 541'}
           </a>
           <a href="tel:+970593310003" dir="ltr">
             {'+970 593 310 003'}
           </a>
-          <a href="mailto:conceptdesign.me@gmail.com">{'conceptdesign.me@gmail.com'}</a>
-          <span>{'Palestine, Al-Shuhada Street'}</span>
+          <a href="mailto:conceptdesign.me@gmail.com">{tr('conceptdesign.me@gmail.com')}</a>
+          <span>{tr('Palestine, Al-Shuhada Street')}</span>
         </div>{' '}
       </div>{' '}
       <div
@@ -220,13 +221,13 @@ export default function Footer({ id = 'footer' }) {
         aria-hidden="true"
         style={{ clipPath: `inset(-20% ${v.sigR}% -20% -5%)` }}
       >
-        {'Concept Design'}
+        {tr('Concept Design')}
       </div>{' '}
       <div className="bar">
-        <span>{'© 2026 Concept Design. All rights reserved.'}</span>
-        <span>{'Designed with care in Palestine'}</span>
+        <span>{tr('© 2026 Concept Design. All rights reserved.')}</span>
+        <span>{tr('Designed with care in Palestine')}</span>
         <button type="button" className="top" onClick={v.toTop}>
-          {'Back to top '}
+          {tr('Back to top ')}
           <svg
             viewBox="0 0 24 24"
             width="18"

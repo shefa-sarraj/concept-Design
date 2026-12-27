@@ -44,9 +44,9 @@
   z-index: -1;
   background: linear-gradient(
     100deg,
-    rgba(255, 255, 255, 0),
-    rgba(255, 255, 255, 0.55),
-    rgba(255, 255, 255, 0)
+    light-dark(rgba(255, 255, 255, 0), rgba(0, 0, 0, 0)),
+    light-dark(rgba(255, 255, 255, 0.55), rgba(0, 0, 0, 0.55)),
+    light-dark(rgba(255, 255, 255, 0), rgba(0, 0, 0, 0))
   );
   transform: skewX(-20deg);
   transition: left 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -72,8 +72,12 @@
   outline-offset: 4px;
 }
 .rd-contact .btn-dark {
-  color: rgb(246, 239, 227);
-  background: linear-gradient(rgb(44, 38, 34) 0%, rgb(20, 17, 15) 60%, rgb(12, 10, 9) 100%);
+  color: light-dark(rgb(246, 239, 227), rgba(24, 20, 13, 1));
+  background: linear-gradient(
+    light-dark(rgb(44, 38, 34), rgba(221, 215, 211, 1)) 0%,
+    light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1)) 60%,
+    light-dark(rgb(12, 10, 9), rgba(246, 244, 243, 1)) 100%
+  );
   box-shadow:
     rgba(255, 255, 255, 0.16) 0px 1px 0px inset,
     rgba(0, 0, 0, 0.35) 0px -2px 0px inset,
@@ -85,7 +89,7 @@
 }
 .rd-contact .btn-dark:hover,
 .rd-contact .btn-dark:focus-visible {
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   box-shadow:
     rgba(255, 255, 255, 0.5) 0px 1px 0px inset,
     rgba(92, 64, 22, 0.35) 0px -2px 0px inset,
@@ -93,10 +97,10 @@
     rgba(140, 102, 41, 0.7) 0px 18px 32px -12px;
 }
 .rd-contact .btn-cream {
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   background: linear-gradient(
-    rgb(255, 251, 243) 0%,
-    rgb(244, 237, 226) 60%,
+    light-dark(rgb(255, 251, 243), rgba(8, 7, 4, 1)) 0%,
+    light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1)) 60%,
     rgb(230, 220, 203) 100%
   );
   box-shadow:
@@ -144,10 +148,17 @@
   bottom: 0px;
   left: calc(-1 * var(--bleed, 0px));
   right: calc(-1 * var(--bleed, 0px));
-  background-color: rgb(239, 230, 216);
+  background-color: light-dark(rgb(239, 230, 216), rgba(36, 29, 19, 1));
   background-image:
-    linear-gradient(rgba(20, 17, 15, 0.043) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(20, 17, 15, 0.043) 1px, transparent 1px);
+    linear-gradient(
+      light-dark(rgba(20, 17, 15, 0.043), rgba(240, 237, 235, 0.043)) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      light-dark(rgba(20, 17, 15, 0.043), rgba(240, 237, 235, 0.043)) 1px,
+      transparent 1px
+    );
   background-size: 32px 32px;
 }
 .rd-contact .plan {
@@ -194,8 +205,8 @@
   text-align: left;
 }
 .rd-contact .front {
-  background: rgb(20, 17, 15);
-  color: rgb(244, 237, 226);
+  background: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
+  color: light-dark(rgb(244, 237, 226), rgba(26, 21, 14, 1));
   box-shadow:
     rgb(0, 0, 0) 0px 2px 0px,
     rgba(20, 17, 15, 0.85) 0px 40px 60px -30px;
@@ -209,8 +220,8 @@
   background-image:
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.07) 0px,
-      rgba(255, 255, 255, 0.07) 1px,
+      light-dark(rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.07)) 0px,
+      light-dark(rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.07)) 1px,
       rgba(120, 84, 20, 0.05) 1px,
       rgba(120, 84, 20, 0.05) 2px,
       transparent 2px,
@@ -225,7 +236,7 @@
       rgb(195, 154, 69) 82%,
       rgb(226, 196, 119) 100%
     );
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   box-shadow:
     rgb(180, 140, 62) 0px 1px 0px,
     rgb(169, 131, 54) 0px 2px 0px,
@@ -239,7 +250,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   text-decoration: none;
   font-size: 14.5px;
   font-weight: 600;
@@ -261,13 +272,13 @@
   font-family: Montserrat, sans-serif;
   font-size: 13px;
   font-weight: 700;
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   background-color: rgb(214, 180, 101);
   background-image:
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.07) 0px,
-      rgba(255, 255, 255, 0.07) 1px,
+      light-dark(rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.07)) 0px,
+      light-dark(rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.07)) 1px,
       rgba(120, 84, 20, 0.05) 1px,
       rgba(120, 84, 20, 0.05) 2px,
       transparent 2px,
@@ -322,13 +333,13 @@
 }
 .rd-contact .flipbtn.dark {
   color: rgb(233, 205, 130);
-  background: rgb(20, 17, 15);
+  background: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   box-shadow:
     rgb(0, 0, 0) 0px 2px 0px,
     rgba(40, 28, 10, 0.7) 0px 10px 18px -8px;
 }
 .rd-contact .flipbtn.dark::after {
-  border-color: rgba(20, 17, 15, 0.55);
+  border-color: light-dark(rgba(20, 17, 15, 0.55), rgba(240, 237, 235, 0.55));
 }
 @media (prefers-reduced-motion: reduce) {
   .rd-contact .flipbtn::after {
@@ -346,11 +357,11 @@
   gap: 10px;
   padding: 10px 16px;
   border-radius: 999px;
-  background: rgb(251, 247, 240);
+  background: light-dark(rgb(251, 247, 240), rgba(12, 10, 7, 1));
   box-shadow: rgba(20, 17, 15, 0.5) 0px 10px 24px -14px;
   font-size: 13px;
   font-weight: 600;
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   z-index: 2;
 }
 .rd-contact .sheet {
@@ -361,7 +372,7 @@
   height: 640px;
   box-sizing: border-box;
   padding: 46px 50px;
-  background: rgb(251, 247, 240);
+  background: light-dark(rgb(251, 247, 240), rgba(12, 10, 7, 1));
   border-radius: 6px;
   box-shadow:
     rgba(20, 17, 15, 0.06) 0px 1px 0px,
@@ -383,7 +394,7 @@
   display: flex;
   align-items: baseline;
   gap: 14px;
-  border-bottom: 1px solid rgba(20, 17, 15, 0.16);
+  border-bottom: 1px solid light-dark(rgba(20, 17, 15, 0.16), rgba(240, 237, 235, 0.16));
   padding: 12px 0px;
 }
 .rd-contact .row label {
@@ -391,7 +402,7 @@
   width: 92px;
   font-size: 12px;
   font-weight: 600;
-  color: rgb(107, 97, 88);
+  color: light-dark(rgb(107, 97, 88), rgba(167, 157, 148, 1));
 }
 .rd-contact .row input,
 .rd-contact .row select,
@@ -403,12 +414,12 @@
   font-family: 'Cormorant Garamond', serif;
   font-size: 23px;
   font-weight: 500;
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   padding: 0px;
 }
 .rd-contact .row input::placeholder,
 .rd-contact .row textarea::placeholder {
-  color: rgba(20, 17, 15, 0.3);
+  color: light-dark(rgba(20, 17, 15, 0.3), rgba(240, 237, 235, 0.3));
 }
 .rd-contact .row:focus-within {
   border-bottom-color: rgb(169, 128, 63);
@@ -449,7 +460,11 @@
   position: absolute;
   inset: 0px;
   border-radius: 10px;
-  background: linear-gradient(160deg, rgb(241, 230, 211), rgb(226, 210, 184));
+  background: linear-gradient(
+    160deg,
+    light-dark(rgb(241, 230, 211), rgba(38, 31, 20, 1)),
+    rgb(226, 210, 184)
+  );
   clip-path: polygon(0px 18%, 50% 62%, 100% 18%, 100% 100%, 0px 100%);
   box-shadow: rgba(20, 17, 15, 0.1) 0px -1px 0px inset;
 }
@@ -465,13 +480,13 @@
   justify-content: center;
   font-family: Allura, cursive;
   font-size: 30px;
-  color: rgb(20, 17, 15);
+  color: light-dark(rgb(20, 17, 15), rgba(240, 237, 235, 1));
   background-color: rgb(214, 180, 101);
   background-image:
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.07) 0px,
-      rgba(255, 255, 255, 0.07) 1px,
+      light-dark(rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.07)) 0px,
+      light-dark(rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.07)) 1px,
       rgba(120, 84, 20, 0.05) 1px,
       rgba(120, 84, 20, 0.05) 2px,
       transparent 2px,
@@ -497,4 +512,19 @@
 .rd-contact button:focus-visible {
   outline: rgb(169, 128, 63) solid 2px;
   outline-offset: 3px;
+}
+
+/* Arabic: the card and the letter stay where they are (the board keeps its English layout), but
+   inside them the rows read right to left: labels on the right, arrows pointing left. */
+:root[dir='rtl'] .rd-contact .sheet,
+:root[dir='rtl'] .rd-contact .face {
+  direction: rtl;
+}
+:root[dir='rtl'] .rd-contact :is(.sheet, .face, .hint) svg {
+  scale: -1 1;
+}
+/* The numbers and the handle read left to right, but their rows line up with the others: icon on
+   the right, packed to the right. */
+:root[dir='rtl'] .rd-contact .back a[dir='ltr'] {
+  flex-direction: row-reverse;
 }

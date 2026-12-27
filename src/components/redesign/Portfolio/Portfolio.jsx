@@ -1,6 +1,7 @@
 // Portfolio: generated from the approved design board, then kept by hand.
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
+import { tr } from '../../../lib/prefs';
 import './Portfolio.css';
 
 class PortfolioLogic extends SectionLogic {
@@ -64,9 +65,9 @@ export default function Portfolio({ id = 'portfolio' }) {
         height: '900px',
         position: 'relative',
         overflow: 'hidden',
-        background: '#F4EDE2',
+        background: 'light-dark(#F4EDE2, #1a150e)',
         fontFamily: "'Montserrat', sans-serif",
-        color: '#14110F',
+        color: 'light-dark(#14110F, #f0edeb)',
       }}
       className="rd-portfolio"
       ref={rootRef}
@@ -75,22 +76,22 @@ export default function Portfolio({ id = 'portfolio' }) {
       <div className="big" onMouseEnter={v.hoverOn} onMouseLeave={v.hoverOff}>
         {' '}
         <div className="pg" style={{ zIndex: v.bz0, clipPath: `inset(${v.bc0}% 0 0 0)` }}>
-          <img src="/redesign/villa.webp" alt="Luxury villa" />
+          <img src="/redesign/villa.webp" alt={tr('Luxury villa')} />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.bz1, clipPath: `inset(${v.bc1}% 0 0 0)` }}>
-          <img src="/redesign/interior.webp" alt="Refined interior" />
+          <img src="/redesign/interior.webp" alt={tr('Refined interior')} />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.bz2, clipPath: `inset(${v.bc2}% 0 0 0)` }}>
-          <img src="/redesign/commercial.webp" alt="Al Rayan supermarket" />
+          <img src="/redesign/commercial.webp" alt={tr('Al Rayan supermarket')} />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.bz3, clipPath: `inset(${v.bc3}% 0 0 0)` }}>
-          <img src="/redesign/exterior.webp" alt="Modern residential complex" />
+          <img src="/redesign/exterior.webp" alt={tr('Modern residential complex')} />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.bz4, clipPath: `inset(${v.bc4}% 0 0 0)` }}>
-          <img src="/redesign/landscape.webp" alt="Villa garden" />
+          <img src="/redesign/landscape.webp" alt={tr('Villa garden')} />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.bz5, clipPath: `inset(${v.bc5}% 0 0 0)` }}>
-          <img src="/redesign/mosque.webp" alt="Modern mosque" />
+          <img src="/redesign/mosque.webp" alt={tr('Modern mosque')} />
         </div>{' '}
       </div>{' '}
       <div className="inset" aria-hidden="true">
@@ -113,7 +114,7 @@ export default function Portfolio({ id = 'portfolio' }) {
         <div className="pg" style={{ zIndex: v.sz5, clipPath: `inset(${v.sc5}% 0 0 0)` }}>
           <img src="/redesign/sk-mosque.webp" alt="" />
         </div>{' '}
-        <span className="cap">{'The first sketch'}</span>{' '}
+        <span className="cap">{tr('The first sketch')}</span>{' '}
       </div>{' '}
       <div style={{ position: 'absolute', left: '870px', top: '70px' }}>
         <div
@@ -124,7 +125,7 @@ export default function Portfolio({ id = 'portfolio' }) {
             color: '#A9803F',
           }}
         >
-          {'Our work'}
+          {tr('Our work')}
         </div>
         <h2
           id="portfolio-title"
@@ -134,11 +135,11 @@ export default function Portfolio({ id = 'portfolio' }) {
             fontWeight: '600',
             fontSize: '42px',
             lineHeight: '1.04',
-            color: '#14110F',
+            color: 'light-dark(#14110F, #f0edeb)',
             whiteSpace: 'nowrap',
           }}
         >
-          {'Projects we are proud of'}
+          {tr('Projects we are proud of')}
         </h2>
       </div>{' '}
       <div className="txt" onMouseEnter={v.hoverOn} onMouseLeave={v.hoverOff}>
@@ -148,13 +149,14 @@ export default function Portfolio({ id = 'portfolio' }) {
           <div className="numeral" aria-hidden="true">
             {'01'}
           </div>{' '}
-          <span className="tag">{'Residential'}</span> <div className="tt">{'Luxury villa'}</div>{' '}
+          <span className="tag">{tr('Residential')}</span>{' '}
+          <div className="tt">{tr('Luxury villa')}</div>{' '}
           <div className="td">
-            {'Complete interior and exterior design. Scope: interior and exterior.'}
+            {tr('Complete interior and exterior design. Scope: interior and exterior.')}
           </div>{' '}
           <div style={{ display: 'flex', gap: '10px', marginTop: '24px' }}>
             <a className="btn btn-dark" href="#contact" style={{ gap: '10px' }}>
-              <span>{'Start a similar project'}</span>
+              <span>{tr('Start a similar project')}</span>
               <svg
                 width="18"
                 height="18"
@@ -189,7 +191,7 @@ export default function Portfolio({ id = 'portfolio' }) {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
               </svg>
-              <span>{'Instagram'}</span>
+              <span>{tr('Instagram')}</span>
             </a>
           </div>{' '}
         </div>{' '}
@@ -198,14 +200,14 @@ export default function Portfolio({ id = 'portfolio' }) {
           <div className="numeral" aria-hidden="true">
             {'02'}
           </div>{' '}
-          <span className="tag">{'Residential'}</span>{' '}
-          <div className="tt">{'Refined interior'}</div>{' '}
+          <span className="tag">{tr('Residential')}</span>{' '}
+          <div className="tt">{tr('Refined interior')}</div>{' '}
           <div className="td">
-            {'A contemporary living room with luxury touches. Scope: interior design.'}
+            {tr('A contemporary living room with luxury touches. Scope: interior design.')}
           </div>{' '}
           <div style={{ display: 'flex', gap: '10px', marginTop: '24px' }}>
             <a className="btn btn-dark" href="#contact" style={{ gap: '10px' }}>
-              <span>{'Start a similar project'}</span>
+              <span>{tr('Start a similar project')}</span>
               <svg
                 width="18"
                 height="18"
@@ -240,7 +242,7 @@ export default function Portfolio({ id = 'portfolio' }) {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
               </svg>
-              <span>{'Instagram'}</span>
+              <span>{tr('Instagram')}</span>
             </a>
           </div>{' '}
         </div>{' '}
@@ -249,12 +251,12 @@ export default function Portfolio({ id = 'portfolio' }) {
           <div className="numeral" aria-hidden="true">
             {'03'}
           </div>{' '}
-          <span className="tag">{'Commercial'}</span>{' '}
-          <div className="tt">{'Al Rayan supermarket'}</div>{' '}
-          <div className="td">{'A complete commercial design. Scope: commercial design.'}</div>{' '}
+          <span className="tag">{tr('Commercial')}</span>{' '}
+          <div className="tt">{tr('Al Rayan supermarket')}</div>{' '}
+          <div className="td">{tr('A complete commercial design. Scope: commercial design.')}</div>{' '}
           <div style={{ display: 'flex', gap: '10px', marginTop: '24px' }}>
             <a className="btn btn-dark" href="#contact" style={{ gap: '10px' }}>
-              <span>{'Start a similar project'}</span>
+              <span>{tr('Start a similar project')}</span>
               <svg
                 width="18"
                 height="18"
@@ -289,7 +291,7 @@ export default function Portfolio({ id = 'portfolio' }) {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
               </svg>
-              <span>{'Instagram'}</span>
+              <span>{tr('Instagram')}</span>
             </a>
           </div>{' '}
         </div>{' '}
@@ -298,12 +300,12 @@ export default function Portfolio({ id = 'portfolio' }) {
           <div className="numeral" aria-hidden="true">
             {'04'}
           </div>{' '}
-          <span className="tag">{'Residential'}</span>{' '}
-          <div className="tt">{'Modern residential complex'}</div>{' '}
-          <div className="td">{'Exterior facade design. Scope: facades.'}</div>{' '}
+          <span className="tag">{tr('Residential')}</span>{' '}
+          <div className="tt">{tr('Modern residential complex')}</div>{' '}
+          <div className="td">{tr('Exterior facade design. Scope: facades.')}</div>{' '}
           <div style={{ display: 'flex', gap: '10px', marginTop: '24px' }}>
             <a className="btn btn-dark" href="#contact" style={{ gap: '10px' }}>
-              <span>{'Start a similar project'}</span>
+              <span>{tr('Start a similar project')}</span>
               <svg
                 width="18"
                 height="18"
@@ -338,7 +340,7 @@ export default function Portfolio({ id = 'portfolio' }) {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
               </svg>
-              <span>{'Instagram'}</span>
+              <span>{tr('Instagram')}</span>
             </a>
           </div>{' '}
         </div>{' '}
@@ -347,13 +349,14 @@ export default function Portfolio({ id = 'portfolio' }) {
           <div className="numeral" aria-hidden="true">
             {'05'}
           </div>{' '}
-          <span className="tag">{'Gardens'}</span> <div className="tt">{'Villa garden'}</div>{' '}
+          <span className="tag">{tr('Gardens')}</span>{' '}
+          <div className="tt">{tr('Villa garden')}</div>{' '}
           <div className="td">
-            {'A refined garden with water features. Scope: landscape design.'}
+            {tr('A refined garden with water features. Scope: landscape design.')}
           </div>{' '}
           <div style={{ display: 'flex', gap: '10px', marginTop: '24px' }}>
             <a className="btn btn-dark" href="#contact" style={{ gap: '10px' }}>
-              <span>{'Start a similar project'}</span>
+              <span>{tr('Start a similar project')}</span>
               <svg
                 width="18"
                 height="18"
@@ -388,7 +391,7 @@ export default function Portfolio({ id = 'portfolio' }) {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
               </svg>
-              <span>{'Instagram'}</span>
+              <span>{tr('Instagram')}</span>
             </a>
           </div>{' '}
         </div>{' '}
@@ -397,11 +400,12 @@ export default function Portfolio({ id = 'portfolio' }) {
           <div className="numeral" aria-hidden="true">
             {'06'}
           </div>{' '}
-          <span className="tag">{'Religious'}</span> <div className="tt">{'Modern mosque'}</div>{' '}
-          <div className="td">{'Contemporary Islamic architecture. Scope: architecture.'}</div>{' '}
+          <span className="tag">{tr('Religious')}</span>{' '}
+          <div className="tt">{tr('Modern mosque')}</div>{' '}
+          <div className="td">{tr('Contemporary Islamic architecture. Scope: architecture.')}</div>{' '}
           <div style={{ display: 'flex', gap: '10px', marginTop: '24px' }}>
             <a className="btn btn-dark" href="#contact" style={{ gap: '10px' }}>
-              <span>{'Start a similar project'}</span>
+              <span>{tr('Start a similar project')}</span>
               <svg
                 width="18"
                 height="18"
@@ -436,7 +440,7 @@ export default function Portfolio({ id = 'portfolio' }) {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
               </svg>
-              <span>{'Instagram'}</span>
+              <span>{tr('Instagram')}</span>
             </a>
           </div>{' '}
         </div>{' '}
@@ -445,7 +449,12 @@ export default function Portfolio({ id = 'portfolio' }) {
         style={{ position: 'absolute', left: '870px', top: '752px', display: 'flex', gap: '10px' }}
       >
         {' '}
-        <button type="button" className="navb" aria-label="Previous project" onClick={v.prevP}>
+        <button
+          type="button"
+          className="navb"
+          aria-label={tr('Previous project')}
+          onClick={v.prevP}
+        >
           <svg
             width="18"
             height="18"
@@ -460,7 +469,7 @@ export default function Portfolio({ id = 'portfolio' }) {
             <path d="M14 9H4M8 5 4 9l4 4" />
           </svg>
         </button>{' '}
-        <button type="button" className="navb" aria-label="Next project" onClick={v.nextP}>
+        <button type="button" className="navb" aria-label={tr('Next project')} onClick={v.nextP}>
           <svg
             width="18"
             height="18"
@@ -479,14 +488,14 @@ export default function Portfolio({ id = 'portfolio' }) {
       <div
         className="idx"
         role="group"
-        aria-label="Projects"
+        aria-label={tr('Projects')}
         onMouseEnter={v.hoverOn}
         onMouseLeave={v.hoverOff}
       >
         <button
           type="button"
           className={`ix ${v.on0}`}
-          aria-label="Luxury villa"
+          aria-label={tr('Luxury villa')}
           onClick={v.pick0}
           onMouseEnter={v.pick0}
         >
@@ -495,7 +504,7 @@ export default function Portfolio({ id = 'portfolio' }) {
         <button
           type="button"
           className={`ix ${v.on1}`}
-          aria-label="Refined interior"
+          aria-label={tr('Refined interior')}
           onClick={v.pick1}
           onMouseEnter={v.pick1}
         >
@@ -504,7 +513,7 @@ export default function Portfolio({ id = 'portfolio' }) {
         <button
           type="button"
           className={`ix ${v.on2}`}
-          aria-label="Al Rayan supermarket"
+          aria-label={tr('Al Rayan supermarket')}
           onClick={v.pick2}
           onMouseEnter={v.pick2}
         >
@@ -513,7 +522,7 @@ export default function Portfolio({ id = 'portfolio' }) {
         <button
           type="button"
           className={`ix ${v.on3}`}
-          aria-label="Modern residential complex"
+          aria-label={tr('Modern residential complex')}
           onClick={v.pick3}
           onMouseEnter={v.pick3}
         >
@@ -522,7 +531,7 @@ export default function Portfolio({ id = 'portfolio' }) {
         <button
           type="button"
           className={`ix ${v.on4}`}
-          aria-label="Villa garden"
+          aria-label={tr('Villa garden')}
           onClick={v.pick4}
           onMouseEnter={v.pick4}
         >
@@ -531,7 +540,7 @@ export default function Portfolio({ id = 'portfolio' }) {
         <button
           type="button"
           className={`ix ${v.on5}`}
-          aria-label="Modern mosque"
+          aria-label={tr('Modern mosque')}
           onClick={v.pick5}
           onMouseEnter={v.pick5}
         >
