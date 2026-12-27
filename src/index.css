@@ -253,15 +253,20 @@ video {
   line-height: 1.35;
 }
 
-/* Dark mode for pictures drawn on white: the pencil sketches turn to light lines on the dark page,
-   the black logo turns cream. */
+/* The logo comes in two colours; each theme shows its own. */
+.logo {
+  display: block;
+  width: auto;
+}
+:root[data-theme='dark'] .logo-ink,
+:root:not([data-theme='dark']) .logo-light {
+  display: none;
+}
+/* Dark mode for pictures drawn on white: the pencil sketches turn to light lines on the dark page. */
 :root[data-theme='dark']
   :is(.rd-hero, .rd-about, .rd-services, .rd-portfolio, .rd-why, .rd-contact, .m-site)
   img:is([src*='sketch'], [src*='/sk-']) {
   filter: invert(0.9) hue-rotate(180deg);
-}
-:root[data-theme='dark'] :is(.rd-hero, .m-head, .m-menu) img[src*='logo-black'] {
-  filter: invert(0.92) sepia(0.2);
 }
 
 /* The language and theme switches. */

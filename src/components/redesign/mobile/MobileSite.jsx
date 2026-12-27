@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CONTACT, HERO_STATS, NAV, PROJECTS, SERVICES, STATS, TOUR, VALUES, WHY } from './content';
 import { tr } from '../../../lib/prefs';
 import Prefs from '../Prefs';
+import Logo from '../Logo';
 import './mobile.css';
 
 const rtl = () => document.documentElement.dir === 'rtl';
@@ -139,7 +140,7 @@ function Header() {
     <>
       <header className={`m-head ${solid || open ? 'solid' : ''}`}>
         <a href="#home" aria-label={tr('Concept Design, home')} className="m-logo">
-          <img src="/redesign/logo-black.webp" alt="Concept Design" />
+          <Logo alt="Concept Design" />
         </a>
         <Prefs className="m-prefs" />
         <button

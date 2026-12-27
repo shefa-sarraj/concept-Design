@@ -3,6 +3,7 @@
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
 import { tr } from '../../../lib/prefs';
 import Prefs from '../Prefs';
+import Logo from '../Logo';
 import './Hero.css';
 
 class HeroLogic extends SectionLogic {
@@ -158,11 +159,7 @@ export default function Hero({ id = 'home' }) {
       >
         {' '}
         <a href="#home" aria-label={tr('Concept Design')}>
-          <img
-            src="/redesign/logo-black.webp"
-            alt={tr('Concept Design')}
-            style={{ height: '68px', display: 'block' }}
-          />
+          <Logo alt={tr('Concept Design')} style={{ height: '64px' }} />
         </a>{' '}
         <div style={{ display: 'flex', gap: '36px', fontSize: '14px', fontWeight: '500' }}>
           {' '}
