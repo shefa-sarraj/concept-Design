@@ -158,9 +158,16 @@ class AboutLogic extends SectionLogic {
     this.CARD = { left: 895, top: 125, width: 300, height: 390 };
     this.timers = [];
   }
-  componentDidMount() {
+  /* The floor here is the end of the hero's paint stroke, so it is painted with the hero when the
+     page opens, not when this section comes into view: the roller passes only once. */
+  attach(root, rerender) {
+    super.attach(root, rerender);
+    if (this.painted) return;
+    this.painted = true;
     this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.paint();
+  }
+  componentDidMount() {
     if (!this.reduce)
       this.auto = setInterval(() => {
         if (!this.state.hover && this.state.tour < 0) this.go(1);
