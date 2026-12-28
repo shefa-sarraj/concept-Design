@@ -56,7 +56,7 @@ export const TEXT = {
     name: 'your full name',
     email: 'Email',
     phone: 'Phone',
-    topic: 'About',
+    topic: 'Regarding',
     message: 'Message',
     messageHint: 'tell us about your space...',
     send: 'Seal and send',

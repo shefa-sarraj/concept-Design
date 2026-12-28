@@ -259,6 +259,7 @@ const AR = {
   'Turn the business card over to see our details': 'اقلب بطاقة العمل لترى معلومات التواصل',
   'Dear Concept Design,': 'إلى Concept Design،',
   From: 'من',
+  Regarding: 'بخصوص',
   Message: 'الرسالة',
   'Seal and send': 'اختم وأرسل',
   'Sending...': 'جاري الإرسال...',
