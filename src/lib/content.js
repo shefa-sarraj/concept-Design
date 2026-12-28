@@ -60,7 +60,7 @@ export const TEXT = {
     message: 'Message',
     messageHint: 'tell us about your space...',
     send: 'Seal and send',
-    sent: 'Your message has been sent. We will be in touch soon.',
+    sent: 'Your message is ready in WhatsApp. Press send there and it reaches us.',
   },
   stats: {
     script: 'In numbers',
@@ -75,6 +75,11 @@ export const TEXT = {
     explore: 'Explore',
     rights: '© 2026 Concept Design. All rights reserved.',
     made: 'Designed with care in Palestine',
+  },
+  // The WhatsApp message the contact letter is sent as.
+  whatsapp: {
+    hello: 'Hello Concept Design,',
+    name: 'Name',
   },
   social: {
     instagram: 'Instagram',
@@ -268,6 +273,8 @@ export const CONTACT = {
     url: 'https://www.instagram.com/arch.conceptdesign/',
   },
   whatsapp: 'https://wa.me/970592181541',
+  // The number the contact letter is sent to on WhatsApp.
+  letterTo: '970593310003',
   address: 'Palestine, Al-Shuhada Street',
   topics: [
     'Interior design',

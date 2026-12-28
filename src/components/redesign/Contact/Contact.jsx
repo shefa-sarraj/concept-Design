@@ -3,6 +3,7 @@
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
 import { tr } from '../../../lib/prefs';
 import { CONTACT, TEXT } from '../../../lib/content';
+import { sendLetter } from '../../../lib/letter';
 import './Contact.css';
 
 class ContactLogic extends SectionLogic {
@@ -35,6 +36,7 @@ class ContactLogic extends SectionLogic {
       if (f && f.focus) f.focus();
       return;
     }
+    sendLetter(form);
     this.setState({ sending: true });
     this.later(() => {
       form.reset();

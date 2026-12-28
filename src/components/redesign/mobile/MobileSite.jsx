@@ -17,6 +17,7 @@ import { tr } from '../../../lib/prefs';
 import Prefs from '../Prefs';
 import Logo from '../Logo';
 import useLazyVideo from '../useLazyVideo';
+import { sendLetter } from '../../../lib/letter';
 import './mobile.css';
 
 const rtl = () => document.documentElement.dir === 'rtl';
@@ -480,6 +481,7 @@ function Contact() {
       form.elements[empty[0]].focus();
       return;
     }
+    sendLetter(form);
     setSending(true);
     later(() => {
       form.reset();

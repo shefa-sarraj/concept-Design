@@ -263,8 +263,10 @@ const AR = {
   Message: 'الرسالة',
   'Seal and send': 'اختم وأرسل',
   'Sending...': 'جاري الإرسال...',
-  'Your message has been sent. We will be in touch soon.':
-    'تم إرسال رسالتك بنجاح. سنتواصل معك قريباً.',
+  'Your message is ready in WhatsApp. Press send there and it reaches us.':
+    'رسالتك جاهزة على واتساب. اضغط إرسال هناك لتصلنا.',
+  'Hello Concept Design,': 'مرحباً Concept Design،',
+  Name: 'الاسم',
   'your full name': 'اسمك الكامل',
   'you@example.com': 'you@example.com',
   '+970 ...': '+970 ...',

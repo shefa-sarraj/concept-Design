@@ -28,7 +28,7 @@ https://github.com/user-attachments/assets/c4f53c11-7fc2-4fce-a25c-04ac7cdd81af
 - **Two themes.** Light and dark. The site follows the device until the visitor picks one, and remembers the choice.
 - **Eight sections**, each one screen tall on a laptop: Hero, About, Services, Projects, Why us, Contact, Stats and the footer.
 - **Sketch to space.** In the hero a paint roller turns a sketch into the finished room, once, when the site opens. The About tour, Services and Projects open from the first sketch to the finished picture.
-- **Contact.** A business card that turns over for the studio's details, and a letter form that is sealed when sent. Sending is simulated; there is no backend.
+- **Contact.** A business card that turns over for the studio's details, and a letter form that is sealed when sent. Sending opens WhatsApp with the visitor's details and message already written, in the site's language; there is no server.
 - **Stats.** A walkthrough video behind the numbers, with counters that run when the section comes into view.
 - **A phone layout of its own**, used below 900px wide. Its menu shows a picture of each section and marks the one on screen.
 - **Reduced motion respected.** Autoplay, animations and the background video stop.
