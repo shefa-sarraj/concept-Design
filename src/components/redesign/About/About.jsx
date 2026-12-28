@@ -2,6 +2,7 @@
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
 import { tr } from '../../../lib/prefs';
+import { TEXT, TOUR, VALUES } from '../../../lib/content';
 import './About.css';
 
 class AboutLogic extends SectionLogic {
@@ -9,7 +10,7 @@ class AboutLogic extends SectionLogic {
     super(props);
     this.P = [
       {
-        name: tr('Modern villa'),
+        name: tr(TOUR[0].name),
         room: tr('Villa exterior'),
         photo: '/redesign/exterior.webp',
         sketch: '/redesign/sk-exterior.webp',
@@ -27,7 +28,7 @@ class AboutLogic extends SectionLogic {
         },
       },
       {
-        name: tr('Classic villa'),
+        name: tr(TOUR[1].name),
         room: tr('Villa exterior'),
         photo: '/redesign/villa.webp',
         sketch: '/redesign/sk-villa.webp',
@@ -45,7 +46,7 @@ class AboutLogic extends SectionLogic {
         },
       },
       {
-        name: tr('Family living room'),
+        name: tr(TOUR[2].name),
         room: tr('Living room'),
         photo: '/redesign/interior.webp',
         sketch: '/redesign/interior-sketch.webp',
@@ -63,7 +64,7 @@ class AboutLogic extends SectionLogic {
         },
       },
       {
-        name: tr('Mosque'),
+        name: tr(TOUR[3].name),
         room: tr('Prayer hall'),
         photo: '/redesign/mosque.webp',
         sketch: '/redesign/sk-mosque.webp',
@@ -81,7 +82,7 @@ class AboutLogic extends SectionLogic {
         },
       },
       {
-        name: tr('Retail store'),
+        name: tr(TOUR[4].name),
         room: tr('Shop floor'),
         photo: '/redesign/commercial.webp',
         sketch: '/redesign/sk-commercial.webp',
@@ -99,7 +100,7 @@ class AboutLogic extends SectionLogic {
         },
       },
       {
-        name: tr('Garden terrace'),
+        name: tr(TOUR[5].name),
         room: tr('Garden'),
         photo: '/redesign/landscape.webp',
         sketch: '/redesign/sk-landscape.webp',
@@ -491,7 +492,7 @@ export default function About({ id = 'about' }) {
             color: '#A9803F',
           }}
         >
-          {tr('Our story')}
+          {tr(TEXT.about.script)}
         </div>{' '}
         <h2
           id="about-title"
@@ -504,7 +505,7 @@ export default function About({ id = 'about' }) {
             color: 'light-dark(#14110F, #f0edeb)',
           }}
         >
-          {tr('We redefine what design means')}
+          {tr(TEXT.about.title)}
         </h2>{' '}
         <p
           style={{
@@ -529,12 +530,10 @@ export default function About({ id = 'about' }) {
             color: 'light-dark(#3B332D, #d2cac4)',
           }}
         >
-          {tr(
-            'With more than 7 years in the Palestinian market, our team of architects turns your vision into a real space that goes beyond what you expected.',
-          )}
+          {tr(TEXT.about.lead)}
         </p>{' '}
         <a href="#contact" className="btn btn-dark" style={{ marginTop: '30px' }}>
-          {tr('Get to know us')}
+          {tr(TEXT.about.more)}
         </a>{' '}
       </div>{' '}
       <div className="deck" onMouseEnter={v.hoverOn} onMouseLeave={v.hoverOff}>
@@ -550,7 +549,7 @@ export default function About({ id = 'about' }) {
           <img className="sk" src="/redesign/sk-exterior.webp" alt="" />{' '}
           <img className="ph" src="/redesign/exterior.webp" alt="" style={{ opacity: v.p0 }} />{' '}
           <span className="tag" style={{ opacity: v.g0 }}>
-            {tr('Modern villa')}
+            {tr(TOUR[0].name)}
           </span>{' '}
           <span className="enter" aria-hidden="true" style={{ opacity: v.e0 }}>
             {tr('See the project')}
@@ -567,7 +566,7 @@ export default function About({ id = 'about' }) {
           <img className="sk" src="/redesign/sk-villa.webp" alt="" />{' '}
           <img className="ph" src="/redesign/villa.webp" alt="" style={{ opacity: v.p1 }} />{' '}
           <span className="tag" style={{ opacity: v.g1 }}>
-            {tr('Classic villa')}
+            {tr(TOUR[1].name)}
           </span>{' '}
           <span className="enter" aria-hidden="true" style={{ opacity: v.e1 }}>
             {tr('See the project')}
@@ -584,7 +583,7 @@ export default function About({ id = 'about' }) {
           <img className="sk" src="/redesign/interior-sketch.webp" alt="" />{' '}
           <img className="ph" src="/redesign/interior.webp" alt="" style={{ opacity: v.p2 }} />{' '}
           <span className="tag" style={{ opacity: v.g2 }}>
-            {tr('Family living room')}
+            {tr(TOUR[2].name)}
           </span>{' '}
           <span className="enter" aria-hidden="true" style={{ opacity: v.e2 }}>
             {tr('See the project')}
@@ -601,7 +600,7 @@ export default function About({ id = 'about' }) {
           <img className="sk" src="/redesign/sk-mosque.webp" alt="" />{' '}
           <img className="ph" src="/redesign/mosque.webp" alt="" style={{ opacity: v.p3 }} />{' '}
           <span className="tag" style={{ opacity: v.g3 }}>
-            {tr('Mosque')}
+            {tr(TOUR[3].name)}
           </span>{' '}
           <span className="enter" aria-hidden="true" style={{ opacity: v.e3 }}>
             {tr('See the project')}
@@ -618,7 +617,7 @@ export default function About({ id = 'about' }) {
           <img className="sk" src="/redesign/sk-commercial.webp" alt="" />{' '}
           <img className="ph" src="/redesign/commercial.webp" alt="" style={{ opacity: v.p4 }} />{' '}
           <span className="tag" style={{ opacity: v.g4 }}>
-            {tr('Retail store')}
+            {tr(TOUR[4].name)}
           </span>{' '}
           <span className="enter" aria-hidden="true" style={{ opacity: v.e4 }}>
             {tr('See the project')}
@@ -635,7 +634,7 @@ export default function About({ id = 'about' }) {
           <img className="sk" src="/redesign/sk-landscape.webp" alt="" />{' '}
           <img className="ph" src="/redesign/landscape.webp" alt="" style={{ opacity: v.p5 }} />{' '}
           <span className="tag" style={{ opacity: v.g5 }}>
-            {tr('Garden terrace')}
+            {tr(TOUR[5].name)}
           </span>{' '}
           <span className="enter" aria-hidden="true" style={{ opacity: v.e5 }}>
             {tr('See the project')}
@@ -726,8 +725,8 @@ export default function About({ id = 'about' }) {
               <path d="M11 6.8 6 20M13 6.8 18 20M8.2 14.5h7.6" />
             </svg>
           </div>
-          <div className="ft">{tr('Creative vision')}</div>
-          <div className="fd">{tr('Designs that reflect who you are and what you need.')}</div>
+          <div className="ft">{tr(VALUES[0].title)}</div>
+          <div className="fd">{tr(VALUES[0].text)}</div>
         </div>{' '}
         <div className="col" tabIndex="0">
           <div className="feat-ico">
@@ -736,8 +735,8 @@ export default function About({ id = 'about' }) {
               <path d="M8.6 11.3 6 3h4l2 5 2-5h4l-2.6 8.3M12 13v4" />
             </svg>
           </div>
-          <div className="ft">{tr('Uncompromising quality')}</div>
-          <div className="fd">{tr('The highest standards at every stage of the work.')}</div>
+          <div className="ft">{tr(VALUES[1].title)}</div>
+          <div className="fd">{tr(VALUES[1].text)}</div>
         </div>{' '}
         <div className="col" tabIndex="0">
           <div className="feat-ico">
@@ -746,8 +745,8 @@ export default function About({ id = 'about' }) {
               <path d="M12 7.5V12l3 2" />
             </svg>
           </div>
-          <div className="ft">{tr('On-time delivery')}</div>
-          <div className="fd">{tr('We respect your time and keep to the dates we agree.')}</div>
+          <div className="ft">{tr(VALUES[2].title)}</div>
+          <div className="fd">{tr(VALUES[2].text)}</div>
         </div>{' '}
       </div>{' '}
       <div

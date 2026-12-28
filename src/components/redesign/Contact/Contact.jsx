@@ -2,6 +2,7 @@
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
 import { tr } from '../../../lib/prefs';
+import { CONTACT, TEXT } from '../../../lib/content';
 import './Contact.css';
 
 class ContactLogic extends SectionLogic {
@@ -51,7 +52,7 @@ class ContactLogic extends SectionLogic {
     v.okY = s.sent ? 0 : 10;
     v.flip = s.flip ? 'flip' : '';
     v.toggle = () => this.setState({ flip: !this.state.flip });
-    v.hint = s.flip ? tr('Turn it back') : tr('Turn the card for our details');
+    v.hint = s.flip ? tr(TEXT.contact.turnItBack) : tr(TEXT.contact.turnHint);
     const folded = s.sending || s.sent;
     v.away = folded ? 'away' : '';
     v.envOp = folded ? 1 : 0;
@@ -94,7 +95,7 @@ export default function Contact({ id = 'contact' }) {
             color: '#A9803F',
           }}
         >
-          {tr('Contact us')}
+          {tr(TEXT.contact.script)}
         </div>{' '}
         <h2
           id="contact-title"
@@ -107,7 +108,7 @@ export default function Contact({ id = 'contact' }) {
             whiteSpace: 'nowrap',
           }}
         >
-          {tr('Start your project today')}
+          {tr(TEXT.contact.title)}
         </h2>{' '}
       </div>{' '}
       <div
@@ -138,7 +139,7 @@ export default function Contact({ id = 'contact' }) {
                 color: 'light-dark(rgba(244,237,226,.6), rgba(26,21,14,0.6))',
               }}
             >
-              {tr('Architecture and interior design')}
+              {tr(TEXT.contact.cardLine)}
             </span>
             <span className="flipbtn">
               <svg
@@ -154,7 +155,7 @@ export default function Contact({ id = 'contact' }) {
               >
                 <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" />
               </svg>
-              <span>{tr('Turn over')}</span>
+              <span>{tr(TEXT.contact.turnOver)}</span>
             </span>
           </div>{' '}
           <div className="face back">
@@ -204,7 +205,7 @@ export default function Contact({ id = 'contact' }) {
               >
                 <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6" />
               </svg>
-              <span>{tr('conceptdesign.me@gmail.com')}</span>
+              <span>{tr(CONTACT.email)}</span>
             </a>
             <a
               href="https://www.instagram.com/arch.conceptdesign/"
@@ -225,7 +226,7 @@ export default function Contact({ id = 'contact' }) {
               >
                 <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM16 11.4A4 4 0 1 1 12.6 8a4 4 0 0 1 3.4 3.4zM17.5 6.5h.01" />
               </svg>
-              <span>{tr('@arch.conceptdesign')}</span>
+              <span>{tr(CONTACT.instagram.handle)}</span>
             </a>
             <span className="t">
               <svg
@@ -241,7 +242,7 @@ export default function Contact({ id = 'contact' }) {
               >
                 <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />
               </svg>
-              <span>{tr('Palestine, Al-Shuhada Street')}</span>
+              <span>{tr(CONTACT.address)}</span>
             </span>
             <span className="flipbtn dark">
               <svg
@@ -257,7 +258,7 @@ export default function Contact({ id = 'contact' }) {
               >
                 <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" />
               </svg>
-              <span>{tr('Turn back')}</span>
+              <span>{tr(TEXT.contact.turnBack)}</span>
             </span>
           </div>{' '}
         </div>{' '}
@@ -280,13 +281,13 @@ export default function Contact({ id = 'contact' }) {
       </p>{' '}
       <form className={`sheet ${v.away}`} noValidate>
         {' '}
-        <div className="to">{tr('Dear Concept Design,')}</div>{' '}
+        <div className="to">{tr(TEXT.letter.dear)}</div>{' '}
         <div className={`row ${v.bad_name}`} style={{ marginTop: '18px' }}>
-          <label htmlFor="c4-name">{tr('From')}</label>
-          <input id="c4-name" name="name" placeholder={tr('your full name')} autoComplete="name" />
+          <label htmlFor="c4-name">{tr(TEXT.letter.from)}</label>
+          <input id="c4-name" name="name" placeholder={tr(TEXT.letter.name)} autoComplete="name" />
         </div>{' '}
         <div className={`row ${v.bad_email}`}>
-          <label htmlFor="c4-email">{tr('Email')}</label>
+          <label htmlFor="c4-email">{tr(TEXT.letter.email)}</label>
           <input
             id="c4-email"
             name="email"
@@ -296,7 +297,7 @@ export default function Contact({ id = 'contact' }) {
           />
         </div>{' '}
         <div className="row">
-          <label htmlFor="c4-phone">{tr('Phone')}</label>
+          <label htmlFor="c4-phone">{tr(TEXT.letter.phone)}</label>
           <input
             id="c4-phone"
             name="phone"
@@ -307,28 +308,24 @@ export default function Contact({ id = 'contact' }) {
           />
         </div>{' '}
         <div className="row">
-          <label htmlFor="c4-service">{tr('About')}</label>
+          <label htmlFor="c4-service">{tr(TEXT.letter.topic)}</label>
           <select id="c4-service" name="service">
-            <option>{tr('Interior design')}</option>
-            <option>{tr('Exterior design')}</option>
-            <option>{tr('Landscape design')}</option>
-            <option>{tr('Architectural plans')}</option>
-            <option>{tr('Commercial design')}</option>
-            <option>{tr('Technical office services')}</option>
+            <option>{tr(CONTACT.topics[0])}</option>
+            <option>{tr(CONTACT.topics[1])}</option>
+            <option>{tr(CONTACT.topics[2])}</option>
+            <option>{tr(CONTACT.topics[3])}</option>
+            <option>{tr(CONTACT.topics[4])}</option>
+            <option>{tr(CONTACT.topics[5])}</option>
           </select>
         </div>{' '}
         <div className={`row ${v.bad_message}`} style={{ alignItems: 'flex-start' }}>
-          <label htmlFor="c4-message">{tr('Message')}</label>
-          <textarea
-            id="c4-message"
-            name="message"
-            placeholder={tr('tell us about your space...')}
-          />
+          <label htmlFor="c4-message">{tr(TEXT.letter.message)}</label>
+          <textarea id="c4-message" name="message" placeholder={tr(TEXT.letter.messageHint)} />
         </div>{' '}
         <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginTop: '26px' }}>
           {' '}
           <button type="button" className="btn btn-dark" onClick={v.submit} style={{ gap: '10px' }}>
-            <span>{tr('Seal and send')}</span>
+            <span>{tr(TEXT.letter.send)}</span>
             <svg
               width="18"
               height="18"
@@ -385,7 +382,7 @@ export default function Contact({ id = 'contact' }) {
           >
             <path d="M20 6 9 17l-5-5" />
           </svg>
-          <span>{tr('Your message has been sent. We will be in touch soon.')}</span>
+          <span>{tr(TEXT.letter.sent)}</span>
         </p>
       </div>{' '}
     </section>

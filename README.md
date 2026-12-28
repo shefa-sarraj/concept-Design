@@ -62,6 +62,7 @@ src/
   App.jsx                   the page: laptop sections in order, or the phone layout
   index.css                 fonts, colours for both themes, page base, the laptop stage, Arabic mirroring
   lib/
+    content.js              the English text shared by the laptop sections and the phone layout
     prefs.js                language and theme: the switches, what is remembered, tr() for text
     ar.js                   the Arabic text, keyed by the English it replaces
     sectionLogic.js         runs each laptop section's behaviour inside React
@@ -71,14 +72,14 @@ src/
     Stage.jsx, useStage.js  draws a section on its 1440×900 board and scales it to the screen
     useMirror.js            turns text and photos back the right way in a mirrored Arabic board
     Prefs.jsx, Logo.jsx     the language and theme switches; the logo in each theme's colour
-    mobile/                 the phone layout: MobileSite.jsx, its content and styles
+    mobile/                 the phone layout: MobileSite.jsx and its styles
 docs/readme/                the pictures in this README
 originals/images/           the original full-size PNG images, kept for reference
 ```
 
 On a laptop each section is drawn on a 1440×900 board and scaled so it fills one screen. On wider screens its background reaches the edges. Below 900px wide the phone layout in `components/redesign/mobile/` is used instead.
 
-The English text lives in each section's component, and for phones in `mobile/content.js`. Each English line is wrapped in `tr()`, which looks up its Arabic in `src/lib/ar.js`. So a change of wording goes in the component and, for Arabic, in `ar.js`.
+The English text that the laptop sections and the phone layout share lives in `src/lib/content.js`: headings, buttons and labels in `TEXT`, and the lists of services, projects, numbers and contact details. Text used in one layout only stays in its component. Each English line is shown through `tr()`, which looks up its Arabic in `src/lib/ar.js`. So a change of wording goes in `content.js` once, and its Arabic in `ar.js`.
 
 ## Deployment (Vercel)
 
@@ -93,13 +94,19 @@ Every push to a branch gets its own preview link; pushes to `main` update the li
 
 ## Performance
 
-Lighthouse, mobile and desktop (median of 3 runs, measured locally), for the earlier designs. The redesign has not been measured yet; it adds a 10 MB background video behind the Stats section.
+Lighthouse performance, mobile and desktop (median of 3 runs, measured locally on the production build).
 
-| Version                           | Mobile | Desktop | Mobile LCP | Page weight |
-| --------------------------------- | -----: | ------: | ---------: | ----------: |
-| Original HTML/CSS/JS, PNG images  |     66 |      77 |      24.8s |     5681 KB |
-| Original HTML/CSS/JS, WebP images |     68 |      96 |       6.2s |      946 KB |
-| React + Tailwind, previous design |     98 |     100 |       2.4s |      368 KB |
+| Version                                  | Mobile | Desktop | Mobile LCP | Mobile page weight |
+| ---------------------------------------- | -----: | ------: | ---------: | -----------------: |
+| Original HTML/CSS/JS, PNG images         |     66 |      77 |      24.8s |            5681 KB |
+| Original HTML/CSS/JS, WebP images        |     68 |      96 |       6.2s |             946 KB |
+| React + Tailwind, previous design        |     98 |     100 |       2.4s |             368 KB |
+| Redesign, first version                  |     68 |      93 |       5.7s |            6649 KB |
+| Redesign, lighter video, no layout shift |     76 |     100 |       5.6s |            1401 KB |
+
+The Stats video was 10 MB and started downloading as the page opened. It is now 2.5 MB on a laptop and 1 MB on a phone, and it loads only as you scroll near it. Visitors who ask for reduced motion never download it.
+
+The phone's LCP is the hero's finished room. It appears fully only when the paint roller has crossed the screen, so the figure measures the opening animation rather than a slow download.
 
 ---
 

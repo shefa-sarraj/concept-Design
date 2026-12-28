@@ -449,7 +449,10 @@
   clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
 }
 .m-paint .roller {
-  inset: -6% auto -6% calc(var(--p) * 100% - 34%);
+  /* Moved with transform, not left, so it is not a layout shift. The track is the
+     section's width: 100 / 46 of the roller's own width. */
+  inset: -6% auto -6% -34%;
+  transform: translateX(calc(var(--p) * 217.391%));
   width: 46%;
   height: 112%;
   object-fit: contain;

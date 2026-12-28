@@ -1,10 +1,22 @@
 // The phone and narrow-tablet version of the redesign: the same sections, words and
 // look as the laptop boards, laid out in one column for a touch screen.
 import { useEffect, useRef, useState } from 'react';
-import { CONTACT, HERO_STATS, NAV, PROJECTS, SERVICES, STATS, TOUR, VALUES, WHY } from './content';
+import {
+  CONTACT,
+  HERO_STATS,
+  NAV,
+  PROJECTS,
+  SERVICES,
+  STATS,
+  TEXT,
+  TOUR,
+  VALUES,
+  WHY,
+} from '../../../lib/content';
 import { tr } from '../../../lib/prefs';
 import Prefs from '../Prefs';
 import Logo from '../Logo';
+import useLazyVideo from '../useLazyVideo';
 import './mobile.css';
 
 const rtl = () => document.documentElement.dir === 'rtl';
@@ -111,8 +123,8 @@ const Icon = ({ name, size = 20 }) => (
 /* ---------- Header and menu ---------- */
 /* The section on screen when the menu opens: the last one whose top has passed under the header. */
 const sectionInView = () => {
-  let here = NAV[0][0];
-  for (const [href] of NAV) {
+  let here = NAV[0].href;
+  for (const { href } of NAV) {
     const el = document.querySelector(href);
     if (el && el.getBoundingClientRect().top <= 120) here = href;
   }
@@ -121,7 +133,7 @@ const sectionInView = () => {
 
 function Header() {
   const [open, setOpen] = useState(false);
-  const [here, setHere] = useState(NAV[0][0]);
+  const [here, setHere] = useState(NAV[0].href);
   const [solid, setSolid] = useState(false);
   useEffect(() => {
     const on = () => setSolid(window.scrollY > 40);
@@ -165,7 +177,7 @@ function Header() {
         inert={!open}
       >
         <ul>
-          {NAV.map(([href, label, img], i) => (
+          {NAV.map(({ href, label, img }, i) => (
             <li key={href} style={{ '--i': i }}>
               <a
                 href={href}
@@ -193,7 +205,7 @@ function Header() {
           ))}
         </ul>
         <a className="btn btn-dark" href="#contact" onClick={() => setOpen(false)}>
-          <span>{tr('Start your project')}</span>
+          <span>{tr(TEXT.start)}</span>
           <Arrow />
         </a>
       </nav>
@@ -209,11 +221,7 @@ function Hero() {
     <section id="home" className="m-sec m-hero" ref={ref}>
       <div className="m-paint" style={{ '--p': t }}>
         <img src="/redesign/interior-sketch.webp" alt="" aria-hidden="true" />
-        <img
-          className="done"
-          src="/redesign/interior.webp"
-          alt={tr('A sketched living room being painted into the finished interior')}
-        />
+        <img className="done" src="/redesign/interior.webp" alt={tr(TEXT.hero.paintAlt)} />
         <img className="roller" src="/redesign/roller.webp" alt="" aria-hidden="true" />
       </div>
       <div className="m-hwash" aria-hidden="true" />
@@ -221,24 +229,20 @@ function Hero() {
         Concept Design
       </p>
       <h1 className="m-h1">
-        {tr('Architecture')}
-        <span>{tr('that inspires the future')}</span>
+        {tr(TEXT.hero.title)}
+        <span>{tr(TEXT.hero.script)}</span>
       </h1>
-      <p className="m-lead">
-        {tr(
-          'We turn ideas into refined spaces where beauty meets function, shaped by the latest in architectural design.',
-        )}
-      </p>
+      <p className="m-lead">{tr(TEXT.hero.lead)}</p>
       <div className="m-row">
         <a className="btn btn-dark" href="#portfolio">
-          {tr('View projects')}
+          {tr(TEXT.hero.view)}
         </a>
         <a className="btn btn-line" href="#contact">
-          {tr('Start your project')}
+          {tr(TEXT.start)}
         </a>
       </div>
       <dl className="m-hstats">
-        {HERO_STATS.map(([n, s, label]) => (
+        {HERO_STATS.map(({ n, suffix: s, label }) => (
           <div key={label}>
             <dt>{tr(label)}</dt>
             <dd>
@@ -257,9 +261,9 @@ function About() {
   const [sketch, setSketch] = useState(-1);
   return (
     <section id="about" className="m-sec m-about" aria-labelledby="m-about-t">
-      <p className="m-script">{tr('Our story')}</p>
+      <p className="m-script">{tr(TEXT.about.script)}</p>
       <h2 id="m-about-t" className="m-h2">
-        {tr('We redefine what design means')}
+        {tr(TEXT.about.title)}
       </h2>
       <p className="m-text">
         <strong>Concept Design</strong>{' '}
@@ -267,16 +271,12 @@ function About() {
           'is a studio for architecture, interior and exterior design, and landscape design. We create design solutions that bring luxury and function together.',
         )}
       </p>
-      <p className="m-text">
-        {tr(
-          'With more than 7 years in the Palestinian market, our team of architects turns your vision into a real space that goes beyond what you expected.',
-        )}
-      </p>
+      <p className="m-text">{tr(TEXT.about.lead)}</p>
       <a className="btn btn-dark" href="#services">
-        <span>{tr('Get to know us')}</span>
+        <span>{tr(TEXT.about.more)}</span>
       </a>
       <div className="m-strip" role="list" aria-label={tr('Our projects, from sketch to space')}>
-        {TOUR.map(([name, photo, sk], i) => (
+        {TOUR.map(({ name, photo, sketch: sk }, i) => (
           <button
             type="button"
             role="listitem"
@@ -294,7 +294,7 @@ function About() {
       </div>
       <p className="m-note">{tr('Tap a project to see its first sketch. Swipe for more.')}</p>
       <ul className="m-values">
-        {VALUES.map(([t, d], i) => (
+        {VALUES.map(({ title: t, text: d }, i) => (
           <li key={t}>
             <span className="m-ic">
               {i === 0 ? 'A' : <Icon name={i === 1 ? 'medal' : 'clock'} size={20} />}
@@ -313,9 +313,9 @@ function Services() {
   const [open, setOpen] = useState(0);
   return (
     <section id="services" className="m-sec m-services" aria-labelledby="m-serv-t">
-      <p className="m-script">{tr('What we offer')}</p>
+      <p className="m-script">{tr(TEXT.services.script)}</p>
       <h2 id="m-serv-t" className="m-h2">
-        {tr('Services shaped around your space')}
+        {tr(TEXT.services.title)}
       </h2>
       <p className="m-text">
         {tr('Six services, one studio. Tap a sketch to open the finished space.')}
@@ -373,12 +373,12 @@ function Portfolio() {
   };
   return (
     <section id="portfolio" className="m-sec m-port" aria-labelledby="m-port-t">
-      <p className="m-script">{tr('Our work')}</p>
+      <p className="m-script">{tr(TEXT.portfolio.script)}</p>
       <h2 id="m-port-t" className="m-h2">
-        {tr('Projects we are proud of')}
+        {tr(TEXT.portfolio.title)}
       </h2>
       <div className="m-spreads" ref={track} onScroll={onScroll}>
-        {PROJECTS.map(([cat, title, text, photo], i) => (
+        {PROJECTS.map(({ tag: cat, title, text, photo }, i) => (
           <article
             key={title}
             className="m-spread"
@@ -391,16 +391,16 @@ function Portfolio() {
               <p>{tr(text)}</p>
               <div className="m-row">
                 <a className="btn btn-cream" href="#contact">
-                  <span>{tr('Start a similar project')}</span>
+                  <span>{tr(TEXT.portfolio.similar)}</span>
                 </a>
                 <a
                   className="btn btn-ghost"
-                  href={CONTACT.instagram[1]}
+                  href={CONTACT.instagram.url}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <Icon name="insta" size={16} />
-                  <span>{tr('Instagram')}</span>
+                  <span>{tr(TEXT.social.instagram)}</span>
                 </a>
               </div>
             </div>
@@ -408,7 +408,7 @@ function Portfolio() {
         ))}
       </div>
       <div className="m-dots">
-        {PROJECTS.map(([, title], i) => (
+        {PROJECTS.map(({ title }, i) => (
           <button
             key={title}
             type="button"
@@ -430,17 +430,13 @@ function WhyUs() {
   const icons = ['bulb', 'cap', 'star', 'clock'];
   return (
     <section id="why" className="m-sec m-why" aria-labelledby="m-why-t">
-      <p className="m-script">{tr('Why us')}</p>
+      <p className="m-script">{tr(TEXT.why.script)}</p>
       <h2 id="m-why-t" className="m-h2">
-        {tr('Why choose Concept Design')}
+        {tr(TEXT.why.title)}
       </h2>
-      <p className="m-text">
-        {tr(
-          'We offer more than design: a complete experience, from the first idea to the final handover.',
-        )}
-      </p>
+      <p className="m-text">{tr(TEXT.why.lead)}</p>
       <div className="m-pillars">
-        {WHY.map(([t, d], i) => (
+        {WHY.map(({ title: t, text: d }, i) => (
           <button
             type="button"
             key={t}
@@ -495,22 +491,22 @@ function Contact() {
   const cls = (n) => (bad.includes(n) ? 'bad' : '');
   return (
     <section id="contact" className="m-sec m-contact" aria-labelledby="m-contact-t">
-      <p className="m-script">{tr('Contact us')}</p>
+      <p className="m-script">{tr(TEXT.contact.script)}</p>
       <h2 id="m-contact-t" className="m-h2">
-        {tr('Start your project today')}
+        {tr(TEXT.contact.title)}
       </h2>
       <div className={`m-card ${flip ? 'flip' : ''}`}>
         <div className="face front" inert={flip}>
           <p className="sig">Concept Design</p>
-          <p className="sub">{tr('Architecture and interior design')}</p>
+          <p className="sub">{tr(TEXT.contact.cardLine)}</p>
           <button type="button" className="flipbtn" onClick={() => setFlip(true)}>
             <Icon name="turn" size={15} />
-            {tr('Turn over')}
+            {tr(TEXT.contact.turnOver)}
           </button>
         </div>
         <div className="face back" inert={!flip}>
           <ul>
-            {CONTACT.phones.map(([t, href]) => (
+            {CONTACT.phones.map(({ text: t, href }) => (
               <li key={href}>
                 <Icon name="phone" size={16} />
                 <a href={href} dir="ltr">
@@ -524,8 +520,8 @@ function Contact() {
             </li>
             <li>
               <Icon name="insta" size={16} />
-              <a href={CONTACT.instagram[1]} target="_blank" rel="noopener noreferrer" dir="ltr">
-                {CONTACT.instagram[0]}
+              <a href={CONTACT.instagram.url} target="_blank" rel="noopener noreferrer" dir="ltr">
+                {CONTACT.instagram.handle}
               </a>
             </li>
             <li>
@@ -535,20 +531,20 @@ function Contact() {
           </ul>
           <button type="button" className="flipbtn dark" onClick={() => setFlip(false)}>
             <Icon name="turn" size={15} />
-            {tr('Turn back')}
+            {tr(TEXT.contact.turnBack)}
           </button>
         </div>
       </div>
-      <p className="m-hint">{flip ? tr('Turn it back') : tr('Turn the card for our details')}</p>
+      <p className="m-hint">{flip ? tr(TEXT.contact.turnItBack) : tr(TEXT.contact.turnHint)}</p>
 
       <form className={`m-sheet ${sending || sent ? 'away' : ''}`} onSubmit={submit} noValidate>
-        <p className="dear">{tr('Dear Concept Design,')}</p>
+        <p className="dear">{tr(TEXT.letter.dear)}</p>
         <label className={cls('name')}>
-          <span>{tr('From')}</span>
-          <input name="name" autoComplete="name" placeholder={tr('your full name')} required />
+          <span>{tr(TEXT.letter.from)}</span>
+          <input name="name" autoComplete="name" placeholder={tr(TEXT.letter.name)} required />
         </label>
         <label className={cls('email')}>
-          <span>{tr('Email')}</span>
+          <span>{tr(TEXT.letter.email)}</span>
           <input
             name="email"
             type="email"
@@ -558,11 +554,11 @@ function Contact() {
           />
         </label>
         <label>
-          <span>{tr('Phone')}</span>
+          <span>{tr(TEXT.letter.phone)}</span>
           <input name="phone" type="tel" dir="ltr" autoComplete="tel" placeholder="+970 ..." />
         </label>
         <label>
-          <span>{tr('About')}</span>
+          <span>{tr(TEXT.letter.topic)}</span>
           <select name="service" defaultValue={CONTACT.topics[0]}>
             {CONTACT.topics.map((t) => (
               <option key={t} value={t}>
@@ -572,16 +568,11 @@ function Contact() {
           </select>
         </label>
         <label className={`msg ${cls('message')}`}>
-          <span>{tr('Message')}</span>
-          <textarea
-            name="message"
-            rows="4"
-            placeholder={tr('tell us about your space...')}
-            required
-          />
+          <span>{tr(TEXT.letter.message)}</span>
+          <textarea name="message" rows="4" placeholder={tr(TEXT.letter.messageHint)} required />
         </label>
         <button type="submit" className="btn btn-dark" disabled={sending}>
-          <span>{sending ? tr('Sending...') : tr('Seal and send')}</span>
+          <span>{sending ? tr('Sending...') : tr(TEXT.letter.send)}</span>
           <Arrow />
         </button>
         <span className={`m-seal ${sent ? 'on' : ''}`} aria-hidden="true">
@@ -589,7 +580,7 @@ function Contact() {
         </span>
       </form>
       <p className={`m-ok ${sent ? 'on' : ''}`} role="status">
-        {sent ? tr('Your message has been sent. We will be in touch soon.') : ''}
+        {sent ? tr(TEXT.letter.sent) : ''}
       </p>
     </section>
   );
@@ -599,27 +590,28 @@ function Contact() {
 function Stats() {
   const [ref, seen] = useSeen(0.35);
   const t = useCount(seen, 2200);
+  const videoRef = useLazyVideo();
   return (
     <section id="stats" className="m-sec m-stats" ref={ref} aria-labelledby="m-stats-t">
       <img className="bg" src="/redesign/stats-bg.jpg" alt="" aria-hidden="true" />
       <video
+        ref={videoRef}
         className="bg bgv"
-        src="/redesign/stats-bg.mp4"
+        data-src="/redesign/stats-bg-sm.mp4"
         poster="/redesign/stats-bg.jpg"
-        autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-hidden="true"
       />
       <div className="shade" aria-hidden="true" />
-      <p className="m-script light">{tr('In numbers')}</p>
+      <p className="m-script light">{tr(TEXT.stats.script)}</p>
       <h2 id="m-stats-t" className="m-h2 light">
-        {tr('Seven years of building')}
+        {tr(TEXT.stats.title)}
       </h2>
       <dl className="m-nums">
-        {STATS.map(([n, s, label, d]) => (
+        {STATS.map(({ n, suffix: s, label, text: d }) => (
           <div key={label}>
             <dd>
               {Math.round(n * t)}
@@ -631,7 +623,7 @@ function Stats() {
         ))}
       </dl>
       <a className="btn btn-cream" href="#portfolio">
-        <span>{tr('See the projects')}</span>
+        <span>{tr(TEXT.stats.more)}</span>
         <Arrow />
       </a>
     </section>
@@ -642,25 +634,21 @@ function Stats() {
 function Footer() {
   const [ref, seen] = useSeen(0.25);
   return (
-    <footer className="m-foot" ref={ref} aria-label={tr('Site footer')}>
-      <p className="m-script">{tr('Thank you for visiting')}</p>
-      <p className="m-h2 light">{tr('Let us draw your next space.')}</p>
+    <footer className="m-foot" ref={ref} aria-label={tr(TEXT.footer.label)}>
+      <p className="m-script">{tr(TEXT.footer.thanks)}</p>
+      <p className="m-h2 light">{tr(TEXT.footer.line)}</p>
       <a className="btn btn-cream" href="#contact">
-        <span>{tr('Start your project')}</span>
+        <span>{tr(TEXT.start)}</span>
         <Arrow />
       </a>
       <div className="cols">
         <div className="blurb">
           <h3>Concept Design</h3>
-          <p>
-            {tr(
-              'We turn ideas into refined spaces that bring beauty and function together, with the latest in architectural design in Palestine.',
-            )}
-          </p>
+          <p>{tr(TEXT.footer.lead)}</p>
           <div className="soc">
             <a
-              href={CONTACT.instagram[1]}
-              aria-label={tr('Instagram')}
+              href={CONTACT.instagram.url}
+              aria-label={tr(TEXT.social.instagram)}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -668,28 +656,28 @@ function Footer() {
             </a>
             <a
               href={CONTACT.whatsapp}
-              aria-label={tr('WhatsApp')}
+              aria-label={tr(TEXT.social.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
             >
               <Icon name="wa" size={16} />
             </a>
-            <a href={`mailto:${CONTACT.email}`} aria-label={tr('Email')}>
+            <a href={`mailto:${CONTACT.email}`} aria-label={tr(TEXT.social.email)}>
               <Icon name="mail" size={16} />
             </a>
           </div>
         </div>
-        <nav aria-label={tr('Explore')}>
-          <h3>{tr('Explore')}</h3>
-          {NAV.map(([href, label]) => (
+        <nav aria-label={tr(TEXT.footer.explore)}>
+          <h3>{tr(TEXT.footer.explore)}</h3>
+          {NAV.map(({ href, label }) => (
             <a key={href} href={href}>
               {tr(label)}
             </a>
           ))}
         </nav>
         <div>
-          <h3>{tr('Contact')}</h3>
-          {CONTACT.phones.map(([t, href]) => (
+          <h3>{tr(TEXT.nav.contact)}</h3>
+          {CONTACT.phones.map(({ text: t, href }) => (
             <a key={href} href={href} dir="ltr">
               {t}
             </a>
@@ -705,8 +693,8 @@ function Footer() {
         Concept Design
       </p>
       <div className="bar">
-        <span>{tr('© 2026 Concept Design. All rights reserved.')}</span>
-        <span>{tr('Designed with care in Palestine')}</span>
+        <span>{tr(TEXT.footer.rights)}</span>
+        <span>{tr(TEXT.footer.made)}</span>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' })}

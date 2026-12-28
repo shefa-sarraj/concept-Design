@@ -2,6 +2,7 @@
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
 import { tr } from '../../../lib/prefs';
+import { PROJECTS, TEXT } from '../../../lib/content';
 import './Portfolio.css';
 
 class PortfolioLogic extends SectionLogic {
@@ -76,22 +77,22 @@ export default function Portfolio({ id = 'portfolio' }) {
       <div className="big" onMouseEnter={v.hoverOn} onMouseLeave={v.hoverOff}>
         {' '}
         <div className="pg" style={{ zIndex: v.bz0, clipPath: `inset(${v.bc0}% 0 0 0)` }}>
-          <img src="/redesign/villa.webp" alt={tr('Luxury villa')} />
+          <img src="/redesign/villa.webp" alt={tr(PROJECTS[0].title)} />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.bz1, clipPath: `inset(${v.bc1}% 0 0 0)` }}>
-          <img src="/redesign/interior.webp" alt={tr('Refined interior')} />
+          <img src="/redesign/interior.webp" alt={tr(PROJECTS[1].title)} />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.bz2, clipPath: `inset(${v.bc2}% 0 0 0)` }}>
-          <img src="/redesign/commercial.webp" alt={tr('Al Rayan supermarket')} />
+          <img src="/redesign/commercial.webp" alt={tr(PROJECTS[2].title)} />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.bz3, clipPath: `inset(${v.bc3}% 0 0 0)` }}>
-          <img src="/redesign/exterior.webp" alt={tr('Modern residential complex')} />
+          <img src="/redesign/exterior.webp" alt={tr(PROJECTS[3].title)} />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.bz4, clipPath: `inset(${v.bc4}% 0 0 0)` }}>
-          <img src="/redesign/landscape.webp" alt={tr('Villa garden')} />
+          <img src="/redesign/landscape.webp" alt={tr(PROJECTS[4].title)} />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.bz5, clipPath: `inset(${v.bc5}% 0 0 0)` }}>
-          <img src="/redesign/mosque.webp" alt={tr('Modern mosque')} />
+          <img src="/redesign/mosque.webp" alt={tr(PROJECTS[5].title)} />
         </div>{' '}
       </div>{' '}
       <div className="inset" aria-hidden="true">
@@ -125,7 +126,7 @@ export default function Portfolio({ id = 'portfolio' }) {
             color: '#A9803F',
           }}
         >
-          {tr('Our work')}
+          {tr(TEXT.portfolio.script)}
         </div>
         <h2
           id="portfolio-title"
@@ -139,7 +140,7 @@ export default function Portfolio({ id = 'portfolio' }) {
             whiteSpace: 'nowrap',
           }}
         >
-          {tr('Projects we are proud of')}
+          {tr(TEXT.portfolio.title)}
         </h2>
       </div>{' '}
       <div className="txt" onMouseEnter={v.hoverOn} onMouseLeave={v.hoverOff}>
@@ -149,14 +150,12 @@ export default function Portfolio({ id = 'portfolio' }) {
           <div className="numeral" aria-hidden="true">
             {'01'}
           </div>{' '}
-          <span className="tag">{tr('Residential')}</span>{' '}
-          <div className="tt">{tr('Luxury villa')}</div>{' '}
-          <div className="td">
-            {tr('Complete interior and exterior design. Scope: interior and exterior.')}
-          </div>{' '}
+          <span className="tag">{tr(PROJECTS[0].tag)}</span>{' '}
+          <div className="tt">{tr(PROJECTS[0].title)}</div>{' '}
+          <div className="td">{tr(PROJECTS[0].text)}</div>{' '}
           <div style={{ display: 'flex', gap: '10px', marginTop: '24px' }}>
             <a className="btn btn-dark" href="#contact" style={{ gap: '10px' }}>
-              <span>{tr('Start a similar project')}</span>
+              <span>{tr(TEXT.portfolio.similar)}</span>
               <svg
                 width="18"
                 height="18"
@@ -191,7 +190,7 @@ export default function Portfolio({ id = 'portfolio' }) {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
               </svg>
-              <span>{tr('Instagram')}</span>
+              <span>{tr(TEXT.social.instagram)}</span>
             </a>
           </div>{' '}
         </div>{' '}
@@ -200,14 +199,12 @@ export default function Portfolio({ id = 'portfolio' }) {
           <div className="numeral" aria-hidden="true">
             {'02'}
           </div>{' '}
-          <span className="tag">{tr('Residential')}</span>{' '}
-          <div className="tt">{tr('Refined interior')}</div>{' '}
-          <div className="td">
-            {tr('A contemporary living room with luxury touches. Scope: interior design.')}
-          </div>{' '}
+          <span className="tag">{tr(PROJECTS[1].tag)}</span>{' '}
+          <div className="tt">{tr(PROJECTS[1].title)}</div>{' '}
+          <div className="td">{tr(PROJECTS[1].text)}</div>{' '}
           <div style={{ display: 'flex', gap: '10px', marginTop: '24px' }}>
             <a className="btn btn-dark" href="#contact" style={{ gap: '10px' }}>
-              <span>{tr('Start a similar project')}</span>
+              <span>{tr(TEXT.portfolio.similar)}</span>
               <svg
                 width="18"
                 height="18"
@@ -242,7 +239,7 @@ export default function Portfolio({ id = 'portfolio' }) {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
               </svg>
-              <span>{tr('Instagram')}</span>
+              <span>{tr(TEXT.social.instagram)}</span>
             </a>
           </div>{' '}
         </div>{' '}
@@ -251,12 +248,12 @@ export default function Portfolio({ id = 'portfolio' }) {
           <div className="numeral" aria-hidden="true">
             {'03'}
           </div>{' '}
-          <span className="tag">{tr('Commercial')}</span>{' '}
-          <div className="tt">{tr('Al Rayan supermarket')}</div>{' '}
-          <div className="td">{tr('A complete commercial design. Scope: commercial design.')}</div>{' '}
+          <span className="tag">{tr(PROJECTS[2].tag)}</span>{' '}
+          <div className="tt">{tr(PROJECTS[2].title)}</div>{' '}
+          <div className="td">{tr(PROJECTS[2].text)}</div>{' '}
           <div style={{ display: 'flex', gap: '10px', marginTop: '24px' }}>
             <a className="btn btn-dark" href="#contact" style={{ gap: '10px' }}>
-              <span>{tr('Start a similar project')}</span>
+              <span>{tr(TEXT.portfolio.similar)}</span>
               <svg
                 width="18"
                 height="18"
@@ -291,7 +288,7 @@ export default function Portfolio({ id = 'portfolio' }) {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
               </svg>
-              <span>{tr('Instagram')}</span>
+              <span>{tr(TEXT.social.instagram)}</span>
             </a>
           </div>{' '}
         </div>{' '}
@@ -300,12 +297,12 @@ export default function Portfolio({ id = 'portfolio' }) {
           <div className="numeral" aria-hidden="true">
             {'04'}
           </div>{' '}
-          <span className="tag">{tr('Residential')}</span>{' '}
-          <div className="tt">{tr('Modern residential complex')}</div>{' '}
-          <div className="td">{tr('Exterior facade design. Scope: facades.')}</div>{' '}
+          <span className="tag">{tr(PROJECTS[3].tag)}</span>{' '}
+          <div className="tt">{tr(PROJECTS[3].title)}</div>{' '}
+          <div className="td">{tr(PROJECTS[3].text)}</div>{' '}
           <div style={{ display: 'flex', gap: '10px', marginTop: '24px' }}>
             <a className="btn btn-dark" href="#contact" style={{ gap: '10px' }}>
-              <span>{tr('Start a similar project')}</span>
+              <span>{tr(TEXT.portfolio.similar)}</span>
               <svg
                 width="18"
                 height="18"
@@ -340,7 +337,7 @@ export default function Portfolio({ id = 'portfolio' }) {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
               </svg>
-              <span>{tr('Instagram')}</span>
+              <span>{tr(TEXT.social.instagram)}</span>
             </a>
           </div>{' '}
         </div>{' '}
@@ -349,14 +346,12 @@ export default function Portfolio({ id = 'portfolio' }) {
           <div className="numeral" aria-hidden="true">
             {'05'}
           </div>{' '}
-          <span className="tag">{tr('Gardens')}</span>{' '}
-          <div className="tt">{tr('Villa garden')}</div>{' '}
-          <div className="td">
-            {tr('A refined garden with water features. Scope: landscape design.')}
-          </div>{' '}
+          <span className="tag">{tr(PROJECTS[4].tag)}</span>{' '}
+          <div className="tt">{tr(PROJECTS[4].title)}</div>{' '}
+          <div className="td">{tr(PROJECTS[4].text)}</div>{' '}
           <div style={{ display: 'flex', gap: '10px', marginTop: '24px' }}>
             <a className="btn btn-dark" href="#contact" style={{ gap: '10px' }}>
-              <span>{tr('Start a similar project')}</span>
+              <span>{tr(TEXT.portfolio.similar)}</span>
               <svg
                 width="18"
                 height="18"
@@ -391,7 +386,7 @@ export default function Portfolio({ id = 'portfolio' }) {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
               </svg>
-              <span>{tr('Instagram')}</span>
+              <span>{tr(TEXT.social.instagram)}</span>
             </a>
           </div>{' '}
         </div>{' '}
@@ -400,12 +395,12 @@ export default function Portfolio({ id = 'portfolio' }) {
           <div className="numeral" aria-hidden="true">
             {'06'}
           </div>{' '}
-          <span className="tag">{tr('Religious')}</span>{' '}
-          <div className="tt">{tr('Modern mosque')}</div>{' '}
-          <div className="td">{tr('Contemporary Islamic architecture. Scope: architecture.')}</div>{' '}
+          <span className="tag">{tr(PROJECTS[5].tag)}</span>{' '}
+          <div className="tt">{tr(PROJECTS[5].title)}</div>{' '}
+          <div className="td">{tr(PROJECTS[5].text)}</div>{' '}
           <div style={{ display: 'flex', gap: '10px', marginTop: '24px' }}>
             <a className="btn btn-dark" href="#contact" style={{ gap: '10px' }}>
-              <span>{tr('Start a similar project')}</span>
+              <span>{tr(TEXT.portfolio.similar)}</span>
               <svg
                 width="18"
                 height="18"
@@ -440,7 +435,7 @@ export default function Portfolio({ id = 'portfolio' }) {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
               </svg>
-              <span>{tr('Instagram')}</span>
+              <span>{tr(TEXT.social.instagram)}</span>
             </a>
           </div>{' '}
         </div>{' '}
@@ -488,14 +483,14 @@ export default function Portfolio({ id = 'portfolio' }) {
       <div
         className="idx"
         role="group"
-        aria-label={tr('Projects')}
+        aria-label={tr(TEXT.nav.projects)}
         onMouseEnter={v.hoverOn}
         onMouseLeave={v.hoverOff}
       >
         <button
           type="button"
           className={`ix ${v.on0}`}
-          aria-label={tr('Luxury villa')}
+          aria-label={tr(PROJECTS[0].title)}
           onClick={v.pick0}
           onMouseEnter={v.pick0}
         >
@@ -504,7 +499,7 @@ export default function Portfolio({ id = 'portfolio' }) {
         <button
           type="button"
           className={`ix ${v.on1}`}
-          aria-label={tr('Refined interior')}
+          aria-label={tr(PROJECTS[1].title)}
           onClick={v.pick1}
           onMouseEnter={v.pick1}
         >
@@ -513,7 +508,7 @@ export default function Portfolio({ id = 'portfolio' }) {
         <button
           type="button"
           className={`ix ${v.on2}`}
-          aria-label={tr('Al Rayan supermarket')}
+          aria-label={tr(PROJECTS[2].title)}
           onClick={v.pick2}
           onMouseEnter={v.pick2}
         >
@@ -522,7 +517,7 @@ export default function Portfolio({ id = 'portfolio' }) {
         <button
           type="button"
           className={`ix ${v.on3}`}
-          aria-label={tr('Modern residential complex')}
+          aria-label={tr(PROJECTS[3].title)}
           onClick={v.pick3}
           onMouseEnter={v.pick3}
         >
@@ -531,7 +526,7 @@ export default function Portfolio({ id = 'portfolio' }) {
         <button
           type="button"
           className={`ix ${v.on4}`}
-          aria-label={tr('Villa garden')}
+          aria-label={tr(PROJECTS[4].title)}
           onClick={v.pick4}
           onMouseEnter={v.pick4}
         >
@@ -540,7 +535,7 @@ export default function Portfolio({ id = 'portfolio' }) {
         <button
           type="button"
           className={`ix ${v.on5}`}
-          aria-label={tr('Modern mosque')}
+          aria-label={tr(PROJECTS[5].title)}
           onClick={v.pick5}
           onMouseEnter={v.pick5}
         >

@@ -2,6 +2,7 @@
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
 import { tr } from '../../../lib/prefs';
+import { TEXT, WHY } from '../../../lib/content';
 import './WhyUs.css';
 
 class WhyUsLogic extends SectionLogic {
@@ -79,7 +80,7 @@ export default function WhyUs({ id = 'why' }) {
             color: '#A9803F',
           }}
         >
-          {tr('Why us')}
+          {tr(TEXT.why.script)}
         </div>{' '}
         <h2
           id="why-title"
@@ -93,7 +94,7 @@ export default function WhyUs({ id = 'why' }) {
             whiteSpace: 'nowrap',
           }}
         >
-          {tr('Why choose Concept Design')}
+          {tr(TEXT.why.title)}
         </h2>
       </div>{' '}
       <p
@@ -108,16 +109,14 @@ export default function WhyUs({ id = 'why' }) {
           color: 'light-dark(#3B332D, #d2cac4)',
         }}
       >
-        {tr(
-          'We offer more than design: a complete experience, from the first idea to the final handover.',
-        )}
+        {tr(TEXT.why.lead)}
       </p>{' '}
       <a
         className="btn btn-dark"
         href="#contact"
         style={{ position: 'absolute', right: '56px', top: '228px', gap: '10px' }}
       >
-        <span>{tr('Start your project')}</span>
+        <span>{tr(TEXT.start)}</span>
         <svg
           width="18"
           height="18"
@@ -153,12 +152,8 @@ export default function WhyUs({ id = 'why' }) {
           <span className="n" aria-hidden="true">
             {'01'}
           </span>
-          <span className="tt">{tr('Innovative design solutions')}</span>
-          <span className="dd">
-            {tr(
-              'We create original, creative solutions for every project, shaped by what the client needs and by the character of the place.',
-            )}
-          </span>
+          <span className="tt">{tr(WHY[0].title)}</span>
+          <span className="dd">{tr(WHY[0].text)}</span>
         </button>{' '}
         <button type="button" className={`pl ${v.on1}`} onMouseEnter={v.pick1} onClick={v.pick1}>
           <span className="ic">
@@ -179,12 +174,8 @@ export default function WhyUs({ id = 'why' }) {
           <span className="n" aria-hidden="true">
             {'02'}
           </span>
-          <span className="tt">{tr('Professional architectural expertise')}</span>
-          <span className="dd">
-            {tr(
-              'A team of highly qualified architects with wide experience across every kind of project.',
-            )}
-          </span>
+          <span className="tt">{tr(WHY[1].title)}</span>
+          <span className="dd">{tr(WHY[1].text)}</span>
         </button>{' '}
         <button type="button" className={`pl ${v.on2}`} onMouseEnter={v.pick2} onClick={v.pick2}>
           <span className="ic">
@@ -205,12 +196,8 @@ export default function WhyUs({ id = 'why' }) {
           <span className="n" aria-hidden="true">
             {'03'}
           </span>
-          <span className="tt">{tr('High quality of execution')}</span>
-          <span className="dd">
-            {tr(
-              'We hold to the highest quality standards at every stage of design and execution, for exceptional results.',
-            )}
-          </span>
+          <span className="tt">{tr(WHY[2].title)}</span>
+          <span className="dd">{tr(WHY[2].text)}</span>
         </button>{' '}
         <button type="button" className={`pl ${v.on3}`} onMouseEnter={v.pick3} onClick={v.pick3}>
           <span className="ic">
@@ -231,12 +218,8 @@ export default function WhyUs({ id = 'why' }) {
           <span className="n" aria-hidden="true">
             {'04'}
           </span>
-          <span className="tt">{tr('Close follow-up of every project')}</span>
-          <span className="dd">
-            {tr(
-              'We follow every detail of your project, from the very first moment to the final handover.',
-            )}
-          </span>
+          <span className="tt">{tr(WHY[3].title)}</span>
+          <span className="dd">{tr(WHY[3].text)}</span>
         </button>{' '}
       </div>{' '}
     </section>

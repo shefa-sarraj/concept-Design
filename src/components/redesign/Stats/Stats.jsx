@@ -2,6 +2,8 @@
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
 import { tr } from '../../../lib/prefs';
+import { STATS, TEXT } from '../../../lib/content';
+import useLazyVideo from '../useLazyVideo';
 import './Stats.css';
 
 class StatsLogic extends SectionLogic {
@@ -51,6 +53,7 @@ class StatsLogic extends SectionLogic {
 
 export default function Stats({ id = 'stats' }) {
   const { v, rootRef } = useSectionLogic(StatsLogic);
+  const videoRef = useLazyVideo();
   const idProp = id || undefined;
   return (
     <section
@@ -87,14 +90,14 @@ export default function Stats({ id = 'stats' }) {
         }}
       />{' '}
       <video
+        ref={videoRef}
         className="bgv"
-        src="/redesign/stats-bg.mp4"
+        data-src="/redesign/stats-bg.mp4"
         poster="/redesign/stats-bg.jpg"
-        autoPlay
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
         aria-hidden="true"
         style={{
           position: 'absolute',
@@ -116,7 +119,7 @@ export default function Stats({ id = 'stats' }) {
             color: '#E2C07F',
           }}
         >
-          {tr('In numbers')}
+          {tr(TEXT.stats.script)}
         </div>{' '}
         <h2
           id="stats-title"
@@ -130,7 +133,7 @@ export default function Stats({ id = 'stats' }) {
             whiteSpace: 'nowrap',
           }}
         >
-          {tr('Seven years of building')}
+          {tr(TEXT.stats.title)}
         </h2>
       </div>{' '}
       <a
@@ -138,7 +141,7 @@ export default function Stats({ id = 'stats' }) {
         href="#portfolio"
         style={{ position: 'absolute', right: '56px', top: '150px', gap: '10px' }}
       >
-        <span>{tr('See the projects')}</span>
+        <span>{tr(TEXT.stats.more)}</span>
         <svg
           width="18"
           height="18"
@@ -161,8 +164,8 @@ export default function Stats({ id = 'stats' }) {
             {v.n0}
             <sup>{'+'}</sup>
           </span>
-          <span className="l">{tr('Completed projects')}</span>
-          <span className="d">{tr('Homes, interiors, shops, gardens and mosques.')}</span>
+          <span className="l">{tr(STATS[0].label)}</span>
+          <span className="d">{tr(STATS[0].text)}</span>
         </div>{' '}
         <div className={`st ${v.on1}`} onMouseEnter={v.pick1}>
           <i className="tick" aria-hidden="true" style={{ width: `calc(${v.bar1}% - 28px)` }} />
@@ -170,8 +173,8 @@ export default function Stats({ id = 'stats' }) {
             {v.n1}
             <sup>{'+'}</sup>
           </span>
-          <span className="l">{tr('Years of experience')}</span>
-          <span className="d">{tr('Of designing and following projects to handover.')}</span>
+          <span className="l">{tr(STATS[1].label)}</span>
+          <span className="d">{tr(STATS[1].text)}</span>
         </div>{' '}
         <div className={`st ${v.on2}`} onMouseEnter={v.pick2}>
           <i className="tick" aria-hidden="true" style={{ width: `calc(${v.bar2}% - 28px)` }} />
@@ -179,8 +182,8 @@ export default function Stats({ id = 'stats' }) {
             {v.n2}
             <sup>{'%'}</sup>
           </span>
-          <span className="l">{tr('Client satisfaction')}</span>
-          <span className="d">{tr('Of our clients would work with us again.')}</span>
+          <span className="l">{tr(STATS[2].label)}</span>
+          <span className="d">{tr(STATS[2].text)}</span>
         </div>{' '}
         <div className={`st ${v.on3}`} onMouseEnter={v.pick3}>
           <i className="tick" aria-hidden="true" style={{ width: `calc(${v.bar3}% - 28px)` }} />
@@ -188,8 +191,8 @@ export default function Stats({ id = 'stats' }) {
             {v.n3}
             <sup>{'+'}</sup>
           </span>
-          <span className="l">{tr('Returning clients')}</span>
-          <span className="d">{tr('Who came back to us for their next project.')}</span>
+          <span className="l">{tr(STATS[3].label)}</span>
+          <span className="d">{tr(STATS[3].text)}</span>
         </div>{' '}
       </div>{' '}
     </section>

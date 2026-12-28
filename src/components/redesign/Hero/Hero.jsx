@@ -2,6 +2,7 @@
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
 import { tr } from '../../../lib/prefs';
+import { HERO_STATS, TEXT } from '../../../lib/content';
 import Prefs from '../Prefs';
 import Logo from '../Logo';
 import './Hero.css';
@@ -98,7 +99,7 @@ export default function Hero({ id = 'home' }) {
       />{' '}
       <img
         src="/redesign/interior.webp"
-        alt={tr('A sketched living room being painted into the finished interior')}
+        alt={tr(TEXT.hero.paintAlt)}
         style={{
           position: 'absolute',
           right: 'calc(-1 * var(--bleed, 0px))',
@@ -164,22 +165,22 @@ export default function Hero({ id = 'home' }) {
         <div style={{ display: 'flex', gap: '36px', fontSize: '14px', fontWeight: '500' }}>
           {' '}
           <a href="#home" className="nav-link on" aria-current="page">
-            {tr('Home')}
+            {tr(TEXT.nav.home)}
           </a>{' '}
           <a href="#about" className="nav-link">
-            {tr('About')}
+            {tr(TEXT.nav.about)}
           </a>{' '}
           <a href="#services" className="nav-link">
-            {tr('Services')}
+            {tr(TEXT.nav.services)}
           </a>{' '}
           <a href="#portfolio" className="nav-link">
-            {tr('Projects')}
+            {tr(TEXT.nav.projects)}
           </a>{' '}
           <a href="#stats" className="nav-link">
-            {tr('Achievements')}
+            {tr(TEXT.nav.stats)}
           </a>{' '}
           <a href="#contact" className="nav-link">
-            {tr('Contact')}
+            {tr(TEXT.nav.contact)}
           </a>{' '}
         </div>{' '}
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
@@ -189,7 +190,7 @@ export default function Hero({ id = 'home' }) {
             className="btn btn-dark"
             style={{ fontSize: '14px', padding: '13px 26px' }}
           >
-            {tr('Start your project')}
+            {tr(TEXT.start)}
           </a>
         </div>{' '}
       </nav>{' '}
@@ -241,7 +242,7 @@ export default function Hero({ id = 'home' }) {
               color: 'light-dark(#14110F, #f0edeb)',
             }}
           >
-            {tr('Architecture')}
+            {tr(TEXT.hero.title)}
           </span>
           <span
             style={{
@@ -252,7 +253,7 @@ export default function Hero({ id = 'home' }) {
               color: '#A9803F',
             }}
           >
-            {tr('that inspires the future')}
+            {tr(TEXT.hero.script)}
           </span>
         </h1>{' '}
         <svg
@@ -279,17 +280,15 @@ export default function Hero({ id = 'home' }) {
             maxWidth: '440px',
           }}
         >
-          {tr(
-            'We turn ideas into refined spaces where beauty meets function, shaped by the latest in architectural design.',
-          )}
+          {tr(TEXT.hero.lead)}
         </p>{' '}
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', marginTop: '30px' }}>
           {' '}
           <a href="#portfolio" className="btn btn-dark" style={{ padding: '17px 34px' }}>
-            {tr('View projects')}
+            {tr(TEXT.hero.view)}
           </a>{' '}
           <a href="#contact" className="btn btn-line" style={{ padding: '15.5px 32px' }}>
-            {tr('Start your project')}
+            {tr(TEXT.start)}
           </a>{' '}
         </div>{' '}
         <div
@@ -309,7 +308,7 @@ export default function Hero({ id = 'home' }) {
                 {v.n1}
               </span>
             </div>
-            <span className="stat-label">{tr('Projects completed')}</span>
+            <span className="stat-label">{tr(HERO_STATS[0].label)}</span>
           </div>{' '}
           <div className={`stat ${v.done}`}>
             <div>
@@ -317,7 +316,7 @@ export default function Hero({ id = 'home' }) {
                 {v.n2}
               </span>
             </div>
-            <span className="stat-label">{tr('Years of experience')}</span>
+            <span className="stat-label">{tr(HERO_STATS[1].label)}</span>
           </div>{' '}
           <div className={`stat ${v.done}`}>
             <div>
@@ -325,7 +324,7 @@ export default function Hero({ id = 'home' }) {
                 {v.n3}
               </span>
             </div>
-            <span className="stat-label">{tr('Client satisfaction')}</span>
+            <span className="stat-label">{tr(HERO_STATS[2].label)}</span>
           </div>{' '}
         </div>{' '}
       </div>{' '}
