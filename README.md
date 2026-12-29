@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/Vite-8-1B2A4A?style=for-the-badge&logo=vite&logoColor=EFE6DF&labelColor=681228" alt="Vite 8" />
 </p>
 
-https://github.com/user-attachments/assets/c4f53c11-7fc2-4fce-a25c-04ac7cdd81af
+https://github.com/user-attachments/assets/2ccb5ce0-84c9-4f67-8685-3d5c39a60575
 
 <p align="center">
   <img src="./docs/readme/laptop.webp" width="100%" alt="On a laptop: the Services section in English, the hero in Arabic on the dark theme, the Why us pillars on the dark theme, and the Contact section in Arabic." />
