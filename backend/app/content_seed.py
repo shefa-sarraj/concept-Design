@@ -13,19 +13,9 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.models import Project, Service, Stat
+from app.schemas.content import to_columns
 
 SEED_FILE = Path(__file__).resolve().parent.parent / "seed" / "site_content.json"
-
-
-def _flatten(item: dict[str, Any]) -> dict[str, Any]:
-    """{"title": {"en": a, "ar": b}} -> {"title_en": a, "title_ar": b}."""
-    row: dict[str, Any] = {}
-    for key, value in item.items():
-        if isinstance(value, dict) and set(value) == {"en", "ar"}:
-            row[f"{key}_en"], row[f"{key}_ar"] = value["en"], value["ar"]
-        else:
-            row[key] = value
-    return row
 
 
 def seed_content(db: Session, content: dict[str, list[dict[str, Any]]] | None = None) -> dict:
@@ -34,7 +24,7 @@ def seed_content(db: Session, content: dict[str, list[dict[str, Any]]] | None = 
 
     counts = {}
     for key, model in (("projects", Project), ("services", Service), ("stats", Stat)):
-        rows = [_flatten(item) | {"position": i} for i, item in enumerate(content[key])]
+        rows = [to_columns(item) | {"position": i} for i, item in enumerate(content[key])]
         if rows:
             statement = insert(model).values(rows)
             columns = {c: statement.excluded[c] for c in rows[0] if c != "slug"}

@@ -13,9 +13,11 @@ from sqlalchemy.orm import Session
 
 import app.models  # noqa: F401
 from app.core.config import settings
-from app.core.rate_limit import message_limiter
+from app.core.rate_limit import login_limiter, message_limiter
+from app.core.security import create_token, hash_password
 from app.db import Base, get_db
 from app.main import app
+from app.models import Admin
 
 engine = create_engine(settings.test_database_url)
 
@@ -45,6 +47,25 @@ def db() -> Iterator[Session]:
 def client(db: Session) -> Iterator[TestClient]:
     app.dependency_overrides[get_db] = lambda: db
     message_limiter.reset()
+    login_limiter.reset()
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
+
+
+ADMIN_EMAIL = "admin@example.com"
+ADMIN_PASSWORD = "a test password, only for tests"
+
+
+@pytest.fixture
+def admin(db: Session) -> Admin:
+    account = Admin(email=ADMIN_EMAIL, password_hash=hash_password(ADMIN_PASSWORD))
+    db.add(account)
+    db.commit()
+    return account
+
+
+@pytest.fixture
+def auth(admin: Admin) -> dict[str, str]:
+    """Headers that sign a request in as the test admin."""
+    return {"Authorization": f"Bearer {create_token(admin.id)}"}

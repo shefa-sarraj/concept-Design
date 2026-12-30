@@ -5,6 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
+from app.models.message import MessageStatus
+
 # The same services the site's form offers (CONTACT.topics in src/lib/content.js).
 Service = Literal[
     "Interior design",
@@ -42,3 +44,30 @@ class MessageReceipt(BaseModel):
 
     id: int
     created_at: datetime
+
+
+class MessageOut(BaseModel):
+    """A letter as the admin sees it."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    email: str
+    phone: str | None
+    service: str
+    message: str = Field(validation_alias="body")
+    lang: str
+    status: MessageStatus
+    created_at: datetime
+
+
+class MessagePage(BaseModel):
+    items: list[MessageOut]
+    total: int
+    page: int
+    size: int
+
+
+class MessageUpdate(BaseModel):
+    status: MessageStatus

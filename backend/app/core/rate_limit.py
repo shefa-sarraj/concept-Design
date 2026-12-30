@@ -1,12 +1,13 @@
-"""A small limit on how often one visitor may send a letter.
+"""Small limits on how often one visitor may send a letter or try to sign in.
 
-It counts requests per IP address in memory over a sliding window. That is
+They count requests per IP address in memory over a sliding window. That is
 enough for one server; with several servers the count would need a shared
 store such as Redis.
 """
 
 import time
 from collections import defaultdict, deque
+from collections.abc import Callable
 
 from fastapi import HTTPException, Request, status
 
@@ -34,16 +35,24 @@ class RateLimiter:
         self.hits.clear()
 
 
+def limit(limiter: RateLimiter, detail: str) -> Callable[[Request], None]:
+    """A dependency that refuses with 429 once a visitor is over the limit."""
+
+    def dependency(request: Request) -> None:
+        client = request.client.host if request.client else "unknown"
+        retry_after = limiter.check(client)
+        if retry_after is not None:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail=detail,
+                headers={"Retry-After": str(retry_after)},
+            )
+
+    return dependency
+
+
 message_limiter = RateLimiter(settings.messages_per_hour, window_seconds=3600)
+login_limiter = RateLimiter(settings.logins_per_15_minutes, window_seconds=900)
 
-
-def limit_messages(request: Request) -> None:
-    """Dependency: refuse with 429 once a visitor has sent too many letters."""
-    client = request.client.host if request.client else "unknown"
-    retry_after = message_limiter.check(client)
-    if retry_after is not None:
-        raise HTTPException(
-            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail="Too many messages. Please try again later.",
-            headers={"Retry-After": str(retry_after)},
-        )
+limit_messages = limit(message_limiter, "Too many messages. Please try again later.")
+limit_logins = limit(login_limiter, "Too many sign-in attempts. Please wait and try again.")

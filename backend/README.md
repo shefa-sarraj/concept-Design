@@ -1,10 +1,13 @@
 # Concept Design API
 
 The backend of the Concept Design website, written with FastAPI and PostgreSQL.
-It saves the letters sent from the site's contact form, and serves the site's
-projects, services and numbers in English and Arabic. The admin comes next.
+It saves the letters sent from the site's contact form, serves the site's
+projects, services and numbers in English and Arabic, and lets a signed-in
+admin read the letters and edit the content.
 
 ## Endpoints
+
+For the site, open to everyone:
 
 | Method | Path                   | What it does                                                  |
 | ------ | ---------------------- | ------------------------------------------------------------- |
@@ -18,7 +21,28 @@ projects, services and numbers in English and Arabic. The admin comes next.
 Every text comes in both languages, as `{"en": "...", "ar": "..."}`, because the
 site switches language without reloading.
 
-The full, live documentation is at `/docs` (Swagger) once the API runs.
+For the admin, with a token:
+
+| Method             | Path                            | What it does                                              |
+| ------------------ | ------------------------------- | --------------------------------------------------------- |
+| POST               | `/api/auth/login`               | Email and password in, a token out. 10 tries per 15 min.  |
+| GET                | `/api/auth/me`                  | The admin who is signed in.                               |
+| GET                | `/api/admin/messages`           | Letters, newest first; `?status=new`, `?page=`, `?size=`. |
+| GET, PATCH, DELETE | `/api/admin/messages/{id}`      | Read one, mark it `read`/`archived`, or delete it.        |
+| GET, POST          | `/api/admin/projects`           | All projects (hidden ones too), or add one.               |
+| PATCH, DELETE      | `/api/admin/projects/{slug}`    | Change only the fields sent, or delete.                   |
+|                    | `/api/admin/services`, `/stats` | The same, for services and stats.                         |
+
+The full, live documentation is at `/docs` (Swagger) once the API runs. Press
+**Authorize** there and sign in to try the admin routes.
+
+## How signing in works
+
+- Passwords are never stored, only their Argon2 hash.
+- A right sign-in returns a JWT, signed with `JWT_SECRET`, that lasts 60 minutes.
+  Every admin route checks it, and that the account is still active.
+- A wrong email and a wrong password get the same answer and take as long, so
+  the API does not tell which emails have an account.
 
 ## Run it on your computer
 
@@ -27,10 +51,11 @@ You need Python 3.13, [uv](https://docs.astral.sh/uv/) and PostgreSQL.
 ```powershell
 cd backend
 uv sync
-uv run python scripts/make_local_db.py      # writes .env with a new database password
+uv run python scripts/make_local_db.py      # writes .env: database password, JWT_SECRET
 psql -U postgres -h localhost -f db-setup.local.sql
 uv run alembic upgrade head                 # makes the tables
 uv run python scripts/seed_content.py       # fills them with the site's content
+uv run python scripts/create_admin.py you@example.com   # asks for a password
 uv run uvicorn app.main:app --reload        # http://localhost:8000/docs
 ```
 
@@ -50,14 +75,16 @@ uv run ruff check .
 app/
 ├── main.py          the app, CORS and routers
 ├── db.py            database connection, one session per request
-├── core/            settings, rate limit
+├── content_seed.py  loads seed/site_content.json
+├── core/            settings, rate limits, passwords and tokens, the admin guard
 ├── models/          database tables (SQLAlchemy)
 ├── schemas/         what requests may send and responses return (Pydantic)
 └── routers/         the endpoints
 alembic/             database migrations
 tests/
 seed/                site_content.json: the site's content, both languages
-scripts/             make_local_db.py, seed_content.py, export_site_content.mjs
+scripts/             make_local_db.py, seed_content.py, create_admin.py,
+                     export_site_content.mjs
 ```
 
 ## Where the content comes from
