@@ -3,7 +3,7 @@
 The backend of the Concept Design website, written with FastAPI and PostgreSQL.
 It saves the letters sent from the site's contact form, serves the site's
 projects, services and numbers in English and Arabic, and lets a signed-in
-admin read the letters and edit the content.
+admin read the letters, edit the content and upload images.
 
 ## Endpoints
 
@@ -23,15 +23,17 @@ site switches language without reloading.
 
 For the admin, with a token:
 
-| Method             | Path                            | What it does                                              |
-| ------------------ | ------------------------------- | --------------------------------------------------------- |
-| POST               | `/api/auth/login`               | Email and password in, a token out. 10 tries per 15 min.  |
-| GET                | `/api/auth/me`                  | The admin who is signed in.                               |
-| GET                | `/api/admin/messages`           | Letters, newest first; `?status=new`, `?page=`, `?size=`. |
-| GET, PATCH, DELETE | `/api/admin/messages/{id}`      | Read one, mark it `read`/`archived`, or delete it.        |
-| GET, POST          | `/api/admin/projects`           | All projects (hidden ones too), or add one.               |
-| PATCH, DELETE      | `/api/admin/projects/{slug}`    | Change only the fields sent, or delete.                   |
-|                    | `/api/admin/services`, `/stats` | The same, for services and stats.                         |
+| Method             | Path                                        | What it does                                              |
+| ------------------ | ------------------------------------------- | --------------------------------------------------------- |
+| POST               | `/api/auth/login`                           | Email and password in, a token out. 10 tries per 15 min.  |
+| GET                | `/api/auth/me`                              | The admin who is signed in.                               |
+| GET                | `/api/admin/messages`                       | Letters, newest first; `?status=new`, `?page=`, `?size=`. |
+| GET, PATCH, DELETE | `/api/admin/messages/{id}`                  | Read one, mark it `read`/`archived`, or delete it.        |
+| GET, POST          | `/api/admin/projects`                       | All projects (hidden ones too), or add one.               |
+| PATCH, DELETE      | `/api/admin/projects/{slug}`                | Change only the fields sent, or delete.                   |
+|                    | `/api/admin/services`, `/stats`             | The same, for services and stats.                         |
+| POST               | `/api/admin/uploads/{projects or services}` | Upload an image; returns its URL.                         |
+| DELETE             | `/api/admin/uploads/{folder}/{name}.webp`   | Delete an uploaded image.                                 |
 
 The full, live documentation is at `/docs` (Swagger) once the API runs. Press
 **Authorize** there and sign in to try the admin routes.
@@ -43,6 +45,18 @@ The full, live documentation is at `/docs` (Swagger) once the API runs. Press
   Every admin route checks it, and that the account is still active.
 - A wrong email and a wrong password get the same answer and take as long, so
   the API does not tell which emails have an account.
+
+## How image uploads work
+
+- The bytes are checked, not the file name: only real JPEG, PNG and WebP images
+  are taken (else 415), up to 8 MB (else 413).
+- Each image is saved as a new WebP, at most 2400 px wide. That also drops
+  hidden data such as the GPS place in a phone photo's EXIF.
+- Every upload gets a random name, so names never clash.
+- `STORAGE=local` (the default) saves to `backend/uploads/` and the API serves it
+  at `/uploads`. Online, `STORAGE=s3` saves to Supabase Storage through its S3
+  protocol (`S3_ENDPOINT_URL`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`,
+  `PUBLIC_FILES_URL`), since free hosts wipe their disk on every restart.
 
 ## Run it on your computer
 
@@ -76,6 +90,8 @@ app/
 ├── main.py          the app, CORS and routers
 ├── db.py            database connection, one session per request
 ├── content_seed.py  loads seed/site_content.json
+├── images.py        checks an upload and makes it a WebP
+├── storage.py       where uploads go: a local folder or S3 (Supabase)
 ├── core/            settings, rate limits, passwords and tokens, the admin guard
 ├── models/          database tables (SQLAlchemy)
 ├── schemas/         what requests may send and responses return (Pydantic)

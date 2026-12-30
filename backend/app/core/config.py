@@ -4,6 +4,8 @@ Nothing secret lives in the code: the database password comes from DATABASE_URL
 and the key that signs admin tokens from JWT_SECRET.
 """
 
+from typing import Literal
+
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -32,6 +34,23 @@ class Settings(BaseSettings):
     token_minutes: int = 60
     # Wrong sign-ins one visitor may try in 15 minutes.
     logins_per_15_minutes: int = 10
+
+    # Where uploaded images go: "local" (backend/uploads, for this computer)
+    # or "s3" (any S3-compatible store; online this is Supabase Storage).
+    storage: Literal["local", "s3"] = "local"
+    # The address images are served from. Local: this API's own address.
+    # Supabase: https://<project>.supabase.co/storage/v1/object/public/<bucket>
+    public_files_url: str = "http://localhost:8000/uploads"
+    s3_endpoint_url: str | None = None
+    s3_region: str = "us-east-1"
+    s3_bucket: str = "concept-design"
+    s3_access_key: str | None = None
+    s3_secret_key: str | None = None
+
+    # Uploads larger than this are refused before they are read.
+    max_upload_mb: int = 8
+    # Wider images are scaled down to this width.
+    max_image_width: int = 2400
 
 
 settings = Settings()
