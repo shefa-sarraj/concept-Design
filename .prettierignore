@@ -2,3 +2,6 @@ dist
 node_modules
 originals
 package-lock.json
+backend/.pytest_cache
+backend/.ruff_cache
+backend/alembic/script.py.mako
