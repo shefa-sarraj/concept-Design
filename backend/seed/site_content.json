@@ -1,0 +1,258 @@
+{
+  "projects": [
+    {
+      "slug": "luxury-villa",
+      "tag": {
+        "en": "Residential",
+        "ar": "سكني"
+      },
+      "title": {
+        "en": "Luxury villa",
+        "ar": "فيلا فاخرة"
+      },
+      "text": {
+        "en": "Complete interior and exterior design. Scope: interior and exterior.",
+        "ar": "تصميم داخلي وخارجي متكامل. نطاق العمل: داخلي وخارجي."
+      },
+      "photo": "/redesign/villa.webp"
+    },
+    {
+      "slug": "refined-interior",
+      "tag": {
+        "en": "Residential",
+        "ar": "سكني"
+      },
+      "title": {
+        "en": "Refined interior",
+        "ar": "ديكور داخلي راقٍ"
+      },
+      "text": {
+        "en": "A contemporary living room with luxury touches. Scope: interior design.",
+        "ar": "غرفة معيشة معاصرة بلمسات فاخرة. نطاق العمل: تصميم داخلي."
+      },
+      "photo": "/redesign/interior.webp"
+    },
+    {
+      "slug": "al-rayan-supermarket",
+      "tag": {
+        "en": "Commercial",
+        "ar": "تجاري"
+      },
+      "title": {
+        "en": "Al Rayan supermarket",
+        "ar": "سوبر ماركت الريان"
+      },
+      "text": {
+        "en": "A complete commercial design. Scope: commercial design.",
+        "ar": "تصميم تجاري متكامل. نطاق العمل: تصميم تجاري."
+      },
+      "photo": "/redesign/commercial.webp"
+    },
+    {
+      "slug": "modern-residential-complex",
+      "tag": {
+        "en": "Residential",
+        "ar": "سكني"
+      },
+      "title": {
+        "en": "Modern residential complex",
+        "ar": "مجمع سكني عصري"
+      },
+      "text": {
+        "en": "Exterior facade design. Scope: facades.",
+        "ar": "تصميم واجهات خارجية. نطاق العمل: الواجهات."
+      },
+      "photo": "/redesign/exterior.webp"
+    },
+    {
+      "slug": "villa-garden",
+      "tag": {
+        "en": "Gardens",
+        "ar": "حدائق"
+      },
+      "title": {
+        "en": "Villa garden",
+        "ar": "حديقة فيلا فاخرة"
+      },
+      "text": {
+        "en": "A refined garden with water features. Scope: landscape design.",
+        "ar": "تصميم حدائق راقٍ مع عناصر مائية. نطاق العمل: تصميم حدائق."
+      },
+      "photo": "/redesign/landscape.webp"
+    },
+    {
+      "slug": "modern-mosque",
+      "tag": {
+        "en": "Religious",
+        "ar": "ديني"
+      },
+      "title": {
+        "en": "Modern mosque",
+        "ar": "مسجد عصري"
+      },
+      "text": {
+        "en": "Contemporary Islamic architecture. Scope: architecture.",
+        "ar": "تصميم معماري إسلامي حديث. نطاق العمل: تصميم معماري."
+      },
+      "photo": "/redesign/mosque.webp"
+    }
+  ],
+  "services": [
+    {
+      "slug": "interior-design",
+      "title": {
+        "en": "Interior design",
+        "ar": "التصميم الداخلي"
+      },
+      "text": {
+        "en": "Refined interiors for villas, apartments, offices, hotels, restaurants and shops, in the latest international styles.",
+        "ar": "تصميم داخلي فاخر للفلل والشقق والمكاتب والفنادق والمطاعم والمحلات التجارية بأحدث الأساليب العالمية."
+      },
+      "tags": {
+        "en": ["Villas and apartments", "Offices", "Hotels and restaurants"],
+        "ar": ["الفلل والشقق", "المكاتب", "الفنادق والمطاعم"]
+      },
+      "photo": "/redesign/interior.webp",
+      "sketch": "/redesign/interior-sketch.webp"
+    },
+    {
+      "slug": "exterior-design",
+      "title": {
+        "en": "Exterior design",
+        "ar": "التصميم الخارجي"
+      },
+      "text": {
+        "en": "Contemporary facades that pair beauty with durability, with materials and colours chosen to express the building.",
+        "ar": "واجهات معمارية عصرية تجمع بين الجمال والمتانة، مع انتقاء دقيق للمواد والألوان لتعكس الهوية المعمارية."
+      },
+      "tags": {
+        "en": ["Facade design", "Exterior cladding", "Architectural lighting"],
+        "ar": ["تصميم الواجهات", "الكسوة الخارجية", "الإضاءة المعمارية"]
+      },
+      "photo": "/redesign/exterior.webp",
+      "sketch": "/redesign/sk-exterior.webp"
+    },
+    {
+      "slug": "landscape-design",
+      "title": {
+        "en": "Landscape design",
+        "ar": "تصميم الحدائق"
+      },
+      "text": {
+        "en": "Gardens and green spaces in harmony with nature and the architecture, for calm and beautiful settings.",
+        "ar": "تصميم الحدائق والمساحات الخضراء بأسلوب متناسق مع الطبيعة والمعمار لخلق أجواء مريحة وجميلة."
+      },
+      "tags": {
+        "en": ["Residential gardens", "Pools and water features", "Garden lighting"],
+        "ar": ["حدائق سكنية", "مسابح وعناصر مائية", "إضاءة الحدائق"]
+      },
+      "photo": "/redesign/landscape.webp",
+      "sketch": "/redesign/sk-landscape.webp"
+    },
+    {
+      "slug": "architectural-plans",
+      "title": {
+        "en": "Architectural plans",
+        "ar": "المخططات المعمارية"
+      },
+      "text": {
+        "en": "Precise, complete architectural drawings to current engineering standards, ready for construction.",
+        "ar": "مخططات معمارية دقيقة ومتكاملة وفق أحدث المعايير الهندسية، جاهزة للتنفيذ."
+      },
+      "tags": {
+        "en": ["Construction drawings", "Quantity take-offs", "Structural design"],
+        "ar": ["المخططات التنفيذية", "حساب الكميات", "التصميم الإنشائي"]
+      },
+      "photo": "/redesign/villa.webp",
+      "sketch": "/redesign/sk-villa.webp"
+    },
+    {
+      "slug": "technical-office",
+      "title": {
+        "en": "Technical office",
+        "ar": "المكتب الفني"
+      },
+      "text": {
+        "en": "Full technical-office support: site supervision, construction follow-up, detailed drawings and work schedules.",
+        "ar": "خدمات متكاملة للمكتب الفني: إشراف هندسي، ومتابعة تنفيذ، ورسومات تفصيلية، وجداول أعمال."
+      },
+      "tags": {
+        "en": ["Site supervision", "Detailed drawings", "Work schedules"],
+        "ar": ["إشراف هندسي", "رسومات تفصيلية", "جداول الأعمال"]
+      },
+      "photo": "/redesign/mosque.webp",
+      "sketch": "/redesign/sk-mosque.webp"
+    },
+    {
+      "slug": "commercial-design",
+      "title": {
+        "en": "Commercial design",
+        "ar": "التصميم التجاري"
+      },
+      "text": {
+        "en": "Shops, malls, restaurants and hotels designed to carry the identity of the brand.",
+        "ar": "تصميم المحلات والمراكز التجارية والمطاعم والفنادق بما يعكس هوية العلامة التجارية."
+      },
+      "tags": {
+        "en": ["Retail stores", "Shopping centres", "Supermarkets"],
+        "ar": ["محلات تجارية", "مراكز تجارية", "سوبر ماركت"]
+      },
+      "photo": "/redesign/commercial.webp",
+      "sketch": "/redesign/sk-commercial.webp"
+    }
+  ],
+  "stats": [
+    {
+      "slug": "completed-projects",
+      "value": 200,
+      "suffix": "+",
+      "label": {
+        "en": "Completed projects",
+        "ar": "مشروع منجز"
+      },
+      "text": {
+        "en": "Homes, interiors, shops, gardens and mosques.",
+        "ar": "منازل وتصاميم داخلية ومحلات وحدائق ومساجد."
+      }
+    },
+    {
+      "slug": "years-of-experience",
+      "value": 7,
+      "suffix": "+",
+      "label": {
+        "en": "Years of experience",
+        "ar": "سنوات خبرة"
+      },
+      "text": {
+        "en": "Of designing and following projects to handover.",
+        "ar": "من التصميم ومتابعة المشاريع حتى التسليم."
+      }
+    },
+    {
+      "slug": "client-satisfaction",
+      "value": 98,
+      "suffix": "%",
+      "label": {
+        "en": "Client satisfaction",
+        "ar": "رضا العملاء"
+      },
+      "text": {
+        "en": "Of our clients would work with us again.",
+        "ar": "من عملائنا سيعملون معنا مجدداً."
+      }
+    },
+    {
+      "slug": "returning-clients",
+      "value": 50,
+      "suffix": "+",
+      "label": {
+        "en": "Returning clients",
+        "ar": "عميل دائم"
+      },
+      "text": {
+        "en": "Who came back to us for their next project.",
+        "ar": "عادوا إلينا في مشروعهم التالي."
+      }
+    }
+  ]
+}
