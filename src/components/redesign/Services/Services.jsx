@@ -2,7 +2,8 @@
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
 import { tr } from '../../../lib/prefs';
-import { SERVICES, TEXT } from '../../../lib/content';
+import { TEXT } from '../../../lib/content';
+import { useContent } from '../../../lib/siteContent';
 import './Services.css';
 
 class ServicesLogic extends SectionLogic {
@@ -48,6 +49,7 @@ class ServicesLogic extends SectionLogic {
 
 export default function Services({ id = 'services' }) {
   const { v, rootRef } = useSectionLogic(ServicesLogic);
+  const { services: SERVICES } = useContent();
   const idProp = id || undefined;
   return (
     <section
@@ -120,8 +122,8 @@ export default function Services({ id = 'services' }) {
           style={{ width: `${v.w0}px` }}
         >
           {' '}
-          <img className="sk" src="/redesign/interior-sketch.webp" alt="" />{' '}
-          <img className="ph" src="/redesign/interior.webp" alt={tr(SERVICES[0].title)} />{' '}
+          <img className="sk" src={SERVICES[0].sketch} alt="" />{' '}
+          <img className="ph" src={SERVICES[0].photo} alt={tr(SERVICES[0].title)} />{' '}
           <div className="dim" />
           <div className="dark" /> <div className="no">{'01'}</div>{' '}
           <div className="vt">{tr(SERVICES[0].title)}</div>{' '}
@@ -170,7 +172,7 @@ export default function Services({ id = 'services' }) {
                 color: 'light-dark(rgba(244,237,226,.7), rgba(26,21,14,0.7))',
               }}
             >
-              {tr('Villas and apartments · Offices · Hotels and restaurants')}
+              {SERVICES[0].tags.map((g) => tr(g)).join(' · ')}
             </div>{' '}
             <a href="#contact" className="ln">
               {tr('Request this service ')}
@@ -200,8 +202,8 @@ export default function Services({ id = 'services' }) {
           style={{ width: `${v.w1}px` }}
         >
           {' '}
-          <img className="sk" src="/redesign/sk-exterior.webp" alt="" />{' '}
-          <img className="ph" src="/redesign/exterior.webp" alt={tr(SERVICES[1].title)} />{' '}
+          <img className="sk" src={SERVICES[1].sketch} alt="" />{' '}
+          <img className="ph" src={SERVICES[1].photo} alt={tr(SERVICES[1].title)} />{' '}
           <div className="dim" />
           <div className="dark" /> <div className="no">{'02'}</div>{' '}
           <div className="vt">{tr(SERVICES[1].title)}</div>{' '}
@@ -250,7 +252,7 @@ export default function Services({ id = 'services' }) {
                 color: 'light-dark(rgba(244,237,226,.7), rgba(26,21,14,0.7))',
               }}
             >
-              {tr('Facade design · Exterior cladding · Architectural lighting')}
+              {SERVICES[1].tags.map((g) => tr(g)).join(' · ')}
             </div>{' '}
             <a href="#contact" className="ln">
               {tr('Request this service ')}
@@ -280,8 +282,8 @@ export default function Services({ id = 'services' }) {
           style={{ width: `${v.w2}px` }}
         >
           {' '}
-          <img className="sk" src="/redesign/sk-landscape.webp" alt="" />{' '}
-          <img className="ph" src="/redesign/landscape.webp" alt={tr(SERVICES[2].title)} />{' '}
+          <img className="sk" src={SERVICES[2].sketch} alt="" />{' '}
+          <img className="ph" src={SERVICES[2].photo} alt={tr(SERVICES[2].title)} />{' '}
           <div className="dim" />
           <div className="dark" /> <div className="no">{'03'}</div>{' '}
           <div className="vt">{tr(SERVICES[2].title)}</div>{' '}
@@ -330,7 +332,7 @@ export default function Services({ id = 'services' }) {
                 color: 'light-dark(rgba(244,237,226,.7), rgba(26,21,14,0.7))',
               }}
             >
-              {tr('Residential gardens · Pools and water features · Garden lighting')}
+              {SERVICES[2].tags.map((g) => tr(g)).join(' · ')}
             </div>{' '}
             <a href="#contact" className="ln">
               {tr('Request this service ')}
@@ -360,8 +362,8 @@ export default function Services({ id = 'services' }) {
           style={{ width: `${v.w3}px` }}
         >
           {' '}
-          <img className="sk" src="/redesign/sk-villa.webp" alt="" />{' '}
-          <img className="ph" src="/redesign/villa.webp" alt={tr(SERVICES[3].title)} />{' '}
+          <img className="sk" src={SERVICES[3].sketch} alt="" />{' '}
+          <img className="ph" src={SERVICES[3].photo} alt={tr(SERVICES[3].title)} />{' '}
           <div className="dim" />
           <div className="dark" /> <div className="no">{'04'}</div>{' '}
           <div className="vt">{tr(SERVICES[3].title)}</div>{' '}
@@ -410,7 +412,7 @@ export default function Services({ id = 'services' }) {
                 color: 'light-dark(rgba(244,237,226,.7), rgba(26,21,14,0.7))',
               }}
             >
-              {tr('Construction drawings · Quantity take-offs · Structural design')}
+              {SERVICES[3].tags.map((g) => tr(g)).join(' · ')}
             </div>{' '}
             <a href="#contact" className="ln">
               {tr('Request this service ')}
@@ -440,8 +442,8 @@ export default function Services({ id = 'services' }) {
           style={{ width: `${v.w4}px` }}
         >
           {' '}
-          <img className="sk" src="/redesign/sk-mosque.webp" alt="" />{' '}
-          <img className="ph" src="/redesign/mosque.webp" alt={tr(SERVICES[4].title)} />{' '}
+          <img className="sk" src={SERVICES[4].sketch} alt="" />{' '}
+          <img className="ph" src={SERVICES[4].photo} alt={tr(SERVICES[4].title)} />{' '}
           <div className="dim" />
           <div className="dark" /> <div className="no">{'05'}</div>{' '}
           <div className="vt">{tr(SERVICES[4].title)}</div>{' '}
@@ -490,7 +492,7 @@ export default function Services({ id = 'services' }) {
                 color: 'light-dark(rgba(244,237,226,.7), rgba(26,21,14,0.7))',
               }}
             >
-              {tr('Site supervision · Detailed drawings · Work schedules')}
+              {SERVICES[4].tags.map((g) => tr(g)).join(' · ')}
             </div>{' '}
             <a href="#contact" className="ln">
               {tr('Request this service ')}
@@ -520,8 +522,8 @@ export default function Services({ id = 'services' }) {
           style={{ width: `${v.w5}px` }}
         >
           {' '}
-          <img className="sk" src="/redesign/sk-commercial.webp" alt="" />{' '}
-          <img className="ph" src="/redesign/commercial.webp" alt={tr(SERVICES[5].title)} />{' '}
+          <img className="sk" src={SERVICES[5].sketch} alt="" />{' '}
+          <img className="ph" src={SERVICES[5].photo} alt={tr(SERVICES[5].title)} />{' '}
           <div className="dim" />
           <div className="dark" /> <div className="no">{'06'}</div>{' '}
           <div className="vt">{tr(SERVICES[5].title)}</div>{' '}
@@ -570,7 +572,7 @@ export default function Services({ id = 'services' }) {
                 color: 'light-dark(rgba(244,237,226,.7), rgba(26,21,14,0.7))',
               }}
             >
-              {tr('Retail stores · Shopping centres · Supermarkets')}
+              {SERVICES[5].tags.map((g) => tr(g)).join(' · ')}
             </div>{' '}
             <a href="#contact" className="ln">
               {tr('Request this service ')}

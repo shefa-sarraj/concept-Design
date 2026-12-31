@@ -315,3 +315,19 @@ video {
 :root[lang='ar'] :is(.rd-footer, .m-foot) a[dir='ltr'] {
   text-align: right;
 }
+
+/* The WhatsApp button in the note under the contact letter, when the API cannot take it. */
+.letter-wa {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #0b2e17;
+  font-weight: 700;
+  text-decoration: none;
+}
+.letter-wa:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

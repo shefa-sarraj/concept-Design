@@ -14,7 +14,8 @@
         "en": "Complete interior and exterior design. Scope: interior and exterior.",
         "ar": "تصميم داخلي وخارجي متكامل. نطاق العمل: داخلي وخارجي."
       },
-      "photo": "/redesign/villa.webp"
+      "photo": "/redesign/villa.webp",
+      "sketch": "/redesign/sk-villa.webp"
     },
     {
       "slug": "refined-interior",
@@ -30,7 +31,8 @@
         "en": "A contemporary living room with luxury touches. Scope: interior design.",
         "ar": "غرفة معيشة معاصرة بلمسات فاخرة. نطاق العمل: تصميم داخلي."
       },
-      "photo": "/redesign/interior.webp"
+      "photo": "/redesign/interior.webp",
+      "sketch": "/redesign/interior-sketch.webp"
     },
     {
       "slug": "al-rayan-supermarket",
@@ -46,7 +48,8 @@
         "en": "A complete commercial design. Scope: commercial design.",
         "ar": "تصميم تجاري متكامل. نطاق العمل: تصميم تجاري."
       },
-      "photo": "/redesign/commercial.webp"
+      "photo": "/redesign/commercial.webp",
+      "sketch": "/redesign/sk-commercial.webp"
     },
     {
       "slug": "modern-residential-complex",
@@ -62,7 +65,8 @@
         "en": "Exterior facade design. Scope: facades.",
         "ar": "تصميم واجهات خارجية. نطاق العمل: الواجهات."
       },
-      "photo": "/redesign/exterior.webp"
+      "photo": "/redesign/exterior.webp",
+      "sketch": "/redesign/sk-exterior.webp"
     },
     {
       "slug": "villa-garden",
@@ -78,7 +82,8 @@
         "en": "A refined garden with water features. Scope: landscape design.",
         "ar": "تصميم حدائق راقٍ مع عناصر مائية. نطاق العمل: تصميم حدائق."
       },
-      "photo": "/redesign/landscape.webp"
+      "photo": "/redesign/landscape.webp",
+      "sketch": "/redesign/sk-landscape.webp"
     },
     {
       "slug": "modern-mosque",
@@ -94,7 +99,8 @@
         "en": "Contemporary Islamic architecture. Scope: architecture.",
         "ar": "تصميم معماري إسلامي حديث. نطاق العمل: تصميم معماري."
       },
-      "photo": "/redesign/mosque.webp"
+      "photo": "/redesign/mosque.webp",
+      "sketch": "/redesign/sk-mosque.webp"
     }
   ],
   "services": [

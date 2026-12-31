@@ -2,7 +2,8 @@
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
 import { tr } from '../../../lib/prefs';
-import { STATS, TEXT } from '../../../lib/content';
+import { TEXT } from '../../../lib/content';
+import { useContent } from '../../../lib/siteContent';
 import useLazyVideo from '../useLazyVideo';
 import './Stats.css';
 
@@ -30,8 +31,7 @@ class StatsLogic extends SectionLogic {
     this.raf = requestAnimationFrame(step);
   }
   renderVals() {
-    const T = [200, 7, 98, 50],
-      B = [90, 70, 98, 60];
+    const B = [90, 70, 98, 60];
     const v = {},
       t = this.state.t,
       a = this.state.active;
@@ -42,7 +42,7 @@ class StatsLogic extends SectionLogic {
     for (let i = 0; i < 4; i++) {
       const k = Math.max(0, Math.min(1, (t - i * 0.08) / 0.76)),
         e = 1 - Math.pow(1 - k, 3);
-      v['n' + i] = String(Math.round(T[i] * e));
+      v['e' + i] = e;
       v['bar' + i] = Math.round(B[i] * e * 10) / 10;
       v['on' + i] = i === a ? 'on' : '';
       v['pick' + i] = () => this.setState({ active: i });
@@ -53,6 +53,8 @@ class StatsLogic extends SectionLogic {
 
 export default function Stats({ id = 'stats' }) {
   const { v, rootRef } = useSectionLogic(StatsLogic);
+  const { stats: STATS } = useContent();
+  const n = (i) => Math.round(STATS[i].n * v['e' + i]);
   const videoRef = useLazyVideo();
   const idProp = id || undefined;
   return (
@@ -161,8 +163,8 @@ export default function Stats({ id = 'stats' }) {
         <div className={`st ${v.on0}`} onMouseEnter={v.pick0}>
           <i className="tick" aria-hidden="true" style={{ width: `calc(${v.bar0}% - 28px)` }} />
           <span className="big">
-            {v.n0}
-            <sup>{'+'}</sup>
+            {n(0)}
+            <sup>{STATS[0].suffix}</sup>
           </span>
           <span className="l">{tr(STATS[0].label)}</span>
           <span className="d">{tr(STATS[0].text)}</span>
@@ -170,8 +172,8 @@ export default function Stats({ id = 'stats' }) {
         <div className={`st ${v.on1}`} onMouseEnter={v.pick1}>
           <i className="tick" aria-hidden="true" style={{ width: `calc(${v.bar1}% - 28px)` }} />
           <span className="big">
-            {v.n1}
-            <sup>{'+'}</sup>
+            {n(1)}
+            <sup>{STATS[1].suffix}</sup>
           </span>
           <span className="l">{tr(STATS[1].label)}</span>
           <span className="d">{tr(STATS[1].text)}</span>
@@ -179,8 +181,8 @@ export default function Stats({ id = 'stats' }) {
         <div className={`st ${v.on2}`} onMouseEnter={v.pick2}>
           <i className="tick" aria-hidden="true" style={{ width: `calc(${v.bar2}% - 28px)` }} />
           <span className="big">
-            {v.n2}
-            <sup>{'%'}</sup>
+            {n(2)}
+            <sup>{STATS[2].suffix}</sup>
           </span>
           <span className="l">{tr(STATS[2].label)}</span>
           <span className="d">{tr(STATS[2].text)}</span>
@@ -188,8 +190,8 @@ export default function Stats({ id = 'stats' }) {
         <div className={`st ${v.on3}`} onMouseEnter={v.pick3}>
           <i className="tick" aria-hidden="true" style={{ width: `calc(${v.bar3}% - 28px)` }} />
           <span className="big">
-            {v.n3}
-            <sup>{'+'}</sup>
+            {n(3)}
+            <sup>{STATS[3].suffix}</sup>
           </span>
           <span className="l">{tr(STATS[3].label)}</span>
           <span className="d">{tr(STATS[3].text)}</span>

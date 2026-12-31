@@ -1,23 +1,14 @@
 // The phone and narrow-tablet version of the redesign: the same sections, words and
 // look as the laptop boards, laid out in one column for a touch screen.
 import { useEffect, useRef, useState } from 'react';
-import {
-  CONTACT,
-  HERO_STATS,
-  NAV,
-  PROJECTS,
-  SERVICES,
-  STATS,
-  TEXT,
-  TOUR,
-  VALUES,
-  WHY,
-} from '../../../lib/content';
+import { CONTACT, HERO_STATS, NAV, TEXT, TOUR, VALUES, WHY } from '../../../lib/content';
 import { tr } from '../../../lib/prefs';
+import { useContent } from '../../../lib/siteContent';
 import Prefs from '../Prefs';
 import Logo from '../Logo';
 import useLazyVideo from '../useLazyVideo';
-import { sendLetter } from '../../../lib/letter';
+import { hasApi, letterLink, postLetter, sendLetter } from '../../../lib/letter';
+import LetterNote from '../LetterNote';
 import './mobile.css';
 
 const rtl = () => document.documentElement.dir === 'rtl';
@@ -311,6 +302,7 @@ function About() {
 
 /* ---------- Services: six sketches; the open one shows the finished space ---------- */
 function Services() {
+  const { services: SERVICES } = useContent();
   const [open, setOpen] = useState(0);
   return (
     <section id="services" className="m-sec m-services" aria-labelledby="m-serv-t">
@@ -325,7 +317,7 @@ function Services() {
         {SERVICES.map((s, i) => {
           const on = open === i;
           return (
-            <div key={s.title} className={`m-panel ${on ? 'on' : ''}`}>
+            <div key={s.slug ?? s.title} className={`m-panel ${on ? 'on' : ''}`}>
               <h3>
                 <button
                   type="button"
@@ -358,6 +350,7 @@ function Services() {
 
 /* ---------- Portfolio: one spread per project ---------- */
 function Portfolio() {
+  const { projects: PROJECTS } = useContent();
   const track = useRef(null);
   const [at, setAt] = useState(0);
   const onScroll = () => {
@@ -379,9 +372,9 @@ function Portfolio() {
         {tr(TEXT.portfolio.title)}
       </h2>
       <div className="m-spreads" ref={track} onScroll={onScroll}>
-        {PROJECTS.map(({ tag: cat, title, text, photo }, i) => (
+        {PROJECTS.map(({ slug, tag: cat, title, text, photo }, i) => (
           <article
-            key={title}
+            key={slug ?? title}
             className="m-spread"
             aria-label={tr('{n} of {total}', { n: i + 1, total: PROJECTS.length })}
           >
@@ -409,9 +402,9 @@ function Portfolio() {
         ))}
       </div>
       <div className="m-dots">
-        {PROJECTS.map(({ title }, i) => (
+        {PROJECTS.map(({ slug, title }, i) => (
           <button
-            key={title}
+            key={slug ?? title}
             type="button"
             className={at === i ? 'on' : ''}
             aria-label={tr('Show {title}', { title: tr(title) })}
@@ -465,30 +458,59 @@ function Contact() {
   const [bad, setBad] = useState([]);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [note, setNote] = useState({ note: '', wa: '' });
   const timers = useRef([]);
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const gone = useRef(false);
+  useEffect(() => {
+    gone.current = false;
+    const list = timers.current;
+    return () => {
+      gone.current = true;
+      list.forEach(clearTimeout);
+    };
+  }, []);
   const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
-  const submit = (e) => {
+  const flag = (fields, form) => {
+    setBad(fields);
+    later(() => setBad([]), 1000);
+    form.elements[fields[0]].focus();
+  };
+  const sealed = (form, kind) => {
+    form.reset();
+    setSending(false);
+    setSent(true);
+    setNote({ note: kind, wa: '' });
+    later(() => {
+      setSent(false);
+      setNote({ note: '', wa: '' });
+    }, 5000);
+  };
+  const submit = async (e) => {
     e.preventDefault();
     if (sending) return;
     const form = e.currentTarget;
     const empty = ['name', 'email', 'message'].filter(
       (n) => !String(form.elements[n].value).trim(),
     );
-    if (empty.length) {
-      setBad(empty);
-      later(() => setBad([]), 1000);
-      form.elements[empty[0]].focus();
+    if (empty.length) return flag(empty, form);
+
+    setNote({ note: '', wa: '' });
+    setSending(true);
+    if (!hasApi) {
+      sendLetter(form);
+      later(() => sealed(form, 'sent'), 1800);
       return;
     }
-    sendLetter(form);
-    setSending(true);
-    later(() => {
-      form.reset();
-      setSending(false);
-      setSent(true);
-      later(() => setSent(false), 5000);
-    }, 1800);
+    const fold = new Promise((done) => later(done, 1800));
+    const [result] = await Promise.all([postLetter(form), fold]);
+    if (gone.current) return;
+    if (result.ok) return sealed(form, 'received');
+    setSending(false);
+    if (result.fields) {
+      setNote({ note: 'check', wa: '' });
+      return flag(result.fields, form);
+    }
+    setNote({ note: 'failed', wa: letterLink(form) });
   };
   const cls = (n) => (bad.includes(n) ? 'bad' : '');
   return (
@@ -581,8 +603,8 @@ function Contact() {
           CD
         </span>
       </form>
-      <p className={`m-ok ${sent ? 'on' : ''}`} role="status">
-        {sent ? tr(TEXT.letter.sent) : ''}
+      <p className={`m-ok ${note.note ? 'on' : ''}`} role="status">
+        <LetterNote note={note.note} wa={note.wa} />
       </p>
     </section>
   );
@@ -590,6 +612,7 @@ function Contact() {
 
 /* ---------- Stats: the walkthrough video behind the numbers ---------- */
 function Stats() {
+  const { stats: STATS } = useContent();
   const [ref, seen] = useSeen(0.35);
   const t = useCount(seen, 2200);
   const videoRef = useLazyVideo();
@@ -613,8 +636,8 @@ function Stats() {
         {tr(TEXT.stats.title)}
       </h2>
       <dl className="m-nums">
-        {STATS.map(({ n, suffix: s, label, text: d }) => (
-          <div key={label}>
+        {STATS.map(({ slug, n, suffix: s, label, text: d }) => (
+          <div key={slug ?? label}>
             <dd>
               {Math.round(n * t)}
               <sup>{s}</sup>

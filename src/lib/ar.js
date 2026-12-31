@@ -265,6 +265,10 @@ const AR = {
   'Sending...': 'جاري الإرسال...',
   'Your message is ready in WhatsApp. Press send there and it reaches us.':
     'رسالتك جاهزة على واتساب. اضغط إرسال هناك لتصلنا.',
+  'Your message has reached us. We will reply soon.': 'وصلتنا رسالتك، وسنرد عليك قريباً.',
+  'Please check the highlighted fields.': 'يرجى مراجعة الحقول المحددة.',
+  'We could not send it just now.': 'تعذّر إرسال الرسالة الآن.',
+  'Send it on WhatsApp': 'أرسلها عبر واتساب',
   'Hello Concept Design,': 'مرحباً Concept Design،',
   Name: 'الاسم',
   'your full name': 'اسمك الكامل',

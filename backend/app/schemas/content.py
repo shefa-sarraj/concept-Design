@@ -64,6 +64,7 @@ class ProjectOut(LocalizedOut):
     title: Localized[str]
     text: Localized[str]
     photo: str
+    sketch: str
 
 
 class ServiceOut(LocalizedOut):
@@ -101,6 +102,8 @@ class ProjectIn(Placement):
     title: Localized[Text]
     text: Localized[Text]
     photo: Path
+    # The drawing shown beside the photo; empty if there is none.
+    sketch: Annotated[str, StringConstraints(strip_whitespace=True, max_length=300)] = ""
 
 
 class ServiceIn(Placement):

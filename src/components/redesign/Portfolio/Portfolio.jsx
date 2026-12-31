@@ -2,7 +2,8 @@
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
 import { tr } from '../../../lib/prefs';
-import { PROJECTS, TEXT } from '../../../lib/content';
+import { TEXT } from '../../../lib/content';
+import { useContent } from '../../../lib/siteContent';
 import './Portfolio.css';
 
 class PortfolioLogic extends SectionLogic {
@@ -56,6 +57,7 @@ class PortfolioLogic extends SectionLogic {
 
 export default function Portfolio({ id = 'portfolio' }) {
   const { v, rootRef } = useSectionLogic(PortfolioLogic);
+  const { projects: PROJECTS } = useContent();
   const idProp = id || undefined;
   return (
     <section
@@ -77,43 +79,43 @@ export default function Portfolio({ id = 'portfolio' }) {
       <div className="big" onMouseEnter={v.hoverOn} onMouseLeave={v.hoverOff}>
         {' '}
         <div className="pg" style={{ zIndex: v.bz0, clipPath: `inset(${v.bc0}% 0 0 0)` }}>
-          <img src="/redesign/villa.webp" alt={tr(PROJECTS[0].title)} />
+          <img src={PROJECTS[0].photo} alt={tr(PROJECTS[0].title)} />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.bz1, clipPath: `inset(${v.bc1}% 0 0 0)` }}>
-          <img src="/redesign/interior.webp" alt={tr(PROJECTS[1].title)} />
+          <img src={PROJECTS[1].photo} alt={tr(PROJECTS[1].title)} />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.bz2, clipPath: `inset(${v.bc2}% 0 0 0)` }}>
-          <img src="/redesign/commercial.webp" alt={tr(PROJECTS[2].title)} />
+          <img src={PROJECTS[2].photo} alt={tr(PROJECTS[2].title)} />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.bz3, clipPath: `inset(${v.bc3}% 0 0 0)` }}>
-          <img src="/redesign/exterior.webp" alt={tr(PROJECTS[3].title)} />
+          <img src={PROJECTS[3].photo} alt={tr(PROJECTS[3].title)} />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.bz4, clipPath: `inset(${v.bc4}% 0 0 0)` }}>
-          <img src="/redesign/landscape.webp" alt={tr(PROJECTS[4].title)} />
+          <img src={PROJECTS[4].photo} alt={tr(PROJECTS[4].title)} />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.bz5, clipPath: `inset(${v.bc5}% 0 0 0)` }}>
-          <img src="/redesign/mosque.webp" alt={tr(PROJECTS[5].title)} />
+          <img src={PROJECTS[5].photo} alt={tr(PROJECTS[5].title)} />
         </div>{' '}
       </div>{' '}
       <div className="inset" aria-hidden="true">
         {' '}
         <div className="pg" style={{ zIndex: v.sz0, clipPath: `inset(${v.sc0}% 0 0 0)` }}>
-          <img src="/redesign/sk-villa.webp" alt="" />
+          <img src={PROJECTS[0].sketch} alt="" />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.sz1, clipPath: `inset(${v.sc1}% 0 0 0)` }}>
-          <img src="/redesign/interior-sketch.webp" alt="" />
+          <img src={PROJECTS[1].sketch} alt="" />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.sz2, clipPath: `inset(${v.sc2}% 0 0 0)` }}>
-          <img src="/redesign/sk-commercial.webp" alt="" />
+          <img src={PROJECTS[2].sketch} alt="" />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.sz3, clipPath: `inset(${v.sc3}% 0 0 0)` }}>
-          <img src="/redesign/sk-exterior.webp" alt="" />
+          <img src={PROJECTS[3].sketch} alt="" />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.sz4, clipPath: `inset(${v.sc4}% 0 0 0)` }}>
-          <img src="/redesign/sk-landscape.webp" alt="" />
+          <img src={PROJECTS[4].sketch} alt="" />
         </div>{' '}
         <div className="pg" style={{ zIndex: v.sz5, clipPath: `inset(${v.sc5}% 0 0 0)` }}>
-          <img src="/redesign/sk-mosque.webp" alt="" />
+          <img src={PROJECTS[5].sketch} alt="" />
         </div>{' '}
         <span className="cap">{tr('The first sketch')}</span>{' '}
       </div>{' '}

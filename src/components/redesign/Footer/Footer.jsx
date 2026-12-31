@@ -2,7 +2,8 @@
 // The logic class below is the board's own behaviour; useSectionLogic runs it inside React.
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
 import { tr } from '../../../lib/prefs';
-import { CONTACT, SERVICES, TEXT } from '../../../lib/content';
+import { CONTACT, TEXT } from '../../../lib/content';
+import { useContent } from '../../../lib/siteContent';
 import './Footer.css';
 
 class FooterLogic extends SectionLogic {
@@ -47,6 +48,7 @@ class FooterLogic extends SectionLogic {
 
 export default function Footer({ id = 'footer' }) {
   const { v, rootRef } = useSectionLogic(FooterLogic);
+  const { services: SERVICES } = useContent();
   const idProp = id || undefined;
   return (
     <footer

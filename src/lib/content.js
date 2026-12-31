@@ -61,6 +61,11 @@ export const TEXT = {
     messageHint: 'tell us about your space...',
     send: 'Seal and send',
     sent: 'Your message is ready in WhatsApp. Press send there and it reaches us.',
+    // When the site sends letters to the API (VITE_API_URL is set):
+    received: 'Your message has reached us. We will reply soon.',
+    check: 'Please check the highlighted fields.',
+    failed: 'We could not send it just now.',
+    onWhatsapp: 'Send it on WhatsApp',
   },
   stats: {
     script: 'In numbers',
@@ -183,36 +188,42 @@ export const PROJECTS = [
     title: 'Luxury villa',
     text: 'Complete interior and exterior design. Scope: interior and exterior.',
     photo: '/redesign/villa.webp',
+    sketch: '/redesign/sk-villa.webp',
   },
   {
     tag: 'Residential',
     title: 'Refined interior',
     text: 'A contemporary living room with luxury touches. Scope: interior design.',
     photo: '/redesign/interior.webp',
+    sketch: '/redesign/interior-sketch.webp',
   },
   {
     tag: 'Commercial',
     title: 'Al Rayan supermarket',
     text: 'A complete commercial design. Scope: commercial design.',
     photo: '/redesign/commercial.webp',
+    sketch: '/redesign/sk-commercial.webp',
   },
   {
     tag: 'Residential',
     title: 'Modern residential complex',
     text: 'Exterior facade design. Scope: facades.',
     photo: '/redesign/exterior.webp',
+    sketch: '/redesign/sk-exterior.webp',
   },
   {
     tag: 'Gardens',
     title: 'Villa garden',
     text: 'A refined garden with water features. Scope: landscape design.',
     photo: '/redesign/landscape.webp',
+    sketch: '/redesign/sk-landscape.webp',
   },
   {
     tag: 'Religious',
     title: 'Modern mosque',
     text: 'Contemporary Islamic architecture. Scope: architecture.',
     photo: '/redesign/mosque.webp',
+    sketch: '/redesign/sk-mosque.webp',
   },
 ];
 

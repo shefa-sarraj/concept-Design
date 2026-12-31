@@ -3,7 +3,8 @@
 The backend of the Concept Design website, written with FastAPI and PostgreSQL.
 It saves the letters sent from the site's contact form, serves the site's
 projects, services and numbers in English and Arabic, and lets a signed-in
-admin read the letters, edit the content and upload images.
+admin read the letters, edit the content and upload images, all from the site's
+own `/admin` page.
 
 ## Endpoints
 
@@ -71,6 +72,29 @@ uv run alembic upgrade head                 # makes the tables
 uv run python scripts/seed_content.py       # fills them with the site's content
 uv run python scripts/create_admin.py you@example.com   # asks for a password
 uv run uvicorn app.main:app --reload        # http://localhost:8000/docs
+```
+
+## How the site uses it
+
+The site (the React app in the repository's root) talks to the API only when it is
+built with `VITE_API_URL`, the API's address. Without it, the site works exactly as
+before: its own built-in content, and letters through WhatsApp.
+
+- **Content.** The site shows its built-in projects, services and numbers at once,
+  then asks the API. What is published there replaces them when it arrives. If the
+  API is asleep or down, the built-in content simply stays. The laptop page is drawn
+  for 6 projects, 6 services and 4 numbers, so a list with fewer published keeps the
+  built-in one; phones show all.
+- **Letters.** "Seal and send" saves the letter in the inbox. If the API refuses a
+  field, that field is highlighted. If the API cannot be reached, the letter stays
+  in the form and a button sends it on WhatsApp instead, already written.
+- **Admin.** `/admin` is the studio's page: sign in, read and archive letters, and
+  edit the content in both languages, with photo uploads. Visitors never download it.
+
+To try it all on your computer, with the API running:
+
+```powershell
+npm run dev -- --mode api    # from the repository's root; reads .env.api
 ```
 
 ## Tests

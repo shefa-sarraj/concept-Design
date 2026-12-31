@@ -3,46 +3,67 @@
 import { SectionLogic, useSectionLogic } from '../../../lib/sectionLogic';
 import { tr } from '../../../lib/prefs';
 import { CONTACT, TEXT } from '../../../lib/content';
-import { sendLetter } from '../../../lib/letter';
+import { hasApi, letterLink, postLetter, sendLetter } from '../../../lib/letter';
+import LetterNote from '../LetterNote';
 import './Contact.css';
 
 class ContactLogic extends SectionLogic {
   constructor(props) {
     super(props);
-    this.state = { sending: false, sent: false, bad: '', flip: false };
+    // note: which line shows under the letter, see LetterNote.
+    this.state = { sending: false, sent: false, bad: '', flip: false, note: '', wa: '' };
     this.timers = [];
   }
   componentDidMount() {
+    this.gone = false;
     this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   componentWillUnmount() {
+    this.gone = true;
     this.timers.forEach(clearTimeout);
     clearInterval(this.auto);
   }
   later(fn, ms) {
     this.timers.push(setTimeout(fn, ms));
   }
-  submit(e) {
+  flag(fields, form) {
+    this.setState({ bad: ' ' + fields.join(' ') + ' ' });
+    this.later(() => this.setState({ bad: '' }), 1000);
+    const f = form.elements[fields[0]];
+    if (f && f.focus) f.focus();
+  }
+  // The envelope folds, then the letter is sealed and the note shows.
+  sealed(form, note) {
+    form.reset();
+    this.setState({ sending: false, sent: true, note });
+    this.later(() => this.setState({ sent: false, note: '' }), 5000);
+  }
+  async submit(e) {
     const btn = e && e.currentTarget,
       form = btn && btn.closest ? btn.closest('form') : null;
     if (!form || this.state.sending) return;
     const empty = ['name', 'email', 'message'].filter(
       (n) => form.elements[n] && !String(form.elements[n].value).trim(),
     );
-    if (empty.length) {
-      this.setState({ bad: ' ' + empty.join(' ') + ' ' });
-      this.later(() => this.setState({ bad: '' }), 1000);
-      const f = form.elements[empty[0]];
-      if (f && f.focus) f.focus();
+    if (empty.length) return this.flag(empty, form);
+
+    if (!hasApi) {
+      sendLetter(form);
+      this.setState({ sending: true, note: '' });
+      this.later(() => this.sealed(form, 'sent'), 1800);
       return;
     }
-    sendLetter(form);
-    this.setState({ sending: true });
-    this.later(() => {
-      form.reset();
-      this.setState({ sending: false, sent: true });
-      this.later(() => this.setState({ sent: false }), 5000);
-    }, 1800);
+    this.setState({ sending: true, note: '' });
+    const fold = new Promise((done) => this.later(done, 1800));
+    const [result] = await Promise.all([postLetter(form), fold]);
+    if (this.gone) return;
+    if (result.ok) return this.sealed(form, 'received');
+    this.setState({ sending: false });
+    if (result.fields) {
+      this.setState({ note: 'check' });
+      return this.flag(result.fields, form);
+    }
+    this.setState({ note: 'failed', wa: letterLink(form) });
   }
   renderVals() {
     const s = this.state,
@@ -50,8 +71,10 @@ class ContactLogic extends SectionLogic {
     v.submit = (e) => this.submit(e);
     for (const n of ['name', 'email', 'phone', 'message'])
       v['bad_' + n] = s.bad.includes(' ' + n + ' ') ? 'bad' : '';
-    v.okOp = s.sent ? 1 : 0;
-    v.okY = s.sent ? 0 : 10;
+    v.okOp = s.note ? 1 : 0;
+    v.okY = s.note ? 0 : 10;
+    v.note = s.note;
+    v.wa = s.wa;
     v.flip = s.flip ? 'flip' : '';
     v.toggle = () => this.setState({ flip: !this.state.flip });
     v.hint = s.flip ? tr(TEXT.contact.turnItBack) : tr(TEXT.contact.turnHint);
@@ -384,7 +407,7 @@ export default function Contact({ id = 'contact' }) {
           >
             <path d="M20 6 9 17l-5-5" />
           </svg>
-          <span>{tr(TEXT.letter.sent)}</span>
+          <LetterNote note={v.note} wa={v.wa} />
         </p>
       </div>{' '}
     </section>

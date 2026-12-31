@@ -27,6 +27,7 @@ const content = {
     title: both(p.title),
     text: both(p.text),
     photo: p.photo,
+    sketch: p.sketch,
   })),
   services: SERVICES.map((s) => ({
     slug: slug(s.title),

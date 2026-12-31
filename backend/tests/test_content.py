@@ -26,6 +26,7 @@ def test_projects_come_in_site_order_with_both_languages(client, seeded):
         "title": {"en": "Luxury villa", "ar": "فيلا فاخرة"},
         "text": seeded["projects"][0]["text"],
         "photo": "/redesign/villa.webp",
+        "sketch": "/redesign/sk-villa.webp",
     }
 
 

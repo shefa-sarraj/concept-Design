@@ -39,6 +39,7 @@ class Project(ContentMixin, Base):
     text_en: Mapped[str] = mapped_column(Text)
     text_ar: Mapped[str] = mapped_column(Text)
     photo: Mapped[str] = mapped_column(String(300))
+    sketch: Mapped[str] = mapped_column(String(300), default="", server_default="")
 
 
 class Service(ContentMixin, Base):

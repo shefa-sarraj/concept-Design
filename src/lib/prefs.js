@@ -82,6 +82,10 @@ export function useLang() {
     () => 'en',
   );
 }
+// The language now, outside React (e.g. when sending a letter).
+export function getLang() {
+  return lang;
+}
 export function setLang(next) {
   lang = next === 'ar' ? 'ar' : 'en';
   write(LANG_KEY, lang);
@@ -102,6 +106,8 @@ export function toggleTheme() {
  * reads exactly as before; the Arabic text lives in ./ar.js. `{n}`-style holes are filled from vars.
  */
 export function tr(text, vars) {
+  // Content from the API carries both languages: {en, ar}.
+  if (text && typeof text === 'object') return (lang === 'ar' && text.ar) || text.en || '';
   let out = text;
   if (lang === 'ar') {
     if (AR[text] !== undefined) out = AR[text];
