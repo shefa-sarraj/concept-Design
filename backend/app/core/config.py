@@ -6,7 +6,7 @@ and the key that signs admin tokens from JWT_SECRET.
 
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -17,6 +17,15 @@ class Settings(BaseSettings):
     test_database_url: str = (
         "postgresql+psycopg://concept_design@localhost:5432/concept_design_test"
     )
+
+    @field_validator("database_url", "test_database_url")
+    @classmethod
+    def use_psycopg(cls, url: str) -> str:
+        """Hosts give postgres://... or postgresql://...; SQLAlchemy needs the driver named."""
+        for prefix in ("postgres://", "postgresql://"):
+            if url.startswith(prefix):
+                return "postgresql+psycopg://" + url.removeprefix(prefix)
+        return url
 
     # Sites allowed to call the API from a browser.
     cors_origins: list[str] = [

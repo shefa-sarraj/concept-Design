@@ -18,7 +18,7 @@ from app.storage import UPLOADS_DIR
 
 app = FastAPI(
     title="Concept Design API",
-    version="0.4.0",
+    version="0.5.0",
     description=(
         "Contact messages and content for the Concept Design studio website. "
         "Admin routes need a token: sign in with **Authorize**."

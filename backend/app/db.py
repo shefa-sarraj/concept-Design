@@ -9,7 +9,13 @@ from app.core.config import settings
 
 # pool_pre_ping checks a pooled connection still works before using it,
 # so a database restart does not break the next request.
-engine = create_engine(settings.database_url, pool_pre_ping=True)
+# prepare_threshold=None: no prepared statements, which a connection pooler such as
+# Supabase's (PgBouncer) cannot keep between requests.
+engine = create_engine(
+    settings.database_url,
+    pool_pre_ping=True,
+    connect_args={"prepare_threshold": None},
+)
 SessionLocal = sessionmaker(engine, expire_on_commit=False)
 
 

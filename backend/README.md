@@ -74,6 +74,21 @@ uv run python scripts/create_admin.py you@example.com   # asks for a password
 uv run uvicorn app.main:app --reload        # http://localhost:8000/docs
 ```
 
+## Run it in Docker
+
+```powershell
+docker build -t concept-design-api backend
+docker run -p 8000:8000 --env-file backend/.env concept-design-api
+```
+
+On start it brings the tables up to date (`alembic upgrade head`), then serves on
+`$PORT` (8000 by default). It trusts the host's proxy for the visitor's address, so
+rate limits count each visitor. It never seeds the content, since that would undo
+the admin's edits: run `python scripts/seed_content.py` once, by hand, on a new database.
+
+Every push runs [CI](../.github/workflows/ci.yml): the site's lint and build, the
+API's lint, migrations and tests against PostgreSQL, and the image built and started.
+
 ## How the site uses it
 
 The site (the React app in the repository's root) talks to the API only when it is

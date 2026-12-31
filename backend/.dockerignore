@@ -1,0 +1,11 @@
+# Kept out of the image: secrets, local data, caches and the tests.
+.env
+.env.*
+!.env.example
+*.local.sql
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+uploads/
+tests/
