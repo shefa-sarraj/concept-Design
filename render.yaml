@@ -1,0 +1,39 @@
+# Render Blueprint: the Concept Design API as one free web service.
+# The database and the images live on Supabase. Values marked sync: false are
+# secrets: Render asks for them once, when the Blueprint is first set up.
+services:
+  - type: web
+    name: concept-design-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    # The API is on the backend branch until it is merged into main.
+    branch: backend
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /api/health
+    # Deploy again only when the API changes, not on every site edit.
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: '["https://concept-design-wheat.vercel.app"]'
+      - key: STORAGE
+        value: s3
+      - key: S3_BUCKET
+        value: concept-design
+      - key: S3_ENDPOINT_URL
+        sync: false
+      - key: S3_REGION
+        sync: false
+      - key: S3_ACCESS_KEY
+        sync: false
+      - key: S3_SECRET_KEY
+        sync: false
+      - key: PUBLIC_FILES_URL
+        sync: false
