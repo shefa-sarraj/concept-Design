@@ -28,6 +28,9 @@ For the admin, with a token:
 | ------------------ | ------------------------------------------- | --------------------------------------------------------- |
 | POST               | `/api/auth/login`                           | Email and password in, a token out. 10 tries per 15 min.  |
 | GET                | `/api/auth/me`                              | The admin who is signed in.                               |
+| POST               | `/api/auth/password`                        | Change your own password; needs the current one.          |
+| GET, POST          | `/api/admin/admins`                         | Every admin, or add one with a first password.            |
+| PATCH              | `/api/admin/admins/{id}`                    | Turn an admin off or on. You can't turn yourself off.     |
 | GET                | `/api/admin/messages`                       | Letters, newest first; `?status=new`, `?page=`, `?size=`. |
 | GET, PATCH, DELETE | `/api/admin/messages/{id}`                  | Read one, mark it `read`/`archived`, or delete it.        |
 | GET, POST          | `/api/admin/projects`                       | All projects (hidden ones too), or add one.               |
@@ -46,6 +49,9 @@ The full, live documentation is at `/docs` (Swagger) once the API runs. Press
   Every admin route checks it, and that the account is still active.
 - A wrong email and a wrong password get the same answer and take as long, so
   the API does not tell which emails have an account.
+- Any admin can add another, or turn one off in the Admins tab. Turning off locks
+  them out at once and keeps the account, so it can be turned back on. No one can
+  turn themselves off, so there is always someone who can sign in.
 
 ## How image uploads work
 
@@ -55,7 +61,7 @@ The full, live documentation is at `/docs` (Swagger) once the API runs. Press
   hidden data such as the GPS place in a phone photo's EXIF.
 - Every upload gets a random name, so names never clash.
 - `STORAGE=local` (the default) saves to `backend/uploads/` and the API serves it
-  at `/uploads`. Online, `STORAGE=s3` saves to Supabase Storage through its S3
+  at `/uploads`. Online, `STORAGE=s3` saves to Neon Object Storage through its S3
   protocol (`S3_ENDPOINT_URL`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`,
   `PUBLIC_FILES_URL`), since free hosts wipe their disk on every restart.
 
@@ -130,7 +136,7 @@ app/
 ├── db.py            database connection, one session per request
 ├── content_seed.py  loads seed/site_content.json
 ├── images.py        checks an upload and makes it a WebP
-├── storage.py       where uploads go: a local folder or S3 (Supabase)
+├── storage.py       where uploads go: a local folder or S3 (Neon)
 ├── core/            settings, rate limits, passwords and tokens, the admin guard
 ├── models/          database tables (SQLAlchemy)
 ├── schemas/         what requests may send and responses return (Pydantic)

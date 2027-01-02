@@ -1,8 +1,9 @@
 // The studio's admin page, at /admin: read the letters from the contact form, and edit
-// the projects, services and numbers the site shows. Everything goes through the API.
+// the projects, services and numbers the site shows, and manage who can sign in. Everything goes through the API.
 import { useCallback, useEffect, useState } from 'react';
 import { API_URL } from '../lib/api';
 import { SLOTS } from '../lib/siteContent';
+import Admins from './Admins';
 import * as admin from './adminApi';
 import './admin.css';
 
@@ -150,19 +151,21 @@ function Desk({ who, onOut }) {
   return (
     <Frame wide>
       <nav className="adm-tabs" aria-label="Admin sections">
-        {[['messages', 'Letters'], ...Object.entries(KINDS).map(([k, v]) => [k, v.label])].map(
-          ([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              className={tab === key ? 'on' : ''}
-              aria-current={tab === key ? 'page' : undefined}
-              onClick={() => setTab(key)}
-            >
-              {label}
-            </button>
-          ),
-        )}
+        {[
+          ['messages', 'Letters'],
+          ...Object.entries(KINDS).map(([k, v]) => [k, v.label]),
+          ['admins', 'Admins'],
+        ].map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            className={tab === key ? 'on' : ''}
+            aria-current={tab === key ? 'page' : undefined}
+            onClick={() => setTab(key)}
+          >
+            {label}
+          </button>
+        ))}
         <span className="adm-who">
           {who.email}
           <button type="button" className="adm-link" onClick={onOut}>
@@ -170,7 +173,13 @@ function Desk({ who, onOut }) {
           </button>
         </span>
       </nav>
-      {tab === 'messages' ? <Letters /> : <ContentList key={tab} kind={tab} />}
+      {tab === 'messages' ? (
+        <Letters />
+      ) : tab === 'admins' ? (
+        <Admins who={who} />
+      ) : (
+        <ContentList key={tab} kind={tab} />
+      )}
     </Frame>
   );
 }

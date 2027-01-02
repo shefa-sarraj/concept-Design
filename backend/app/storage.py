@@ -5,14 +5,15 @@ which is in use:
 
 - LocalStorage writes to backend/uploads/ and the API serves that folder.
   It is for this computer: free hosts wipe their disk on every restart.
-- S3Storage writes to an S3-compatible bucket. Online that is Supabase
-  Storage, which offers the S3 protocol; AWS S3 or Cloudflare R2 work the same.
+- S3Storage writes to an S3-compatible bucket. Online that is Neon Object
+  Storage, beside the database; AWS S3, Cloudflare R2 or Supabase work the same.
 """
 
 from pathlib import Path
 from typing import Protocol
 
 import boto3
+from botocore.config import Config
 
 from app.core.config import settings
 
@@ -61,6 +62,9 @@ class S3Storage:
             region_name=settings.s3_region,
             aws_access_key_id=settings.s3_access_key,
             aws_secret_access_key=settings.s3_secret_key,
+            # bucket in the path (endpoint/bucket/key), not in the host name:
+            # Neon, like most S3-compatible stores, only takes this form.
+            config=Config(s3={"addressing_style": "path"}),
         )
 
     def save(self, key: str, data: bytes, content_type: str) -> str:

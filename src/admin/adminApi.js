@@ -83,3 +83,13 @@ export async function upload(folder, file) {
   const { url } = await call(`/api/admin/uploads/${folder}`, { method: 'POST', form });
   return url;
 }
+
+export const admins = {
+  list: () => call('/api/admin/admins'),
+  add: (email, password) =>
+    call('/api/admin/admins', { method: 'POST', json: { email, password } }),
+  setActive: (id, active) => call(`/api/admin/admins/${id}`, { method: 'PATCH', json: { active } }),
+};
+
+export const changePassword = (current_password, new_password) =>
+  call('/api/auth/password', { method: 'POST', json: { current_password, new_password } });

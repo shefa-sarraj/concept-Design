@@ -3,7 +3,7 @@
 from datetime import UTC, datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -11,10 +11,10 @@ from sqlalchemy.orm import Session
 from app.core.auth import CurrentAdmin
 from app.core.config import settings
 from app.core.rate_limit import limit_logins
-from app.core.security import DUMMY_HASH, create_token, verify_password
+from app.core.security import DUMMY_HASH, create_token, hash_password, verify_password
 from app.db import get_db
 from app.models import Admin
-from app.schemas.auth import AdminOut, Token
+from app.schemas.auth import AdminOut, PasswordChange, Token
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -49,3 +49,21 @@ def login(
 @router.get("/me", response_model=AdminOut, summary="The admin who is signed in")
 def me(admin: CurrentAdmin) -> AdminOut:
     return admin
+
+
+@router.post(
+    "/password",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(limit_logins)],
+    summary="Change your own password",
+)
+def change_password(
+    change: PasswordChange, admin: CurrentAdmin, db: Annotated[Session, Depends(get_db)]
+) -> Response:
+    if not verify_password(change.current_password, admin.password_hash):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="Your current password is wrong."
+        )
+    admin.password_hash = hash_password(change.new_password)
+    db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

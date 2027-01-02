@@ -1,5 +1,5 @@
 # Render Blueprint: the Concept Design API as one free web service.
-# The database and the images live on Supabase. Values marked sync: false are
+# The database and the images live on Neon (Postgres and Object Storage). Values marked sync: false are
 # secrets: Render asks for them once, when the Blueprint is first set up.
 services:
   - type: web

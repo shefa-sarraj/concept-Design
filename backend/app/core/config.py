@@ -45,10 +45,11 @@ class Settings(BaseSettings):
     logins_per_15_minutes: int = 10
 
     # Where uploaded images go: "local" (backend/uploads, for this computer)
-    # or "s3" (any S3-compatible store; online this is Supabase Storage).
+    # or "s3" (any S3-compatible store; online this is Neon Object Storage).
     storage: Literal["local", "s3"] = "local"
     # The address images are served from. Local: this API's own address.
-    # Supabase: https://<project>.supabase.co/storage/v1/object/public/<bucket>
+    # Neon: the branch storage endpoint, then /<bucket>, e.g.
+    # https://br-....storage.c-2.eu-central-1.aws.neon.tech/concept-design
     public_files_url: str = "http://localhost:8000/uploads"
     s3_endpoint_url: str | None = None
     s3_region: str = "us-east-1"

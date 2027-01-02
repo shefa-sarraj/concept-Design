@@ -10,7 +10,7 @@ from app.core.config import settings
 # pool_pre_ping checks a pooled connection still works before using it,
 # so a database restart does not break the next request.
 # prepare_threshold=None: no prepared statements, which a connection pooler such as
-# Supabase's (PgBouncer) cannot keep between requests.
+# Neon's pooled address (PgBouncer) cannot keep between requests.
 engine = create_engine(
     settings.database_url,
     pool_pre_ping=True,

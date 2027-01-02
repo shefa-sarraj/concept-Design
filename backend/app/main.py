@@ -6,6 +6,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.core.config import settings
 from app.routers import (
+    admin_admins,
     admin_content,
     admin_messages,
     admin_uploads,
@@ -18,7 +19,7 @@ from app.storage import UPLOADS_DIR
 
 app = FastAPI(
     title="Concept Design API",
-    version="0.5.0",
+    version="0.6.0",
     description=(
         "Contact messages and content for the Concept Design studio website. "
         "Admin routes need a token: sign in with **Authorize**."
@@ -40,9 +41,10 @@ app.include_router(admin_messages.router)
 for router in admin_content.routers:
     app.include_router(router)
 app.include_router(admin_uploads.router)
+app.include_router(admin_admins.router)
 
 # On this computer the API serves uploaded images itself. Online they come
-# from Supabase Storage, and this folder is not used.
+# from Neon Object Storage, and this folder is not used.
 if settings.storage == "local":
     UPLOADS_DIR.mkdir(exist_ok=True)
     app.mount("/uploads", StaticFiles(directory=UPLOADS_DIR), name="uploads")

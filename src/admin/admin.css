@@ -478,13 +478,65 @@
   font-size: 13.5px;
 }
 
+/* Admins tab */
+.adm h2 {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 26px;
+}
+.adm-sub {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.adm-gap {
+  margin-top: 24px;
+}
+.adm-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: end;
+}
+.adm-inline {
+  display: flex;
+  gap: 8px;
+}
+.adm-inline input {
+  flex: 1;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.adm-done {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #e7efe1;
+  color: #2f5a27;
+  font-size: 14px;
+}
+.adm-done code {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  user-select: all;
+}
+
 @media (max-width: 700px) {
   .adm-panel,
   .adm-card {
     padding: 20px 16px;
   }
-  .adm-both {
+  .adm-both,
+  .adm-pair {
     grid-template-columns: 1fr;
+  }
+  .adm-pair > span:empty {
+    display: none;
   }
   .adm-letter-row {
     grid-template-columns: 1fr auto;
